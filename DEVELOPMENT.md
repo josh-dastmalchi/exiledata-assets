@@ -314,7 +314,7 @@ output `dist-deploy` — keeps the 60fps-source exclusion + file-count guard). �
 
 ## Gotchas checklist
 
-- ✅ `ng serve` (`npm run start`, :4200) IS the iteration loop (dev-SSR + HMR). ❌ don't use `wrangler
+- ✅ `ng serve` (`npm run start`, :4200) IS the iteration loop (dev-SSR + live reload, HMR off). ❌ don't use `wrangler
   dev`/`watch` as the edit loop — stale asset manifest → `ChunkLoadError`, plus zombie ports. Reserve
   `build` + `worker:dev` for deploy-shape verification.
 - ❌ seeding local D1 with `node:sqlite` — use `wrangler d1 execute --local` or the scheduled trigger.

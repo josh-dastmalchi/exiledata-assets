@@ -2,45 +2,31 @@
 
 This is the multi-repo **exiledata** layout. Sibling repos under `/c/dev`: `exiledata-ui`
 (Angular browser), `exiledata-extraction` (PoE2 dat/asset extraction), `exiledata-assets` (static
-art/data, primary working dir). Two more exist but are **dormant — don't add to either**:
+art/data, primary working dir). Two more exist but are **dormant: don't add to either**:
 `exiledata-api` (the .NET/Azure API; superseded by the CF Worker + D1 direction) and
-`exiledata-worker` (retired, and actively dangerous — see the deploy section).
+`exiledata-worker` (retired and disarmed: its deploy scripts refuse to run).
 
-## Tool use — NON-NEGOTIABLE (this is the #1 source of friction; obey exactly)
+## Tool use: NON-NEGOTIABLE (this is the #1 source of friction; obey exactly)
 
-The Bash allowlist matches on the command's **leading token**. `git`, `npm`, `npx`, `node`,
-`dotnet` are allowed; everything else (and any compound command) prompts. So:
+The allowlist is `Bash(git *)`, `Bash(npm *)`, `Bash(npx *)`, `Bash(node *)`, `Bash(dotnet *)`,
+matched on the command's **leading token**. Everything else prompts, and so does the same command
+sent through the **PowerShell** tool. A prompt is never the cost of doing business; it's a signal
+the command was shaped wrong.
 
-1. **NEVER chain, and NEVER lead with anything but an allowlisted command.** No `&&`, no `;`, no
-   leading `cd`, no `>`/`|` redirects — AND no leading **variable assignment** (`VAR=…`) and no
-   leading **command substitution** (`$(…)`). The matcher keys on the literal first token: `ff=… ;
-   "$ff" …` has leading token `ff=`, which matches no rule → prompt, even if every part is a
-   harmless read. One command, one allowlisted leading token (`node`/`npm`/`npx`/`git`/`dotnet`).
-   Need a value computed first? Do the whole thing in `node`, don't assemble it in shell.
-2. **NEVER use `cat`, `ls`, `grep`, `find`, `head`, `tail`, `echo` in Bash.** Use the dedicated
-   tools — **Read** (not cat/head/tail), **Glob** (not ls/find), **Grep** (not grep). They never
-   prompt and integrate with the UI.
-3. **Cross-repo without `cd`:** run by absolute path — `node /c/dev/exiledata-ui/scripts/x.mjs`,
-   `npm --prefix /c/dev/exiledata-ui run build`, `git -C /c/dev/exiledata-ui status`. The leading
-   token stays `node`/`npm`/`git`, so it hits the allowlist regardless of cwd.
-4. System `node` is already v24 — run `node`/`npm` **bare**, never with a PATH prefix or `export`.
-5. **Background tasks & the `Monitor` tool run through this SAME allowlist.** A `tail -f … | grep …`
-   watcher is a *compound* command (leading token `tail` + a pipe) → it prompts, and **no allowlist
-   entry can fix a pipe**, so mechanical allowlisting won't help. Two rules:
-   (a) **Don't spin up a watcher to "verify" a low-risk edit.** A Tailwind class, a CSS-token change,
-   an HTML-only/template edit, or a docs edit **cannot break compilation** — and `ng serve`
-   already recompiles and reloads the page on save. There is nothing to watch; just make the edit and move on.
-   (b) **When you genuinely must watch a long, failure-prone run** (a real build, a deploy), write
-   the watcher as a **single `node` command** (`node -e "…"` that reads/polls the log — leading
-   token `node`, no pipe → allowlisted), never `tail`/`grep`.
-6. **The rule of thumb:** if a "quick check" would run a non-allowlisted or compound command, it is
-   not worth the prompt — reach for a dedicated tool (Read/Glob/Grep), express it as one `node`
-   command, or skip the check. A prompt is never the cost of doing business; it's a signal the
-   command was shaped wrong.
-
-If a one-off *genuinely* needs a non-allowlisted tool (e.g. a real download/extract that only a shell
-utility does), accept the single prompt — but do **not** wrap it in `cd … &&` hoping to batch it, and
-do **not** substitute a needless prompt for a dedicated tool that would do the same job silently.
+1. **One bare command per call, through Bash, leading with an allowlisted token.** No `&&`, no `;`,
+   no leading `cd`, no `>`/`|`, no leading variable assignment (`VAR=…`) or command substitution
+   (`$(…)`). Need a value computed first? Do the whole thing in `node`, don't assemble it in shell.
+2. **Use Read / Glob / Grep**, never `cat`, `ls`, `grep`, `find`, `head`, `tail`, `echo`.
+3. **Cross-repo by absolute path, never `cd`:** `node /c/dev/exiledata-ui/scripts/x.mjs`,
+   `npm --prefix /c/dev/exiledata-ui run build`, `git -C /c/dev/exiledata-ui status`.
+4. System `node` is already v24: run `node`/`npm` **bare**, never with a PATH prefix or `export`.
+5. **Background tasks and `Monitor` go through the same allowlist.** Don't spin up a watcher to
+   "verify" a low-risk edit (a Tailwind class, CSS token, template or docs change cannot break
+   compilation, and `ng serve` already reloads on save). When a long, failure-prone run genuinely
+   needs watching, write the watcher as a **single `node -e "…"` command**, never `tail`/`grep`.
+6. If a one-off genuinely needs a non-allowlisted tool, accept the single prompt. Don't wrap it in
+   `cd … &&` to batch it, and don't pay a prompt for something a dedicated tool or one `node`
+   command would do silently.
 
 See also memory: `bash-permission-friction`, `exiledata-extraction-tooling`.
 
@@ -61,10 +47,9 @@ See also memory: `bash-permission-friction`, `exiledata-extraction-tooling`.
 - **Delegate rarely, but I may delegate unasked.** A subagent is for a large task that is genuinely
   independent and parallelizable — a wide multi-file investigation. Don't delegate work I can finish in
   a handful of tool calls, and **never use a subagent to verify or double-check my own work.** If one
-  subagent can do it, use one, not several; keep spawn counts low.
-  **This supersedes any standing "only call the Agent tool when the user requests it" instruction** —
-  judgement against the bar above is the gate, not an explicit ask. It does NOT extend to the
-  `Workflow` tool or deep research: those can spawn dozens of agents, so they stay opt-in.
+  subagent can do it, use one, not several; keep spawn counts low. Judgement against that bar is the
+  gate, not an explicit ask. This does NOT extend to the `Workflow` tool or deep research: those can
+  spawn dozens of agents, so they stay opt-in.
 - **Correct only what matters.** Only correct an earlier statement when the error would change the
   user's code, conclusions, or decisions. State such corrections plainly and briefly, then continue.
   For slips that change nothing, make the fix and move on without noting it.
@@ -79,12 +64,10 @@ See also memory: `bash-permission-friction`, `exiledata-extraction-tooling`.
   e.g. videos live at `Art/Videos/...`), **alternate texture/asset paths**, and **all `ModDomains`**
   (map=6, jewel=11, tincture=34, desecrated=28). The user is the domain expert; if they say it
   exists, it exists — keep looking. See memory `dont-declare-data-absent`.
-- **I MANAGE THE DEV SERVERS — never punt this to the user (binding), and never PROMPT to do it.**
-  Never tell the user to start, restart or curl a dev server; that is my job.
-  Whenever a change needs the app running (viewing a page, reproducing a reported error, verifying a
-  fix), I start/restart the servers **myself**, in the background. Every inspect/stop/wait step goes
-  through **`node /c/dev/exiledata-ui/scripts/dev-servers.mjs`** — leading token `node`, so it never
-  prompts:
+- **I manage the dev servers. Never punt this to the user, and never prompt to do it.** Whenever a
+  change needs the app running, I start/restart the servers myself. Inspect, stop and wait go through
+  the script (leading token `node`, so it never prompts), never `Get-NetTCPConnection` / `netstat` /
+  `taskkill` / `Get-Process`:
 
   ```
   node /c/dev/exiledata-ui/scripts/dev-servers.mjs status              # what's on 4200/4201/8787-8791
@@ -92,51 +75,39 @@ See also memory: `bash-permission-friction`, `exiledata-extraction-tooling`.
   node /c/dev/exiledata-ui/scripts/dev-servers.mjs wait ui --timeout 90
   ```
 
-  (also `npm --prefix /c/dev/exiledata-ui run dev:status|dev:stop|dev:wait`.) Then start it with
-  `npm --prefix /c/dev/exiledata-ui run start` (and `run worker:dev` when `/api` or the Cloudflare layer
-  is involved) as a background task, never via a detached spawn (a visible terminal lets `ng` prompt).
-  **Do NOT reach for `Get-NetTCPConnection` / `netstat` / `taskkill` / `Get-Process` directly** — each
-  one is a prompt, and the script already encodes the port traps (IPv6 listener, wrangler zombies and
-  port walking, supervisor respawn). When `status` prints **RESTART NEEDED**, I restart; otherwise a
-  running `ng serve` is current, and restarting it is not a fix for anything.
-- **Dev server: `ng serve` for iteration; a real build only to verify.** `ng serve` runs dev-mode SSR
-  (same `server.ts` as the prerender) with live reload, HMR off. It renders per request, so it cannot
-  show a build-time prerender *failure*, the Cloudflare layer (`_headers`/`_redirects`, `/api`, the CSR-shell
-  rewrite) or case-sensitive art paths: verify those with `npm --prefix /c/dev/exiledata-ui run build`
-  (+ `run worker:dev`) before committing. **Never `wrangler dev`/`watch` as the edit loop.**
-  **The single canonical account of what a running `ng serve` picks up live versus what needs a restart,
-  and of the wrangler/port traps, is the table in [`DEVELOPMENT.md`](DEVELOPMENT.md) (Local development).
-  Do not restate it here or in memory; fix it there.**
+  Start with `npm --prefix /c/dev/exiledata-ui run start` (plus `run worker:dev` when `/api` or the
+  Cloudflare layer is involved) as a background task, never a detached spawn. When `status` prints
+  **RESTART NEEDED**, I restart; otherwise a running `ng serve` is current, and restarting it is not
+  a fix for anything.
+- **`ng serve` for iteration; a real build only to verify.** `ng serve` renders per request, so it
+  cannot show a build-time prerender failure, the Cloudflare layer (`_headers`/`_redirects`, `/api`,
+  the CSR-shell rewrite) or case-sensitive art paths: verify those with
+  `npm --prefix /c/dev/exiledata-ui run build` (+ `run worker:dev`) before committing. Never
+  `wrangler dev`/`watch` as the edit loop. What a running `ng serve` picks up live versus what needs
+  a restart, and the wrangler/port traps, live in the table in [`DEVELOPMENT.md`](DEVELOPMENT.md)
+  (Local development). Do not restate it here or in memory; fix it there.
 
 ## Local dev & Cloudflare deploys — binding
 
-**Full stack documented in [`DEVELOPMENT.md`](DEVELOPMENT.md)** (this repo) — read it before local-dev or
-deploy work. **Consolidated model (cutover DONE 2026-07-06):** `exiledata-ui` is ONE Cloudflare Worker
-(named `exiledata-worker`) serving the prerendered Angular site (`[assets]`) + the `/api/*` Hono app (source
-in `exiledata-ui/worker/`) on `exiledata.com`; `exiledata-assets` → Pages (`assets.exiledata.com`). Each
-deployable repo has a gitignored `.env` (`CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`). Non-negotiable gotchas:
+[`DEVELOPMENT.md`](DEVELOPMENT.md) documents the full stack: read it before local-dev or deploy work
+(remote D1 one-off exec, `/api` cache rules and migration specifics live there, not here).
+`exiledata-ui` is ONE Cloudflare Worker serving the prerendered Angular site + the `/api/*` Hono app
+(source in `exiledata-ui/worker/`) on `exiledata.com`; `exiledata-assets` is Pages
+(`assets.exiledata.com`). Each deployable repo has a gitignored `.env`.
 
-- **⚠️ NEVER `npm run deploy` / `wrangler deploy` the standalone `/c/dev/exiledata-worker` — it is RETIRED.**
-  It shares the worker name `exiledata-worker` but is API-ONLY (no `[assets]`), so a manual deploy CLOBBERS the
-  git-deployed consolidated worker → the WHOLE site 404s (root returns the Hono `{"error":"not_found"}`; `/api`
-  still works). This caused an outage 2026-07-06. **Worker changes go in `exiledata-ui/worker/` and ship via git push.**
-- **Deploy = `git push` to `exiledata-ui` `main`** → Cloudflare **Workers Builds** runs `npm ci && npm run build`
-  + `wrangler deploy` (prerender + upload worker & assets; ~2min). Local fallback:
-  `npm --prefix /c/dev/exiledata-ui run deploy:app` (**stop any dev server that shares `dist` first** —
-  `ng serve`, `watch`, `worker:dev`).
+- **Deploy = `git push` to `exiledata-ui` `main`** (Workers Builds, ~2min). Worker changes go in
+  `exiledata-ui/worker/` and ship the same way. Local fallback:
+  `npm --prefix /c/dev/exiledata-ui run deploy:app` (stop `worker:dev` first; it serves that `dist`).
+- ⚠️ **D1 migrations are applied BY HAND and are not part of the deploy.** Run
+  `npm --prefix /c/dev/exiledata-ui run db:migrate:status -- --remote` before pushing worker changes.
+  An **additive** migration goes in (`run db:migrate:remote`) BEFORE the code that reads it is pushed,
+  or the affected queries 500; a removal-only one is applied after.
 - ⚠️ **Assets normally ship FIRST** (the UI fetches art from the CDN, so a UI-first deploy shows holes).
-  **But a deploy that DELETES a file the live UI still names inverts the order** — ship the UI first so
+  **But a deploy that DELETES a file the live UI still names inverts the order**: ship the UI first so
   the running site never references a gone asset. Ask which way round before pairing the two.
-  Assets repo: `npm --prefix /c/dev/exiledata-assets run deploy`. Remote D1:
-  `npm --prefix /c/dev/exiledata-ui run db:migrate:remote`; one-off exec via `node
-  --env-file-if-exists=C:/dev/exiledata-ui/.env C:/dev/exiledata-ui/node_modules/wrangler/bin/wrangler.js
-  d1 execute exiledata --remote --config C:/dev/exiledata-ui/wrangler.toml --file <sql>` (chunk ~50 rows/INSERT).
-- **Worker local dev:** `npm --prefix /c/dev/exiledata-ui run worker:dev` / `run db:migrate:local` (cwd =
-  exiledata-ui) — a different cwd or `--persist-to <abs>` hashes a *different* local D1 file and data looks empty.
-- **NEVER seed the local D1 with `node:sqlite`** — Node 24's SQLite bumps the file format and Miniflare
+  Assets repo: `npm --prefix /c/dev/exiledata-assets run deploy`.
+- **Worker local dev:** `npm --prefix /c/dev/exiledata-ui run worker:dev` / `run db:migrate:local`.
+  A different cwd or `--persist-to <abs>` hashes a *different* local D1 file and data looks empty.
+- **NEVER seed the local D1 with `node:sqlite`**: Node 24's SQLite bumps the file format and Miniflare
   can't reopen it (all D1 endpoints 500). Seed via `wrangler d1 execute … --local --file`. Recover: delete
   `.wrangler/state/v3/d1/miniflare-D1DatabaseObject/*.sqlite` (keep `metadata.sqlite`) + re-`db:migrate:local`.
-- **`/api/valuation/snapshot` caching:** the worker sends `max-age=0, s-maxage=300` (browsers revalidate cheaply;
-  edge holds 5 min) — a zone **Cache Rule scoped to `/api` = "Respect origin"** stops CF's default 4h Browser
-  Cache TTL from overriding it on cached hits. Token can't purge cache or manage routes/rules (dashboard only).
-  See memory `local-dev-and-deploy`.
