@@ -25,7 +25,7 @@ poe2scout's order is **Runes of Aldur**, so /market (valuation snapshot AND `cx_
 and labelled the long-dead league. Second effect: the cx allowlist is poe2scout's list, so once 1.0
 trading opens its CX rows are FILTERED OUT (and the R2 archive is written filtered) until poe2scout adds
 the league. Check `https://api.poe2scout.com/poe2/Leagues` and `/api/currency/leagues` at every launch.
-**FIXED same day (ui worker):** `pickCurrentLeague` returns null when nothing is current; the cx harvest then
+**FIXED same day (ui `8d70684`, pushed, with the flips gate below):** `pickCurrentLeague` returns null when nothing is current; the cx harvest then
 runs `no_current` mode (pattern-only filter, primary = `pickNewestCxLeague`, the newest softcore league by
 first day/hour in `cx_leagues`, so it self-heals a polluted `is_primary` and flips to the new league on its
 first stored hour); `discoverHarvest` falls back to `cx_leagues.is_primary` and publishes an EMPTY snapshot
