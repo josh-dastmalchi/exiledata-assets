@@ -20,7 +20,7 @@ index lines go stale.
 - These notes are committed to the repo: never put secrets, tokens or personal contact details in them.
 
 ## ⭐ START HERE
-- [Pending work](pending-work.md) — ⭐⭐ THE canonical backlog + DO-NOT-RE-PROPOSE list and ship history; read before pitching anything. 2026-12-11: 1.0.0 game data extracted (uncommitted, second pre-launch build); still owed: unique re-crawl once live, reveals:retire, ship
+- [Pending work](pending-work.md) — ⭐⭐ THE canonical backlog + DO-NOT-RE-PROPOSE list and ship history; read before pitching anything. 2026-12-11: 1.0.0 game data SHIPPED (second pre-launch build); still owed: unique re-crawl once live, then reveals:retire. TODO: investigate Cloudflare's `cf` CLI
 - [PoE2 1.0 launch prep](poe2-1-0-launch-prep.md) — ⭐ 1.0 shipped 2026-12-11: FOLLOW `exiledata-extraction/LEAGUE-LAUNCH.md` (the runbook); launch-day status inside
 - [The two pre-launch 1.0 builds, diffed](poe2-1-0-prelaunch-build-diff.md) — 27308842 vs 27312575: where the saved diff lives, the FK-index-noise trap, AssassinCoin mods = borrowed ascendancy notables
 - [The 1.0.0 extraction](poe2-1-0-extraction.md) — six schema overrides (3 tables silently misaligned), ModDomains renumbered, the catalog-tables hang, Shield split into Tower/Targe/Crest, acts 11-13 endgame, base renames re-keyed by baseItemId, KB2n skill videos, the user's 1.0 calls (swords/daggers/traps, new domains, unverified hideout uniques), the second pre-launch build, art re-encode noise

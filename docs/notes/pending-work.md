@@ -1,5 +1,5 @@
 ---
-description: "THE canonical backlog + do-not-re-propose list + ship history, newest section first. 2026-12-11: 1.0.0 game data extracted, uncommitted (see the top section). 2026-12-10: the 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`); OWED at the 1.0 game update: re-vendor for Dance with Death, `resolve:tree-additions` + `extract:class-icons` on the 1.0 bundle. Older sections hold the traps and corrections (D1 reclaims on DROP; 7429 = DDL committed; never pass `notes --pages`; diff sitemap vs live)."
+description: "THE canonical backlog + do-not-re-propose list + ship history, newest section first. 2026-12-11: 1.0.0 game data SHIPPED (assets `f255ff6`, ext `05fc847`, ui `a654d92`); owed: unique re-crawl once the game is live, THEN `reveals:retire`. TODO: investigate Cloudflare's `cf` CLI. 2026-12-10: the 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`); OWED at the 1.0 game update: re-vendor for Dance with Death, `resolve:tree-additions` + `extract:class-icons` on the 1.0 bundle. Older sections hold the traps and corrections (D1 reclaims on DROP; 7429 = DDL committed; never pass `notes --pages`; diff sitemap vs live)."
 type: project
 updated: 2026-12-11
 ---
@@ -8,14 +8,22 @@ updated: 2026-12-11
 
 Read this first, then the per-feature memories for detail.
 
-## 🚧 2026-12-11 — 1.0.0 game data EXTRACTED, nothing committed or pushed yet
-The whole pipeline ran on the 1.0 install (build 27308842): tables, resolve, catalogs, notes, changelog,
-snapshot, art, class icons, hover posters, videos, `sync:ui`, UI build. Everything is in the working trees of
-all three repos. What it took is in [poe2-1-0-extraction](poe2-1-0-extraction.md); the reveal gate in
-[reveals-retirement-1-0](reveals-retirement-1-0.md). The user's answers are applied and the 1.0 301s are in
-`exiledata-ui/public/_redirects`. Re-run on the second pre-launch build (27312575). Still owed: a unique
-re-crawl ONCE THE GAME IS LIVE (116 uniques are shown from the reveal until one sees them), `reveals:retire`
-(not run), then commit and ship (assets first). Run `reveals:retire` only AFTER that crawl: before it, the
+## 📋 TODO (added 2026-12-11) — investigate `cf`, Cloudflare's new CLI
+wrangler 4.173's banner (seen on the assets deploy) says `cf` 1.0 is now Cloudflare's recommended default
+CLI, used alongside Wrangler, with typed Workers config and reusable builds. Investigate whether it helps
+here: the assets Pages deploy (`exiledata-assets/scripts/deploy.mjs`), the UI Worker deploy and Workers
+Builds, the hand-applied D1 migrations, and `worker:dev`. Docs: https://developers.cloudflare.com/cf/.
+Read-only first (`npx cf migrate --dry-run` previews a migration); installing it or changing a project needs
+the user's go-ahead. Note any new leading token it would need in the Bash allowlist.
+
+## ✅ 2026-12-11 — 1.0.0 game data SHIPPED, all three pushed (assets `f255ff6` deployed first, ext `05fc847`, ui `a654d92`)
+The whole pipeline ran on the 1.0 install, first on build 27308842 and again on the second pre-launch build
+27312575 (the shipped one): tables, resolve, catalogs, notes, changelog, snapshot, art, class icons, hover
+posters, videos, `sync:ui`, UI build (8731 routes, verify-build clean). What it took is in
+[poe2-1-0-extraction](poe2-1-0-extraction.md); the reveal gate in [reveals-retirement-1-0](reveals-retirement-1-0.md).
+The user's answers are applied and the 1.0 301s are in `exiledata-ui/public/_redirects`. Still owed: a unique
+re-crawl ONCE THE GAME IS LIVE (116 uniques are shown from the reveal until one sees them, and 48 unrevealed
+new uniques have no page), then `reveals:retire`. Run `reveals:retire` only AFTER that crawl: before it, the
 cut drops the scraped keyword popups (`keepRevealedUniques` keeps unique popups only), and copy-catalog
 learns the keyword links for hand-typed unique lines from those popups, so the still-shown revealed uniques
 would lose underlines (Stun, Freeze, Ignited...). Checked 2026-12-11: 104 learned labels fall to 43.
