@@ -96,7 +96,7 @@ index lines go stale.
 ## Data models / quirks
 - [Minion command skills](minion-command-skills.md) — "Command: {0}" → minion skill has NO dat join (4 tables ruled out); derived 3-pass join; minion rows scale with minion level
 - [Augments data model](augments-data-model.md) — /augments; per-slot effects from SoulCoreStats.StatCategory
-- [Flask/charm data model](flask-charm-data-model.md) — charges via ComponentCharges; recovery + charm duration extracted
+- [Flask/charm data model](flask-charm-data-model.md) — charges via ComponentCharges; recovery + charm duration extracted; immunity charms' effect is the buff Description (no stats)
 - [Amulet instilling recipes](amulet-instilling-recipes.md) — ✅ SHIPPED as a recipe on each notable's page (NOT a list). `Blight*` is a CODENAME
 - [Affix zero-spanning range bug](affix-zero-spanning-range-bug.md) — ✅ FIXED 2026-08-26: `(-40—40)% reduced X` rendered with the wrong DIRECTION. Suspect it whenever an affix text match fails
 - [Liquid emotion schema quirks](liquid-emotion-schema-quirks.md) — ⚠️ the Emerald/Sapphire swap is NO LONGER TRUE; the map is DERIVED per run. ⭐ encode the EVIDENCE, not the conclusion, when compensating for an upstream bug

@@ -1,7 +1,7 @@
 ---
 description: "Where PoE2 flask/charm charges, effects, recovery, and charm duration live in the dat"
 type: reference
-updated: 2026-07-21
+updated: 2026-12-11
 ---
 
 # Flask/charm data model
@@ -13,6 +13,7 @@ Current (0.5.4c) — all emitted on `flask: { type, life?, mana?, recovery?, dur
 - **Life/mana recovery amount + window**: `Flasks.{LifePerUse, ManaPerUse, RecoveryTime}` — NOW POPULATED (Lesser Life Flask = 50 life over `RecoveryTime` 30 → 3.0s). `RecoveryTime` is deciseconds (/10). Only life/mana flasks fill these.
 - **Charges** ("Consumes 20 of 40"): `ComponentCharges`, keyed by base metadata Id (`BaseItemTypesKey`) → `MaxCharges`, `PerCharge`. (`MaxCharges2`/`PerCharge2` extracted but unused.)
 - **Charm granted effect** ("+25% to Fire Resistance"): `Flasks.UtilityBuff[]` → `UtilityFlaskBuffs.{BuffDefinition, StatValues}` → `BuffDefinitions.Stats[]`, rendered via `renderStatList`. Life/mana flasks have `UtilityBuff: []` → no effect line.
+  - ⚠️ The 8 **immunity charms** (Thawing, Staunching, Antidote, Dousing, Grounding, Stone, Silver, Cleansing) grant a buff with NO stats; their effect exists only as `BuffDefinitions.Description` ("All Ignite has been removed from you, and Ignite cannot be inflicted on you."). Until 2026-12-11 they rendered no effect line at all; resolve.ts now falls back to the Description when the stats render nothing. The `Grants Immunity to X for 4 seconds if used while…` / `Immunity to X during Effect` stat-description lines are PoE1 flask leftovers, not the PoE2 charm text; PoB hand-writes its own ("Immune to Ignite", Cleansing blank).
 - **Charm duration** ("Lasts N Seconds"): utility flasks have no life/mana window, so their `Flasks.RecoveryTime` IS the buff duration (uniformly 3–4s; Golden Charm 1s) — emitted as `flask.duration = RecoveryTime/10` in the `else` branch at resolve.ts (~line 1082). NOTE: meaning inferred from data shape, **not yet cross-checked in the live game** — verify a charm's shown duration in-game; revisit the mapping if it mismatches. `RecoveryTime2` just duplicates `RecoveryTime` (unused).
 - Charm **trigger** ("Used when you take Fire damage from a Hit") is the base's single implicit mod (`implicitLines`).
 
