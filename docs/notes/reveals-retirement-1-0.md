@@ -74,10 +74,17 @@ The original design list, for reference:
    Extraction, `sources/patch-notes-1.0.0.json`). After retirement the option card loses its skill.
    Replace with a data join (the 1.0 unique's granted skill, `grantedByUnique` in copy-catalog) or the
    link silently disappears.
+   ✅ DONE + SHIPPED 2026-12-11: it is a BASE item, not a unique. `resolve-skilltree` now lists every
+   granted name (`grants`), and copy-catalog writes `skilltree/granted-items.json` from the base's
+   `inherentSkills` + our gem record (no cost line). Reveals were already inactive by then, so the card
+   and the 26 option-skill links had gone blank on the 1.0 data; this restored them.
 2. **Tree skill links** (`variant-choices.ts` `skillRoutes`, `stat-text.ts`, `passives-tree-page.ts`
    calls `reveals.load()`): live catalog first, reveal page as fallback. After 1.0 data lands every
    1.0 ascendancy skill should resolve from the catalog; any that still doesn't is a NAME mismatch
    between reveal and shipped data. The `reveals.load()` call can go once nothing needs it.
+   ✅ DONE + SHIPPED 2026-12-11: `skillRoutes` removed; all 92 granted names resolve from the catalog
+   via `granted-skills.json`. The tree page no longer loads reveals; ascendancy-detail still does, for
+   its revealed-ascendancy panels.
 3. **Revealed gem pages**: 26 new skills/supports got real `/items/gem/<slug>` pages via `popupToGem`
    (GGG props verbatim as `revealedProps`). If a shipped name differs from the revealed one, that URL
    drops out of the build. Same for NEW revealed uniques (e.g. Molten Tenet "formerly Infernoclasp", The
@@ -163,7 +170,8 @@ badges, per-card notes).
   unreleased names.
 - **Tree export vs bundle timing**: GGG's tree export shipped a day before the game update, so
   tree-additions could not be regenerated in that window (hence the "ignore released classes" rule).
-  Dance with Death is reworked in the notes but absent from the preview export, so it is NOT redirected.
+  Dance with Death is reworked in the notes but absent from the preview export. The user confirmed 2026-12-11
+  that GGG removed it from live 1.0, so it now 301s to /passives.
 - **Retirement report noise**: "50% reduced X" vs a shipped "(-25–25)% increased X" reads as two
   unmatched lines; a single revealed roll inside the shipped range counts as unchanged.
 - **Never answered**: whether `scraped/fullrelease.json` went up with the 2026-11-07 stream (its entries

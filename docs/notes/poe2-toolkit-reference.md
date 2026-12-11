@@ -54,6 +54,17 @@ Update 2026-12-11: TAKEN, past 1.2.0. exiledata-ui now runs **tree-core 2.0.0** 
 2026-12-07): PoB-style allocation, so picking a choice drops its allocated sibling (the pick-one guard
 above is no longer missing). The `withOverrideNodes` workaround (`override-nodes.ts`) is still in place.
 
+**2026-12-11 sweep (origin/main `5fde1a0`):** 37 commits, all 1.0. **tree-core 3.1.1** (3.1.0 never reached npm).
+3.0 is BREAKING: `WeaponSet = 1|2|3` (Master at Arms' Manifold Master grants set III) and weapon-set paths detour
+around unallocated keystones/sockets (PoB #2624). Added: variant nodes (`isMultipleChoiceVariant` + `options`,
+`variantChoices` on the allocation, `chooseVariant`, unlock-on-pick, `alternateClassStarts`), `pointUsage`,
+`passivePointBonus`, `weaponSetPointBonus`, `pruneAllocation`, `effectiveStatLines`; `<tag>{text}` markup stripped.
+Still NOT fixed: `overridePairs` targets dropped, arcs read only from `raw.edges`. **tree-extractor 2.0** builds a
+GGG-export-shaped `data.json` + atlases straight from the game files (released content only, granted skills/items,
+variant picks, point budget). Its `DATA.md` is the best map of the tree's game data, and it records that the 1.0.0
+preview export predates live 1.0.0.1 (older Owl Feathers value, a fixed typo, Blood Mage 13254 missing). Live CDN
+patch at that time: **1.0.0.2**.
+
 **BC decoder porting verdict (2026-07): DONE — vendored, ImageMagick dropped entirely.** Supersedes
 the earlier "keep ImageMagick" call. We vendored the toolkit's `image/bc7.ts` + `decodeDds` verbatim
 into `dat-export/bc7.ts` + `dat-export/dds.ts` (attribution in repo `NOTICE.md`), added `ddsToWebp`

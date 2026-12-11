@@ -144,6 +144,7 @@ index lines go stale.
 - [.psg tree graphs](psg-tree-graphs.md) — the bundle ships the atlas (574) + Genesis (248) trees as .psg; format cracked byte-clean
 - [Atlas tree feature](atlas-tree-feature.md) — ⭐ the sprite bible: CONTENT-HASH every sheet, 3 causes of header seams
 - [Skill tree feature](skilltree-feature.md) — /passives list+changes and /passives/tree SHIPPED; doc SKILLTREE-DESIGN.md (extraction repo)
+- 2026-12-11 tree review: preview export == 1.0 bundle bar Blood Mage 13254; Dance with Death REMOVED (user; page 301s); tree skill/item links now from our data, reveals no longer needed; tree-additions KEPT dormant; tree-core 3.1.1 + tree-extractor 2.0 upstream, UI still on 2.0.0 (see skilltree-feature, app-side-upstream-fixes, poe2-toolkit-reference)
 - [tree-core upstream findings](tree-core-upstream.md) — findings vs tree-core 1.0 (orbit radii recovered); 2.0 dropped the wrong comments, `Scene.centre` still required
 
 ## Open threads

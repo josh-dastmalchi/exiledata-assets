@@ -52,9 +52,21 @@ target path), never `npx prettier <abs>` from another cwd.
 curved links moved onto nodes as `connections: [{to, orbit, orbitX?, orbitY?}]` (same fields, rebuilds exactly).
 tree-core reads arcs ONLY from `edges`, so without the rebuild every curve silently draws straight. Rebuilt in
 vendor-skilltree.mjs + resolve-tree-additions.ts. 1.0 also repurposed 55 notable ids and removed 19 notables:
-all 74 slugs 301 to /passives (user's call). ⚠️ The 1.0 PREVIEW export OMITS Dance with Death entirely (no
-name, id, stats or blank node), yet the 1.0 notes rework it and move it to the Duelist area, so it is NOT
-removed: never 301 it. A missing node in a preview export is not a removal; check the patch notes first.
+all 74 slugs 301 to /passives (user's call). The 1.0 preview export omits Dance with Death entirely, though
+the 1.0 notes say it was reworked and moved to the Duelist area. **User, 2026-12-11: it is NOT live, GGG removed
+it.** Its keystone page now 301s to /passives like the others (ui `_redirects`). Lesson kept: a node missing from
+a preview export is not automatically a removal; check the game's `.psg` and ask the user.
+
+**Preview export vs the 1.0 bundle (checked 2026-12-11, Steam build 27312575, scratch `tree-vs-bundle.ts`):** the
+same 5592 nodes, with positions, links, names and stat values identical. The game's `.psg` places 21 more: 19 quest
+boons (Medved's Boon...; the game never draws them), Blood Mage 13254 "Minion Damage" (LIVE per poe2-toolkit, so the
+export lacks a real node; resolve-tree-additions drops it as unshipped) and 53403 "[DNT] Risen Flesh". ⚠️ **Dance
+with Death (gid 14226) is NOT in the game's `.psg` either**: its `PassiveSkills` row and the reworked stat text
+("Danced with Death") ship, but nothing places it. The user confirmed it is removed in live 1.0 (2026-12-11):
+leftover data, despite the notes. tree-additions regenerated EMPTY on the 1.0 bundle. **User, 2026-12-11: KEEP the
+pipeline dormant** (resolver, copy-catalog block, `mergeAdditions`, the `unreleased` flag): the game files still
+place unreleased ascendancies (Duelist3, Shadow3, Druid3, Marauder/Templar), so the next announced class needs it.
+Don't re-propose removing it; to use it, add the class to `ANNOUNCED_CLASSES`.
 
 **Decisions:** repo split — data + diff logic in `exiledata-extraction`, sprite atlases in
 `exiledata-assets`. Use toolkit's `tree-core` (zero-dep geometry + `ggg/normalize`) directly/ported;

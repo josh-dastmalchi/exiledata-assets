@@ -1,5 +1,5 @@
 ---
-description: "THE canonical backlog + do-not-re-propose list + ship history, newest section first. 2026-12-11: 1.0.0 game data SHIPPED (assets `f255ff6`, ext `05fc847`, ui `a654d92`); owed: unique re-crawl once the game is live, THEN `reveals:retire`. TODO: investigate Cloudflare's `cf` CLI. 2026-12-10: the 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`); OWED at the 1.0 game update: re-vendor for Dance with Death, `resolve:tree-additions` + `extract:class-icons` on the 1.0 bundle. Older sections hold the traps and corrections (D1 reclaims on DROP; 7429 = DDL committed; never pass `notes --pages`; diff sitemap vs live)."
+description: "THE canonical backlog + do-not-re-propose list + ship history, newest section first. 2026-12-11: 1.0.0 game data SHIPPED (assets `f255ff6`, ext `05fc847`, ui `a654d92`); owed: unique re-crawl once the game is live, THEN `reveals:retire`. TODO: investigate Cloudflare's `cf` CLI. 2026-12-10: the 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`); OWED at the 1.0 game update (Dance with Death closed: removed, 301'd): `resolve:tree-additions` + `extract:class-icons` on the 1.0 bundle. Older sections hold the traps and corrections (D1 reclaims on DROP; 7429 = DDL committed; never pass `notes --pages`; diff sitemap vs live)."
 type: project
 updated: 2026-12-11
 ---
@@ -34,6 +34,8 @@ Verified live: tree-data has 1995 arcs and the Duelist ascendancies; old notable
 Details + the `edges` format trap in [skilltree-feature](skilltree-feature.md). **OWED at the 1.0 game update:**
 - Re-vendor the tree when GGG updates the export: Dance with Death is MISSING from the preview export (1.0 notes
   rework it); its page 404s until then. User chose to wait, not to carry it forward.
+  Update 2026-12-11: CLOSED. The user says GGG removed it from live 1.0; its keystone page now 301s to /passives
+  (ui `_redirects`, shipped 2026-12-11 with the tree skill-link fix).
 - `resolve:tree-additions` on the 1.0 bundle (Duelist already out of ANNOUNCED_CLASSES) and
   `extract:class-icons` (Duelist + Shadow icons are blank).
 - The notes-vs-tree scan (scratchpad, may be gone) found no other discrepancy across 376 entries.

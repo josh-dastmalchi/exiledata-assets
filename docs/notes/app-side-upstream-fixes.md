@@ -37,5 +37,20 @@ ships now. The cost is that workarounds go stale silently, so they have to be li
 - **`exiledata-ui/.../skill-tree/tree-scene.service.ts` (`ascendancyFlavour`)**: parses ascendancy flavour banners
   from the raw export because tree-core drops them.
 
+## Walk of 2026-12-11 (GGG export still `73854d1` "1.0.0 preview"; tree-core 3.1.1 released upstream)
+
+- edges rebuild: STILL NEEDED. Export unchanged, and tree-core 3.1.1's normalizer still reads arcs only from `raw.edges`.
+- `replaces` synthesis: STILL NEEDED (export unchanged).
+- `withOverrideNodes`: STILL NEEDED. tree-core 3.1.1 reads `skillOverrides` for attribute choices and variant picks
+  only; the `overridePairs` targets are still dropped.
+- `variant-choices.ts`: tree-core 3.x now does most of this natively (variant `options`, `chooseVariant`, unlock on
+  a pick, Pathfinder alternate class starts, `<tag>{text}` stripping). The UI is still on 2.0.0. Ours does more
+  (granted-skill cards, a warband swap that MOVES points instead of pruning them), so replacing it is a migration,
+  not a deletion.
+- `ascendancyFlavour`: STILL NEEDED.
+- Not upstream, but temporary: the tree-additions plumbing (empty at 1.0; KEPT dormant by the user's call, see
+  [skilltree-feature](skilltree-feature.md)) and the tree's reveal lookups (`itemSkills`, `skillRoutes`; REPLACED
+  2026-12-11 by `grants` in skilltree.json + `granted-items.json`, see [reveals-retirement-1-0](reveals-retirement-1-0.md)).
+
 Related: [poe2-toolkit-reference](poe2-toolkit-reference.md), [tree-core-upstream](tree-core-upstream.md),
 [poe2-1-0-launch-prep](poe2-1-0-launch-prep.md).
