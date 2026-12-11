@@ -1,0 +1,41 @@
+---
+description: "User rule 2026-12-11: fix gaps in upstream sources (GGG's tree export, tree-core) in OUR code, record each workaround here, and look for the real fix at every update. Lists the live workarounds."
+type: feedback
+updated: 2026-12-11
+---
+
+# Fix upstream gaps in our code; re-check them at each update
+
+User, 2026-12-11: *"we'll fix things in app, just note what we did, and to look for real fixes when we update."*
+
+This replaces the 2026-07-22 advice in [classes-guide-section](classes-guide-section.md) ("don't reverse-engineer
+overrides in the app layer; fix the tree-core normalizer, open a PR upstream").
+
+**Why:** an upstream fix (a GGG export change, a poe2-toolkit release) is out of our hands or slow; an app-side fix
+ships now. The cost is that workarounds go stale silently, so they have to be listed and checked.
+
+**How to apply:**
+- When an upstream source is wrong or incomplete, fix it in our code. Say so in a code comment AND add it to the list
+  below (what it compensates for, and how to tell upstream has caught up).
+- At every game update and every tree-core bump, walk the list. If upstream now does it, delete our workaround and
+  its line here. A workaround that compensates for a bug can invert the data once upstream fixes the bug
+  ([liquid-emotion-schema-quirks](liquid-emotion-schema-quirks.md)), so prefer workarounds that turn themselves off.
+
+## Live workarounds (2026-12-11)
+
+- **`exiledata-assets/scripts/vendor-skilltree.mjs`: rebuilds the top-level `edges` table** the 1.0 export dropped
+  (arcs moved to per-node `connections`). Only runs when `edges` is missing.
+- **`vendor-skilltree.mjs`: synthesizes `replaces` for Abyssal Lich** (`REPLACING = { Witch3b: 'Witch3' }`). The
+  1.0.0 export omits it and tree-core then drops the ascendancy from the picker. Logs "already has replaces" once
+  the export ships the field; then delete the entry. Verified 2026-12-11: Abyssal Lich in the Witch picker, its art
+  on the Lich disc. A NEW replacing ascendancy (one with no start node of its own) needs adding to the table.
+- **`exiledata-ui/.../skill-tree/override-nodes.ts` (`withOverrideNodes`)**: merges the `skillOverrides` targets
+  that tree-core's `normalizeGggTree` drops (it keeps only `generic_attribute*`), so class/ascendancy overrides
+  resolve (ui `edf0822`). A no-op once tree-core keeps them.
+- **`exiledata-ui/.../skill-tree/variant-choices.ts`**: pick-one variant options and their unlocks, plus a mirror
+  of tree-core's unexported keyword cleanup. Goes away if tree-core exports or handles it.
+- **`exiledata-ui/.../skill-tree/tree-scene.service.ts` (`ascendancyFlavour`)**: parses ascendancy flavour banners
+  from the raw export because tree-core drops them.
+
+Related: [poe2-toolkit-reference](poe2-toolkit-reference.md), [tree-core-upstream](tree-core-upstream.md),
+[poe2-1-0-launch-prep](poe2-1-0-launch-prep.md).

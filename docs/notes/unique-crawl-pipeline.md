@@ -1,0 +1,355 @@
+---
+description: "Archive-first unique crawl. ⭐ 2026-09-05 BUILT AND RUN: the 0.5.5 bucket exists (targeted, 25 crawled + 444 carried, 4 min): per-policy limiters (full crawl 1.9 h → ~45 min), `archive --since --plan` targeted re-crawl (0.5.4d→0.5.5 = 25 uniques not 469), failures now exit 1, search-time mutated:false, Sunsplinter's permutation pools + a shattered-stat guard. ⚠️ AND the big one: `item.mutated` is a CAPABILITY flag, not a history flag — the derive keyed on it for two patches and Hateforge shipped 2 of 5 mods. CRITICAL RULES: reduceItem is a DENYLIST; derives read both trade shapes; staleness is DAT-based; a value retune IS in the dat. `npm run crawl:post` now runs the whole offline tail. Left: /uniques/changes (unbuilt), staleness as a hard gate."
+type: project
+updated: 2026-12-11
+---
+
+# Unique crawl pipeline
+
+## 2026-09-05 — FIRST TARGETED CRAWL RUN (ext `7f6d63b` + `5c47551` bucket + `c3a90d2` data · ui `b1a3228`)
+
+**0.5.5 bucket exists: 25 crawled + 444 carried, ~4 min wall clock (186 s of it rate-limit waiting), exit 0,
+no failures, every roster unique has a snapshot.** Staleness now says "archive up to date (0.5.5/Forbidden
+Rites)". The 18 uniques that were empty in 0.5.4d came back empty AGAIN — two independent observations, so
+treat them as genuinely unlisted, not an outage.
+
+**Data won: 3 uniques improved, all 3 of the overlay readme's DEFERRED entries that had listings** —
+Rathpith Globe 3→5 mods, The Vertex 3→5 (poolHint 2→0), The Adorned poolHint 2→0. All three were
+cultivated-only in 0.5.4d. The 4 crawled for a patch-note/affix reason came back IDENTICAL, which is the
+useful negative result. **Sunsplinter is NOT fixed by crawling** — see below.
+
+### ⚠️ Two traps the first real run exposed (both now fixed)
+
+1. **`unique-mods.changes.json` was OVERWRITTEN per diff, silently destroying patch history.** Running
+   `diff 0.5.4d 0.5.5` erased the committed 0.5.4b→0.5.4d entry and the 26 structural events it fed into
+   unique-retunes (279 uniques → 271). **A crawl bucket can only be taken DURING its own patch, so an
+   overwritten transition is unrecoverable.** The file now holds ONE ENTRY PER TRANSITION and accumulates
+   (`parseDiffHistory` migrates the legacy shape; `mergeDiffEntry` replaces only the same pair; both pure +
+   tested). Its only consumer is resolve-unique-retunes.ts — it is NOT synced to the UI.
+2. **A sampling fix diffs as a game change.** Rathpith Globe and The Vertex "gained" two mods each, which
+   would have published an invented 0.5.5 patch note. The diff now flags `suspect: 'basis'` when either
+   side was `mutatedOnly` (mods derived from cultivated items), drops it from the headline count, and
+   retunes skips it. Also: `summary.carriedForward`/`observed`, because a carried snapshot diffs as
+   "unchanged" only because it is the same bytes — an assumption, not a measurement. The derived
+   provenance of a targeted bucket now carries `mode/carriedFrom/crawled/carried` for the same reason.
+
+### ✅ Sunsplinter SHIPPED (ext `c2fc251` · ui `2ec1b85` + `2d1fbf0`) — and the old notes were wrong twice
+
+Bound as **two `count: 1` pools** via dat-derived member sets (`elementalGemLevelSpread`,
+`maxElementalResistSpread` in `resolve-pool-sources.ts`, the `affixGroup` pattern Atziri's Splendour
+uses); the 6-row completeness is the evidence the family is whole, and a `warnOnce` fires if either stops
+being 6. Detail page now shows the Evasion line + two complete 6-member pools. **Verified in the browser.**
+
+⭐ **The generalised guard: `classify` now reports `shattered`** — a stat present in ≥90 % of listings whose
+keyed mod never clears the threshold — and `derive-mods` warns loudly with ids/counts/ranges. **This was
+the only loss class here that produced NO output at all.** It reports and never repairs, and says so in the
+message. Suppressed once a unique has an overlay entry (same convention as `poolHint`). Verified against
+real data: catches all 6 of Sunsplinter's stats, and correctly CLEARS Adonia's Ego (its `poolHint: 1` is a
+genuine varying mod, not this bug — so Adonia's Ego is the one DEFERRED entry still genuinely open).
+
+⚠️ **Found while looking at the page: multi-line pool members rendered as one run-on line.** The dat joins
+a mod's lines with `\n` and `<li>{{ mem }}</li>` collapses them, so each alternative read as one
+three-clause sentence. Fixed with `whitespace-pre-line` + `gap-y-2` (the gap BETWEEN alternatives must
+exceed the line spacing INSIDE one). Latent since Loreweave/Grip of Kulemak; only obvious once a pool was
+6-of-6 multi-line. **Building it and looking at it is what caught this — the JSON was already correct.**
+
+### (superseded, kept for the diagnosis) Sunsplinter: the old notes were WRONG twice over
+
+`classify` keys mods as `statId + magnitude range`. Six of Sunsplinter's seven stats appear in 20/20
+listings but report the ROLLED value as a POINT range (1..1 / 2..2 / 3..3), so one stat becomes three keys
+with counts like 13/6/1 and none clears the 90 % threshold. All six drop out of `fixed`; `poolHint` becomes
+6. **The site shows 1 of 7 mods. Re-crawling cannot fix it** (it reproduces in every bucket, 0.5.5
+included), so the overlay readme's "DEFERRED — need regenerated `fixed`" is a misdiagnosis.
+**And the old fix note ("merge point rolls into the OBSERVED range 1–3") is also wrong.** Every listing is
+a PERMUTATION: exactly one each of +1/+2/+3 spread over Fire/Cold/Lightning, twice. The dat says so
+outright — `UniqueAdditionalElementalGemLevels1..6` and `UniqueMaximumElementalResistances1..6`, all 3!
+permutations. Rendering `(1–3)` would state a different, wrong item.
+**Correct fix (UNBUILT, ~1 h):** two `affixGroup(/^UniqueAdditionalElementalGemLevels/)` /
+`(/^UniqueMaximumElementalResistances/)` sets in `resolve-pool-sources.ts` (same pattern as Atziri's
+Splendour), a Sunsplinter overlay entry with two pools of `count: 1`, `complete: true`, and drop it from
+the readme's DEFERRED list. Plus a general guard: **warn when a stat id is present in ≥90 % of listings but
+no modKey clears the threshold** — that is the silent-drop signature and today it prints nothing.
+
+## 2026-09-05 — BUILT (ext `fd15c80` code + `d4da1b1` data · ui `506b86b` — all PUSHED 2026-09-05)
+
+Everything in the assessment below is now implemented, plus one thing the assessment did not know about.
+Canonical write-up: `UNIQUE-CRAWL-DESIGN.md`'s 2026-09-05 section. New modules: `trade-limiter.ts`,
+`crawl-targets.ts` (both unit-tested; suite 77 → 112 tests).
+
+### ⚠️⚠️ `item.mutated` is a CAPABILITY flag, not "this listing was cultivated"
+
+**The pipeline keyed its cultivation filter on the wrong field for two patches, and it was wrong in BOTH
+directions at once.** Measured on the live API and both archived buckets:
+- `item.mutated` is true on 280 listings across **exactly 22 uniques** in 0.5.4d, and all 22 are
+  cultivation-CAPABLE (all appear in `vaal-cultivation.json`). **No snapshot in either bucket is mixed** —
+  a unique's listings all carry it or none do — and trade's own `mutated:true` search returns ZERO for
+  those uniques. The 0.5.4b bucket has no such field at all, so the old test was a silent no-op there.
+- The real signal is **per-mod `flags:{mutated:true}`**, present in both trade shapes (131 mods in 0.5.4b,
+  108 in 0.5.4d). Such items are also `corrupted`, and `mutated:true` returns exactly them.
+
+So `deriveOne` discarded every listing of the 22 capable uniques (hence all 22 falsely `mutatedOnly` and
+warned about every run) while letting most genuinely cultivated ones through. **Hateforge shipped 2 of its
+5 mods** on the live site because 19 of its 20 listings were cultivated. Fixed via `isCultivatedListing`
+(exported + tested); after the fix, 7 uniques have cultivated listings excluded and only 3 are genuinely
+cultivated-only (Rathpith Globe, The Adorned, The Vertex). `reduceItem`'s own comment had already recorded
+that 3.29.0 moved these flags inline per mod; the derive was never moved with it.
+
+⭐ **THE LESSON: a filter that silently does nothing looks exactly like a filter that works.** This only
+surfaced because I checked whether the NEW search-side filter actually bound instead of assuming it did
+(Coward's Legacy: 860 unfiltered / 855 with `mutated:false` / 5 with `mutated:true`). The first sign was
+an absurd result — a search that excluded cultivated items returning items that reported `mutated: true`.
+**That contradiction WAS the bug; chase it rather than explaining it away.**
+
+### What shipped
+
+- **`trade-limiter.ts`** — one `Limiter` per policy (search / fetch / data), seeded with the measured
+  defaults, **replaced by the advertised `x-rate-limit-*` rules on the first response**, at a 90 % margin,
+  and **reconciled against the server's `-state` counts** so a re-run doesn't start out believing every
+  window is empty. Models the 600/3 h search cap. Confirmed live: it adopts `3/5s, 8/10s, 15/60s, 60/300s,
+  600/10800s` (search) and `6/4s, 12/4s, 16/12s, 100/300s, 1000/10800s` (fetch).
+- **`crawl-targets.ts` + `archive --since [<ver>] [--plan]`** — `--plan` is OFFLINE and needs no cookie.
+  Targets = dat Uniques delta ∪ carriers of changed/removed `Unique*` affixes ∪ patch-note-named uniques ∪
+  the previous bucket's empty + cultivated-only snapshots. Everything else is copied forward stamped
+  `carriedFrom`; the manifest entry gains `mode:"targeted"`. **0.5.4d→0.5.5 = 25 uniques, not 469.**
+  Two refusals: an unspanned range is `covered:false`, and an **ADDED `Unique*` affix is a GAP** (a gained
+  mod is not attributable offline) needing `--accept-gaps`. Measured across all 23 transitions this splits
+  perfectly: content patches (0.2.0/0.3.0/0.4.0/0.5.0) added hundreds, every hotfix added none.
+- **Robustness:** failures collected + retried once + listed + **exit 1**, bucket diffed against the
+  roster; `--refetch-empty`; deepen-to-20 only on POOL-category variance (was firing on 118 of 451);
+  stat templates re-fetched every run (the cache had no expiry, so a new bucket rendered old wording).
+
+### Verified by running it, not by reading it
+A controlled `--since --limit=3` run produced a real bucket (3 crawled + 425 carried + manifest + stats
+union + the exit-1 gate), then was deleted and the manifest restored. **`--limit` deliberately refuses to
+carry forward a target it didn't reach** — that would silently bake a stale snapshot in.
+
+---
+
+## 2026-09-05 — crawl-speed assessment (superseded by the section above; kept for the measurements)
+
+**Where the time goes (0.5.4d bucket, 469 eligible uniques):** 451 searches + ~590 fetches (10 ids per fetch; 118 uniques
+deepened to 20) ≈ 1040 requests. `throttle()` applies ONE hardcoded rule set to every request (`[3,5] [8,10] [15,60]
+[45,300]`), so the 45/300 s rule binds → ≈ 1.9 h. Network time is irrelevant; it is pure waiting.
+
+**1. Search and fetch are SEPARATE rate-limit policies, and the code pools them.** Live headers 2026-09-05 (one probe each):
+- search `x-rate-limit-policy: trade-search-request-limit` · account `3:5:60` · ip `8:10:60, 15:60:120, 60:300:1800, 600:10800:3600`
+- fetch `x-rate-limit-policy: trade-fetch-request-limit` · account `6:4:10` · ip `12:4:60, 16:12:60, 100:300:300, 1000:10800:1800`
+- `x-rate-limit-ip-state` / `-account-state` give the CURRENT counts per window (`1:300:0` = 1 used, window 300 s, 0 s penalty).
+Fetches never touch the search budget. One limiter per policy, rules AND state read from the headers (not guessed), leaves
+451 searches at 60/300 s ≈ 38 min with fetches fitting in the gaps. Also model the 600-per-3 h search cap (a re-run inside
+3 h of a full crawl can trip it; the code's comment guessed "60:300" and never knew about it). Keep a margin (~90 %).
+`data/filters` and `data/stats` carried NO rate-limit headers.
+
+**2. A TARGETED re-crawl set is derivable** (contradicts the old "value retunes are invisible in the dat" line in `staleness`
+and in this memory): `catalog-changes.json`'s **Affixes** section records every `Unique*` mod change (unique-retunes.ts
+already joins it). Target set = dat Uniques delta ∪ uniques carrying a changed `Unique*` affix (join is TEXT-based via the
+crawl link, 89.3 % attributable, so state the gap) ∪ uniques named in the patch notes. For 0.5.5: 0 new uniques; 6 changed
+affixes, ALL wording only (bleed-duration text ×4, "Melee Damage against Heavy Stunned", "Spell Critical"), one carrier
+matched (Nazir's Judgement); notes name Chernobog's Pillar, From Nothing, Prism of Belief → ~4 searches instead of 469.
+**Semantic cost the user must decide:** untouched uniques would be COPIED FORWARD into the new bucket (stamp
+`carriedFrom`), so their `total`/league availability is stale. Today a bucket = a full live snapshot.
+
+**3. trade2 has a `mutated` misc filter ("Cultivated Vaal Unique", true/false).** Searching `mutated:false` removes the
+280 cultivated listings (5 % of the sample) and the 22 `mutatedOnly` uniques at ZERO extra requests. `corrupted:false` also
+exists; DON'T use it (some uniques trade mostly corrupted). Full misc filter list: identified, fractured_item, corrupted,
+sanctified, twice_corrupted, mutated, veiled, desecrated, crafted, foreseeing, mirrored. `trade_filters.collapse:true`
+collapses listings by account (more distinct sellers per page).
+
+**4. Robustness gaps in `archive`:** (a) a row failing after 4 retries is logged `!` and SKIPPED; the summary neither counts
+nor lists failures and exits 0 (that is how the 503 window silently cost 15 uniques) → collect, retry once at the end, list,
+exit 1; (b) a 0-listing result is written as a snapshot and never retried on resume (18 empties in 0.5.4d) → `--refetch-empty`;
+(c) `templates()` caches `.cache/trade-stats.json` forever once fetched (absent today, so harmless now) → refresh every
+archive run; (d) the deepen-to-20 `varies` trigger fires on corruption implicit/enchant differences, not just pool mods
+(118/451 deepened) → compare pool categories only (`isPool`).
+
+**5. Not code: crawl timing.** Forbidden Rites was 3 days old; The Burden of Shadows had 3 listings. An early-league crawl
+bakes in thin samples and empties; wait 1 to 2 weeks. Never crawl Standard for sample depth: it holds LEGACY rolls.
+
+**6. Bucket size, corrected:** the 22.8 MB is the 2-space pretty-print (9.6 MB compact); `extended` is 0.6 MB (only `hashes`
+now), `explicitMods` 4.5 MB, `properties` 1 MB. Adding `extended` to the denylist (old backlog note) buys nothing. Git
+compresses either. Separately: the extraction repo had 597 MiB of LOOSE objects and zero packs (`gc.auto` default, never ran);
+a manual `git gc` would pack + delta the two buckets. Out of the crawl's scope.
+
+**Still true:** `staleness` is warn-only in `sync:ui`, no hard gate; `/uniques/changes` unbuilt; staleness for 0.5.5 says no
+re-crawl due (0.5.4d → 0.5.5, 3 transitions, 0 unique changes). Roster (trade static data, 0.5.5) = 469 eligible, 0 missing
+from the 0.5.4d bucket, 29 INCOMPLETE placeholders skipped.
+
+### Round 2 (same day): derive side, granted-skills, downstream use
+
+**7. ⚠️ DATA BUG, offline fix: Sunsplinter (Array Buckler) publishes 1 of its 7 mods.** Trade reports six of its stats
+("+N to Level of all Fire/Cold/Lightning Skills", "+N% to Maximum Fire/Cold/Lightning Resistance") with the ROLL as
+`min==max` (1..1 / 2..2 / 3..3) rather than the range, so `modKey` (id + range) sees three different mods per stat, none
+reaches the 90 % threshold, all six fall out of `fixed` and become `poolHint: 6`. Same in both buckets, and `data-src` mirrors
+it, so the site shows only the Evasion line. It is the ONLY explicit-mod case in either bucket (scan: stat ids present in
+≥90 % of clean listings with differing ranges); Heart of the Well's desecrated tiers are the other hit and are overlay-handled.
+Fix in `classify`: when a stat id is fixed-present and every reported range is a point, merge into one mod with the
+OBSERVED range (1–3) and flag it (`observedRange`), since the true range may be wider than the sample shows. Re-derive, no crawl.
+
+**8. Sample size is free up to 10 and 10 is right.** One fetch carries 10 ids, so sampling 3 or 10 costs the same request.
+Convergence on 0.5.4d clean listings (429 uniques): first 1 listing reproduces the full-sample fixed set for 385, first 3
+for 420, first 5 for 424, first 10 for 427 (the two left are Erian's Cobble and Hateforge, both overlay). No derive-side
+change to the sample; the deepen-to-20 second fetch only matters for pool review.
+
+**9. `listedTotal`, `sampled`, `mutatedOnly`, `mutatedSampled`, `poolHint` are read by NOTHING downstream** (grep of
+exiledata-ui `src/`, `scripts/`, `worker/`: zero hits; copy-catalog reads `fixed`, `fixedSegments`, `flavourText`, and the
+key). So a targeted crawl's carried-forward snapshots have NO user-visible cost; the objection in item 2 is archive-internal
+only. 134 uniques have `listedTotal: 10000` (the trade API caps `total`), harmless because unused.
+
+**10. The post-crawl chain is six manual steps, unscripted.** SKILL.md documents `archive:unique-mods` → `derive:unique-mods`
+→ `derive:grants` → `resolve:granted-skills` → `diff:unique-mods <prev> <cur>`, and `resolve:unique-retunes` + `sync:ui` are
+not even in that list; `resolve-all.ts` excludes all of them by design. `crawl` = archive + the two derives only. One
+`derive:all` (or `crawl:post`) script that runs the whole offline tail in order, with `diff` auto-picking the previous
+manifest version, removes the operator-order failure mode. `resolve-granted-skills.ts` still reads the GITIGNORED
+`.cache/granted-skills/` intermediate that `derive-grants` writes (hence its shrink guard, and the 70 → 0 incident); reading
+the archive bucket directly would delete both the cache and the guard's reason to exist. Its provenance also carries a
+`warningLegacy` field that duplicates the main warning text verbatim.
+Update 2026-12-11: the chain script is BUILT as `npm run crawl:post` (`dat-export/crawl-post.ts`, ext `01d331c`):
+derives, granted skills, auto-picked diff, retunes, pool sources, cultivation, both audits `--strict`, then sync:ui.
+`resolve-granted-skills.ts` still reads `.cache/granted-skills/` (its `GRANTS_CACHE`).
+
+**11. Doc drift to fix with the code:** SKILL.md line ~189 and `staleness`'s own message both say a mod-VALUE rebalance is
+invisible in the dat (see item 2: it is in the changelog's Affixes section). The `pool`/`recon` tools are manual and cheap
+(≤ 45 requests per pool run); nothing to change there.
+Update 2026-12-11: fixed. SKILL.md (catalog-extraction, ~L226) carries a 2026-09-05 correction, and the staleness
+message now says a value retune IS visible in the dat (`resolve-unique-mods.ts` ~L1968).
+
+---
+
+## 2026-07-31 — the staleness check is now DAT-BASED, and it says NO re-crawl is due (ext `a4f8bd6`)
+
+**A version-label bump is NOT evidence of a stale crawl.** `staleness` compared labels, so the
+data-neutral 0.5.4d→0.5.4e hotfix (whole client-data delta = one internal `MapEverUsedForFogBankOrigin`
+flag, zero unique changes) nagged for a **2–3h network crawl that would have re-fetched identical data**.
+It now walks `data/catalog-changes.json` over the archived→current span and reports three DISTINCT answers:
+- **covered, no Uniques delta** → "no re-crawl needed", exits 0 even under `--strict` (the current state:
+  archive 0.5.4d vs catalog 0.5.4e, 1 transition, 0 unique changes)
+- **covered, delta** → names them (`added: The Master's Reach`, `renamed: X → Y`), exit 2 under `--strict`
+- **not covered** (unknown version / chain gap / no changelog) → says so and still asks for a re-crawl.
+  **"Can't tell" must never be reported as "nothing new"** — that's the failure mode the tests pin down.
+Why this is exact: `catalog-diff` derives Uniques by **EXISTENCE** from `UniqueStashLayout`→`Words`.
+**Two limits it states rather than hides:** a mod-VALUE rebalance on an existing unique is invisible in the
+dat (read the patch notes for retunes), and a LEAGUE change is reported separately because trade listings
+are league-scoped while mods are not. `uniqueDeltaFromChangelog` is exported + pure with 5 tests
+(48 total), since this decision gates hours of manual work. Depends on `npm run changelog` having run.
+
+**⇒ The "unique re-crawl is due" item that sat in the backlog all day was a FALSE ALARM.** Don't re-crawl
+for 0.5.4e; do it when the check names actual uniques, or when patch notes retune one.
+
+⚠️ **CONFIRMED BY THE USER 2026-08-26**, after I listed the crawl as pending merely because a patch had
+landed: *"we only need to crawl uniques when a patch lands that contains changes to uniques. we do not
+need to do it every single patch."* A patch landing is not a task — **run the staleness check and let it
+decide.** ([pending-work](pending-work.md) used to call this a per-patch standing obligation; that framing is gone.)
+
+**SHIPPED + COMMITTED (2026-07-14, commit `69df49a` in exiledata-extraction).** Full 0.5.4b crawl done:
+497 snapshots archived (plain JSON, NOT gzip — git compresses/deltas + stays diffable; `.prettierignore`
+covers `unique-crawls/`), derive-mods → 456 uniques / **432 with fixedSegments**, derive-grants +
+resolve:granted-skills → 70 skills (up from 41). Full design + status:
+`exiledata-extraction/UNIQUE-CRAWL-DESIGN.md`.
+
+**What's built** (in `exiledata-extraction/dat-export/`, all typecheck+eslint+`node --test` green):
+- `segments.ts` `transferLinks(rendered, markup)` — moves `[id|label]` keyword links from a trade
+  listing's `explicitMods[].description` onto the ranged plain line (GGG's label == the plain word, so
+  left-to-right label matching is robust to per-listing value churn; fails safe → undefined). Tested
+  against real Atziri lines in `segments.test.ts`.
+- `resolve-unique-mods.ts` split into commands: **archive** (network → reduced-raw plain-JSON snapshots
+  `unique-crawls/<gameVersion>/*.json` + per-bucket `_trade-stats.json` + `manifest.json`),
+  **derive-mods** (offline; classify+render + `fixedSegments` index-parallel to `fixed`; overlay-merged;
+  shrink-guarded), **derive-grants** (offline; reads grants from the SAME snapshots →
+  `.cache/granted-skills/*`; old network `grants` crawl DELETED), **diff <a> <b>** →
+  `data/unique-mods.changes.json`, **staleness** (`--strict` gates build). `crawl` = archive+derives;
+  `assemble`/`grants` kept as offline aliases. Auth (POE_COOKIE/POE_LEAGUE) required only for network cmds.
+- npm scripts: `archive:unique-mods` (network), `derive:unique-mods`, `derive:grants`,
+  `diff:unique-mods`, `staleness:unique-mods` (offline). `unique-crawls/` committed; ~8 MB/patch plain.
+  Version auto-detected from dat provenance (`0.5.4b`). To re-crawl a new patch: `archive` (needs cookie)
+  then the two derives + `resolve:granted-skills`.
+
+**UI `fixedSegments` wiring — DONE (2026-07-13, exiledata-ui commit `5826819`, pushed).** `sync:ui`
+refreshed `data-src/{unique-mods,granted-skills}.json`; copy-catalog `toItemMods` splits `fixedSegments`
+alongside `fixed` into top-level `implicitSegments` + `explicit.otherSegments` (guarded: a segment is
+dropped when `invertNegativeMagnitudes` rewrites the line — flatten(seg) must === display line — falling
+back to plain); `collectLinkIds` now also walks `uniqueMods` so unique link ids land in `keyword-tips.json`;
+`ItemMods.explicit` gained `otherSegments: LineSegments`; `ItemModsView` pads the explicit group's `segs`
+index-parallel to its combined `[prefix,suffix,other,pools]` lines. **418 uniques render keyword tooltips;
+all 239 distinct link ids resolve to a tip; verified in prerendered detail HTML (amber term spans).**
+Shared `item-mods.ts` means item CARDS get it too.
+
+---
+
+## 0.5.4d refresh + hard-won rules (2026-07-26, ext `58b4305`, ui `9d5ac81`)
+
+**The archive MUST be a denylist, never a keep-list.** `reduceItem` listed 12 fields to KEEP. GGG's
+**3.29.0** turned `implicitMods` into a top-level `ItemMod[]` (same shape as `explicitMods`) and
+retired `extended.mods` — the keep-list didn't name it, so a full 0.5.4d crawl archived **zero
+implicits** and every unique silently lost its base implicit. **A field that was never archived cannot
+be recovered by re-deriving — only by re-crawling (2–3h).** Now inverted: 11 named drops, everything
+else kept. Don't reintroduce a keep-list.
+
+**Derives read BOTH trade shapes**, switching on per-category presence (not a version flag), so old
+buckets still derive byte-identically. Verified: re-deriving 0.5.4b changed exactly 2 of 456 entries
+(both intended overlay edits). GGG's developer docs describe the **Public Stash** schema, not trade2
+(docs type `enchantMods` as `string[]` and `ItemMod` as description+flags only, while trade2 returns
+`hash`/`mods[].magnitudes`/`extended.hashes`) — use the changelog for *direction*, a live response for
+*shape*, and parse defensively.
+
+**Other fixes:** raw stat hashes no longer publish (31 blank/raw-id lines were LIVE; relics self-fixed
+via new `sanctum.*` templates; `renderMod` falls back to listing text only when every magnitude is
+min==max) · diff compares lines as a SET (GGG reordered belt implicits → 10 phantom "changes") ·
+`archive` skips the 29 `INCOMPLETE` placeholders (they 405 every crawl) · `resolve-granted-skills`
+gained a shrink guard after silently writing 70 skills → 0 from an empty gitignored cache ·
+`sync:ui` now prints `[staleness]` · the `unique-crawls/` prettier-ignore had to move to
+`dat-export/.prettierignore` (both `format:check` and lint-staged run with cwd=dat-export, so the
+repo-root pattern never bound).
+
+**Operational:** a GGG-side 503 window silently cost 15 uniques on the first pass — **always diff
+snapshot count against the roster before deriving**. Bucket is ~21.8 MB (over the doc's 10–15 MB);
+consider adding `extended` to the denylist next patch, its `hashes` duplicate the per-mod `hash`.
+Final: 469/469 archived, 450 uniques with mods, 438 with tooltips, 0.5.4b→0.5.4d `+0/-6/~24`.
+
+**LEFT TO DO:** (1) **`/uniques` LIST-page tooltips** — the detail page + cards are done, but the
+`/uniques` browser renders `uniques.json`'s plain `mods` strings (line-clamp-2), which carry NO segments;
+adding them means emitting segments into `uniques.json` and rendering keyword-line under truncation (low
+value, deferred). Update 2026-12-11: DONE in effect. The `/uniques/:section` browser renders each unique
+through `app-item-tooltip` (ItemModsView, same as the detail page), and the served `public/data/uniques.json`
+carries `otherSegments` on 453 uniques. (2) `/uniques/changes` page from `unique-mods.changes.json` (needs a 2nd patch bucket).
+(3) wire `staleness` into CI. See [equipment-page-revamp](equipment-page-revamp.md), [uniques-feature](uniques-feature.md),
+[gem-tooltip-stat-coverage](gem-tooltip-stat-coverage.md), [spirit-reservation-gap](spirit-reservation-gap.md).
+
+---
+_Original plan below (superseded by the above)._
+
+**Full design: `exiledata-extraction/UNIQUE-CRAWL-DESIGN.md`.**
+
+**Root problem** (in `dat-export/resolve-unique-mods.ts`): the crawl fuses network + transform —
+`crawlUnique` fetches trade listings and immediately `classify()`s, persisting only the derived
+`fixed`/`fixedStats`/`pools` to a **gitignored, machine-local** `.cache/unique-mods/`. The raw
+listings are dropped. So (1) every new field needs a re-crawl (tags, keyword markup, granted-skill
+levels all hit this); (2) `grantsCrawl` re-crawls the WHOLE roster a second time just for
+`item.grantedSkills` — a field the mod crawl already fetched and discarded; (3) no durable archive,
+no patch history, no patch-drop staleness signal.
+
+**Immediate trigger:** unique mod lines have no keyword tooltips because the trade
+`item.explicitMods[].description` markup (`[Intelligence|Intelligence]`, `[Presence]`, `[HitDamage|Hit]`)
+is stripped at render time. The markup IS in the crawl — it's an early-transform loss, not missing data.
+
+**Agreed design — archive-first, patch-versioned:**
+1. **Raw archive** — one crawl writes a *reduced-raw* snapshot per unique into `unique-crawls/<gameVersion>/`
+   (append-only; a new patch = new bucket = the history). Keep explicitMods+description(markup)+hash+mags,
+   extended.mods (implicit/enchant), grantedSkills, requirements, properties, flavourText; drop price/
+   account/tokens/socket-art. Stamp {gameVersion (dat provenance), league (trade), crawledAt}. **Storage:
+   commit gzipped now (~10-15MB/patch), migrate raw→R2 later if it grows.**
+2. **Derive (pure, no network)** — `derive-mods` → `unique-mods.json` (+ emit `fixedSegments` by keeping
+   the `[id|label]` markup through render); `derive-grants` → the granted-skills byUnique map (levels
+   kept). **Delete `grantsCrawl`** — grants derive from the same archive.
+3. **Diff** `<vA> <vB>` → added/removed uniques + per-unique mod deltas → a `/uniques/changes` page
+   (mirror the existing `/passives/changes` semantic diff).
+4. **Staleness** — compare archive's gameVersion/league to current (dat provenance / trade league);
+   warn at build time now, CF Cron later. Crawl stays manual (needs trade cookie).
+
+**Migration:** one manual re-crawl (trade cookie) populates the durable archive AND = patch snapshot #1
+AND unlocks tooltips + granted-skill levels AND halves future crawl load.
+
+**Downstream UI wiring once `fixedSegments` exist:** copy-catalog `toItemMods` carries `*Segments` for
+implicit/explicit.other/corrupted; `catalog.models.ts` `ItemMods.explicit` gains `otherSegments`;
+`item-mods.ts` passes `segs` to the explicit render group (today it omits them). Then `/uniques` + item
+detail get glossary tooltips on unique mods. See [equipment-page-revamp](equipment-page-revamp.md), [uniques-feature](uniques-feature.md).
+Also audit other trade-backed resolvers (resolve-granted-skills.ts) for the same discard-too-early smell.

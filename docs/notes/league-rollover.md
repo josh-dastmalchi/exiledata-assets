@@ -1,0 +1,91 @@
+---
+description: "What a NEW LEAGUE breaks that an ordinary patch doesn't — the pricing poller's league pick, the empty-economy window, the homepage anchor, and POE_LEAGUE. First done 2026-09-04 for 0.5.5 Forbidden Rites. ⭐ Includes why the cx league filter RELAXES when poe2scout is down (an outage and a launch are correlated) — don't tighten it back."
+type: project
+updated: 2026-12-11
+---
+
+# League rollover
+
+A league launch is not just a bigger patch — four things break that a hotfix never touches. First
+handled 2026-09-04 for **0.5.5 "Forbidden Rites"** (build 4.5.5.1 / 4.5.5.1.2, Steam manifest
+1226447983491591063). Also see [dat-schema-drift](dat-schema-drift.md) for the schema side, which was the real blocker.
+
+### 1. ⚠️ `IsCurrent` is NOT unique on poe2scout
+At the 0.5.5 launch **four** leagues were flagged current at once: Forbidden Rites, HC Forbidden Rites,
+**and both Runes of Aldur variants** (the previous league keeps running). The old
+`leagues.find(l => l.IsCurrent)` picked correctly only because poe2scout happens to sort newest-first —
+a reorder would have silently priced the whole site against a hardcore or last-season economy. Now
+`pickCurrentLeague()` takes the first **softcore** current league, with tests for the exact launch-day
+payload. Same list also drives `currencyExchange.ts`'s public-league filter.
+
+### 1b. ⭐ poe2scout being DOWN and a league LAUNCHING are correlated, so the cx filter relaxes
+Added 2026-09-08 (ui `77ac86e`). Point 2 below is the evidence: poe2scout served nothing for the first
+hours of Forbidden Rites. So the cx ingest must not treat its league list as a hard dependency — its
+actual data source is GGG's CDN, and poe2scout only supplies the public-league allowlist plus the
+default league. `resolveLeagueContext` now falls back to `cx_leagues` (which every prior tick wrote)
+and **drops the filter to the payload's own `(PL…)` private-league code**, admitting leagues poe2scout
+never listed. ⚠️ **Don't "fix" that back to a strict stale allowlist**: the archive is written FILTERED,
+so a league launching during an outage would be dropped from R2 too — unrecoverable, not just missing
+from D1. A stray private league without its code is a few junk rows a DELETE fixes. Flags are not
+written on that path (COALESCE keeps the last known `is_current`/`is_primary`), and the harvest result
+carries `leagueSource` so the `[cx]` log says which mode ran. Full table in `worker/README.md`.
+
+### 2. The economy starts EMPTY, and that blanks the site
+poe2scout served **no item categories at all** for Forbidden Rites for the first hours, so the harvest
+published a 0-item snapshot that overwrote the previous league's — killing /market, /market/:category
+and the filter generator's price tiers simultaneously. Two fixes:
+- **Anti-clobber in `finalizeHarvest`**: a zero-row harvest never overwrites a populated artifact **of
+  the same league** (checked via `head()` on a new `count` in customMetadata). Scoped to the same league
+  deliberately — a league flip legitimately starts at zero and must still publish. D1 meta/harvest_state
+  are written either way, so `/valuation/status` still reflects what ran.
+- **`LeagueStartNotice`** (`features/valuation/`) on /market, /market/:category and /filter — "this
+  league has just started", gated on the snapshot having actually LOADED and being empty, so neither the
+  prerender nor the in-flight moment claims it.
+
+### 3. ⭐ A LEAGUE IS NOT A MAJOR VERSION
+The homepage "New Since" widget anchored on the last clean `X.Y.0`. Forbidden Rites is a full event
+league shipped as **0.5.5**, a point release — so the widget would have kept advertising the PREVIOUS
+league and rolled up none of the new content. `copy-catalog.mjs` now anchors on a curated
+`LEAGUE_LAUNCHES` map (`0.5.0` Runes of Aldur, `0.5.5` Forbidden Rites), falling back to the old
+heuristic with a warning. **Adding the new league there is the one manual step each launch.**
+Update 2026-12-11: a missing entry for a MAJOR version (`1.0`, `1.0.0`) now FAILS the build instead of
+warning (ui `1ecc4e6`); a major is always treated as a launch. The ordered launch checklist is now
+`exiledata-extraction/LEAGUE-LAUNCH.md` (ext `1cf02d1`), whose step 6 covers this entry.
+Two follow-ons that were only visible after fixing it:
+- The title said "Patch 0.5" for a 0.5.5 anchor; it now keeps the full version unless it ends in `.0`.
+- Forbidden Rites added **no gems, uniques or ascendancies at all**, so the roll-up rendered an EMPTY
+  titled panel. `Base Items` is now a featured section (capped at 24 names, true count in the heading),
+  and the component renders nothing when no featured section has content.
+
+### 4. `POE_LEAGUE` in `dat-export/.env`
+Points the unique trade crawl at a league. Update it — but note `sync:ui`'s `[staleness]` line correctly
+said **no re-crawl needed** for 0.5.5 (the dat added/removed no uniques, and mods don't vary by league).
+A league change alone is NOT a reason to spend 2–3h re-crawling; only changed availability is.
+
+### 5. ⚠️ The patch NOTES needed a parser fix — I wrongly reported they needed none
+`/api/patch` and `/api/news` are live scrapes of the forum LISTING and the news feed, and both picked up
+0.5.5 and the Forbidden Rites videos on their own. I took that as "league notes: no work needed" and
+said so. **That was wrong, and it was the one user-visible defect of the whole rollover:** the thread
+BODY parser only knew the ordinary post layout, and a league launch is posted as a `newsPost`, so
+`/notes/0.5.5` rendered the first forum REPLY — "nice!" — as the entire patch notes. Full account and
+the fix in [patch-notes-feature](patch-notes-feature.md).
+
+**Carry this forward:** at a league launch the notes pipeline has TWO halves with different failure
+modes — the feeds (listing/news, self-updating) and the thread-body parse (`npm run notes`). Checking
+the feeds says nothing about the bodies. **Open `/notes/<new version>` and read it** before calling
+notes done; a content update should be hundreds of bullets across ~10 sections, never a handful.
+
+### Things that genuinely needed NO work
+No hardcoded league name anywhere in the UI — the league is displayed from the snapshot throughout.
+
+### ✅ Sacred Bloom / Viridian Wildwood — CLOSED 2026-09-04
+`Sacred Bloom` had no detail page: it and `Simulacrum` are the only two `AtlasCurrency` bases, and that
+class has no browsable item view. `resolve-ritual.ts` now emits a `wildwood` block and /ritual renders a
+Viridian Wildwood section — the item (effect + directions + flavour), the atlas content line with a link
+to `/atlas/content`, and the `WildwoodWisp` keyword (the feature's only published number: 30% increased
+Tribute within 3 metres). Three sources, none of which alone says what the mechanic is.
+
+⚠️ **This is deliberately ONE item, not the Ritual item roster coming back** — that was cut by the user
+on 2026-08-06 and stays cut. The justification is specifically "it has nowhere else to live", and the
+model's doc comment says so, because the obvious "fix" (add a currency view for a 2-item class) is the
+wrong one. `item.route` is expected to be ABSENT.
