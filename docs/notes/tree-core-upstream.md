@@ -15,7 +15,7 @@ would let it consume `.psg`-derived trees instead of only GGG's web export. Pack
 `@poe2-toolkit/tree-core@1.0.0`, from sibling `C:\dev\poe2-toolkit` (MIT) — see
 [poe2-toolkit-reference](poe2-toolkit-reference.md). Upstream is rajtik76/poe2-toolkit.
 
-Update 2026-12-11: the UI now depends on `@poe2-toolkit/tree-core@^2.0.0` (2.0.0 installed). In its
+Update 2026-12-11: the UI now depends on `@poe2-toolkit/tree-core@^3.1.1` (2.0.0 earlier that day). In 2.0.0's
 dist, `geometry/orbit.js` no longer claims GGG omits the orbit-radius constants (but `nodePosition`
 still reads only baked `x`/`y`, with no orbital fallback), and `scene/connections.js` now says arcs come
 from the `.psg` and no centre is guessed. So the doc halves of findings 1 and 2 are moot; the

@@ -43,10 +43,13 @@ ships now. The cost is that workarounds go stale silently, so they have to be li
 - `replaces` synthesis: STILL NEEDED (export unchanged).
 - `withOverrideNodes`: STILL NEEDED. tree-core 3.1.1 reads `skillOverrides` for attribute choices and variant picks
   only; the `overridePairs` targets are still dropped.
-- `variant-choices.ts`: tree-core 3.x now does most of this natively (variant `options`, `chooseVariant`, unlock on
-  a pick, Pathfinder alternate class starts, `<tag>{text}` stripping). The UI is still on 2.0.0. Ours does more
-  (granted-skill cards, a warband swap that MOVES points instead of pruning them), so replacing it is a migration,
-  not a deletion.
+- `variant-choices.ts`: MIGRATED 2026-12-11 with the tree-core 3.1.1 upgrade (see
+  [dependency-upgrade-policy](dependency-upgrade-policy.md)). tree-core now runs the picks (`variantChoices`,
+  `chooseVariant`, unlock on a pick, Pathfinder alternate class starts). Ours keeps only what it doesn't do: the
+  option cards' extras (`choices`: granted skill, item, unlocked passives), hiding the "Warband: …" placeholders once
+  Lessons in War has a pick (`hidePickedPlaceholders`), the warband swap that MOVES points to the same slot
+  (`pickRemap`, run before `chooseVariant`), and `settlePicks` (an allocated variant node always gets its first
+  pick written down, as tree-core counts it). `applyVariantPicks` is gone.
 - `ascendancyFlavour`: STILL NEEDED.
 - Not upstream, but temporary: the tree-additions plumbing (empty at 1.0; KEPT dormant by the user's call, see
   [skilltree-feature](skilltree-feature.md)) and the tree's reveal lookups (`itemSkills`, `skillRoutes`; REPLACED

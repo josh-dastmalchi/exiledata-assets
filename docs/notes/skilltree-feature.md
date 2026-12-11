@@ -178,7 +178,10 @@ Caveat: if poe2-skilltree-export (tree-data) drifts ahead of the extraction mani
 keep them in lockstep when vendoring a new patch.
 
 **PENDING Track B polish (after diff-on-tree):** weapon sets (`toggleAllocationInMode` — engine ready); attribute/jewel
-choices; PoB import/export; optional WebGPU preference; point-budget enforcement (counter is display-only, cap 120).
+choices; PoB import/export; optional WebGPU preference; point-budget enforcement (counter is display-only, cap 123
+plus what the allocated nodes grant, via tree-core 3's `pointUsage`/`passivePointBonus` since 2026-12-11. 123 =
+99 level points + 24 weapon-set points, per tree-extractor's DATA.md; it was 120, unsourced, until the user
+approved the change on 2026-12-11). Weapon set III (Master at Arms' Manifold Master) came with tree-core 3.
 
 **MISSING DATA — weapon-set passive-point budget (noted 2026-07-15 during the poe2-toolkit audit):** the number of
 weapon-set passive points the game grants is NOT extracted anywhere. It lives in the dat `QuestStaticRewards` table

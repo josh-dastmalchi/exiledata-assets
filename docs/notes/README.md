@@ -85,7 +85,7 @@ index lines go stale.
 - [Exiledata extraction tooling](exiledata-extraction-tooling.md) — run npm/node bare (node v24), EBUSY tables/ lock, schema validFor:2
 - [Exiledata UI data tiers](exiledata-ui-data-tiers.md) — index + per-route slices (full tier removed; `search.json` is the cross-cutting one); `loadOnce`/TransferState; hand-maintained routes
 - [Dataset-backed page recipe](dataset-backed-page-recipe.md) — 5-touchpoint recipe for a new self-contained page; bestiary is the template
-- [poe2-toolkit reference](poe2-toolkit-reference.md) — sibling repo; BC7/DDS decoder now VENDORED; UI on tree-core 2.0
+- [poe2-toolkit reference](poe2-toolkit-reference.md) — sibling repo; BC7/DDS decoder now VENDORED; UI on tree-core 3.1.1
 - [PathOfBuilding-PoE2 reference](pathofbuilding-poe2-reference.md) — parseable unique→mods source; don't copy their text-first model
 - [exile2exile reference](exile2exile-reference.md) — competitor by the same author; build planner is the feature we lack
 - [UI texture padding](ui-texture-padding.md) — ⚠️ since 0.5.5f UI textures carry +8px padding; crop to `art/uiimages1.txt` rects (extractors do now)

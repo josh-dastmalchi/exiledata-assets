@@ -99,7 +99,7 @@ Update 2026-12-11: the library PR did not happen; the fix landed in the APP laye
 2026-11-13, "1.0 prep"), against the advice above. `features/skill-tree/override-nodes.ts`
 (`withOverrideNodes`) merges the `skillOverrides` targets position-free, and an ascendancy that REPLACES
 another (Abyssal Lich on the Lich's disc) now plays on the replaced one's nodes in both /classes and the
-planner. The file says it becomes a no-op once tree-core handles it. The UI is on tree-core `^2.0.0`.
+planner. The file says it becomes a no-op once tree-core handles it. The UI is on tree-core `^3.1.1`.
 **Decision 2026-12-11 (user): keep fixing these in the app** and look for the real fix at each update; the
 "fix the normalizer / open a PR" plan above is retired. The live list is [app-side-upstream-fixes](app-side-upstream-fixes.md).
 "Not Yet Supported" still exists as the fallback in `ascendancy-detail.ts`; whether any ascendancy still

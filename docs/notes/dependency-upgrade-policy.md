@@ -106,6 +106,18 @@ now uses `allocationOutcome`/`ascendancyOutcome`, and `AllocationPreview` is `{ 
 swap does both). Verified by driving the page's own onClick/onHover via `ng.getComponent` in playwright
 (probe: Pathfinder choice swap, Oracle's Unseen Path → Hidden Forms, ascendancy switch, main-tree removal).
 
+**tree-core 3.1.1 TAKEN (2026-12-11):** no CHANGELOG past 1.0 in the local checkout; read
+`git -C /c/dev/poe2-toolkit diff tree-core-v2.0.0 origin/main -- packages/poe2-tree-core/src` instead (origin's
+CHANGELOG.md is current). The 3.0 breaks (`WeaponSet` 1|2|3, set paths detour around keystones/sockets) touch
+nothing: we never paint weapon sets. The REAL trap: 3.0's `normalizeGggTree` strips `<underline>{…}` from node
+stats, which our `app-stat-text` used to find "Grants Skill" links (53 tree nodes + the ascendancy pages); it now
+also underlines a plain `Grants Skill|Item: X` line. Picks moved onto tree-core's `variantChoices` (effect ids);
+the share URL keeps `v=<skill>.<option index>`, so old links read the same. The counter uses `pointUsage` +
+`passivePointBonus` (start nodes and free nodes no longer count; Pathfinder's path adds +4 to the cap; the base cap went 120 → 123). Verified
+with a throwaway spec on the real 1.0 export (Path of the Warrior: a node by the Warrior start costs 1 point vs
+21 via the Sorceress; Lessons in War placeholder → Redblade slot, Mutewind swap moves the points) and in Chrome.
+See [app-side-upstream-fixes](app-side-upstream-fixes.md).
+
 **jsdom 31 TAKEN (2026-12-07):** test-only (the `ng test` environment). Its breaks (canvas backend →
 `@napi-rs/canvas`, new CSS engine, async parsing at blocking scripts) touch nothing we use: no spec reads
 canvas or computed styles. jsdom has NO changelog file in the repo; read the GitHub releases API instead.

@@ -59,6 +59,7 @@ above is no longer missing). The `withOverrideNodes` workaround (`override-nodes
 around unallocated keystones/sockets (PoB #2624). Added: variant nodes (`isMultipleChoiceVariant` + `options`,
 `variantChoices` on the allocation, `chooseVariant`, unlock-on-pick, `alternateClassStarts`), `pointUsage`,
 `passivePointBonus`, `weaponSetPointBonus`, `pruneAllocation`, `effectiveStatLines`; `<tag>{text}` markup stripped.
+TAKEN the same day: the UI runs **tree-core 3.1.1** (`^3.1.1`), see [dependency-upgrade-policy](dependency-upgrade-policy.md).
 Still NOT fixed: `overridePairs` targets dropped, arcs read only from `raw.edges`. **tree-extractor 2.0** builds a
 GGG-export-shaped `data.json` + atlases straight from the game files (released content only, granted skills/items,
 variant picks, point budget). Its `DATA.md` is the best map of the tree's game data, and it records that the 1.0.0
