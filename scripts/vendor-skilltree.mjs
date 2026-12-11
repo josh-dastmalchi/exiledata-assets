@@ -101,10 +101,25 @@ const stale = readdirSync(OUT).filter((f) => {
 for (const f of stale) unlinkSync(join(OUT, f))
 
 writeFileSync(join(OUT, 'manifest.json'), JSON.stringify({ atlases, frames }))
+
+// ⚠️ THE 1.0 EXPORT DROPPED THE TOP-LEVEL `edges` TABLE. Up to 0.5.5 it carried one `{from, to, orbit?,
+// orbitX?, orbitY?}` per `out` link, and tree-core's normalizer reads arc centres ONLY from it: without
+// it nothing crashes, every curved connector just draws straight. 1.0 moved the curved links onto the
+// source node as `connections: [{to, orbit, orbitX?, orbitY?}]` (straight links are implied by `out`).
+// Same fields, so the old table rebuilds exactly: checked against 0.5.5, every unmoved arc is identical.
+// Only the connection entries are emitted; a plain `out` link carries nothing an edge would add.
+const raw = JSON.parse(readFileSync(join(EXPORT, 'data.json'), 'utf8'))
+if (!raw.edges) {
+  raw.edges = Object.entries(raw.nodes).flatMap(([from, n]) =>
+    (n.connections ?? []).map(({ to, ...arc }) => ({ from: Number(from), to: Number(to), ...arc })),
+  )
+  console.log(`  edges rebuilt from node connections: ${raw.edges.length} (${raw.edges.filter((e) => e.orbitX != null).length} arcs)`)
+}
+
 // GGG's data.json is pretty-printed (~5.1 MB). Reparse + write it minified (~2.3 MB). Brotli makes
 // the on-the-wire cost nearly identical, but minifying halves the transient decompressed text buffer
 // the browser holds before parse and shaves parse time — free, since the browser normalizes it anyway.
-writeFileSync(join(OUT, 'tree-data.json'), JSON.stringify(JSON.parse(readFileSync(join(EXPORT, 'data.json'), 'utf8'))))
+writeFileSync(join(OUT, 'tree-data.json'), JSON.stringify(raw))
 
 // Ascendancy-only slice of the raw export, for the read-only /classes disc views (exiledata-ui's
 // TreeSceneService). Those views render ONE ascendancy disc at a time and never touch the ~4900
@@ -113,7 +128,6 @@ writeFileSync(join(OUT, 'tree-data.json'), JSON.stringify(JSON.parse(readFileSyn
 // normalizeGggTree + buildScene compute IDENTICAL ascendancy geometry — verified byte-identical across
 // all ascendancies (nodes, connections, disc worldAnchor/size). ~5.1MB -> ~0.6MB. The full tree-data.json
 // stays for the /passives/tree planner (which keeps its own loader).
-const raw = JSON.parse(readFileSync(join(EXPORT, 'data.json'), 'utf8'))
 const ascNodes = Object.entries(raw.nodes).filter(([, n]) => n.ascendancyId)
 const ascGroups = new Set(ascNodes.map(([, n]) => n.group).filter((g) => g != null))
 const ascSkills = new Set(ascNodes.map(([, n]) => Number(n.skill)))
