@@ -22,8 +22,13 @@ Update 2026-12-11 (ui `02aa4b0`): FIXED. Each hub's "Other applicable supports" 
 `skills/skill/<id>.json` (still prerendered), and `/uniques/:section` reads `uniques/<section>.json` instead of the
 whole `uniques.json`. Build HTML 945 -> 873 MB; hubs avg 47 -> 27 KB br; flasks/jewels/tablets ~95 -> 12-15 KB br.
 Then (ui `732d064`) the glossary: `keywords.json` is RETIRED, every `/guide` + `/buffs` page reads its own
-`keywords/{guide,buffs}/<key>.json` (89 -> 11-34 KB br). Still open from the same page-weight audit: `/classes` inlines `reveals.json` (goes away at reveals retirement, don't slice it); `/notes` (2.45 MB) and
-`/passives/changes` (1.9 MB) need design calls. Inter is ALREADY Latin-subset (`scripts/subset-inter.mjs`): its
+`keywords/{guide,buffs}/<key>.json` (89 -> 11-34 KB br). Still open from the same page-weight audit: `/classes` inlines `reveals.json` (goes away at reveals retirement, don't slice it).
+DECIDED 2026-12-11 (user took my recommendation): `/notes` duplicates `/notes/<latest>` in full, so it now names
+that page as its canonical (drops out of the sitemap; page unchanged for visitors). A light `/notes` index was the
+weight-saving alternative, not taken. The version page's 1.8 MB DOM stays: all lines render inside collapsed
+`<details>` so Google indexes them and Ctrl+F finds them. `/passives/changes` LEFT AS IS (71 KB br): the audit's
+"load only the latest patch" is wrong, 331 of its 336 KB IS the 1.0 diff (1066 changed nodes); the alternatives
+(collapse changed nodes, per-patch URLs) cost crawlability or a URL change for no real saving. Inter is ALREADY Latin-subset (`scripts/subset-inter.mjs`): its
 102 KB is the two variable axes, so don't re-propose "subset Inter".
 If a build ever OOMs anyway, spawn it with a bigger heap to see the verify-build report:
 `node -e "require('child_process').spawnSync('npm',['--prefix','C:/dev/exiledata-ui','run','build'],{stdio:'inherit',shell:true,env:{...process.env,NODE_OPTIONS:'--max-old-space-size=12288'}})"`
