@@ -48,6 +48,20 @@ Zerphi's Serape's reveal said "Torment Jacket"; the 1.0 dat names that base row 
 "Reckoner Jacket" while its runemastered variant is "Runemastered Torment Jacket", so the source entry was
 corrected to Reckoner Jacket (confirmed by `Expedition2VerisiumCrafts`, which ties Zerphi's to that row).
 
+**Revealed lines linked to the 1.0 mods (BUILT 2026-12-11, uncommitted at writing).** A reveal shown after
+the patch used to render GGG's text: one ROLL off an example item ("+23 to Evasion Rating"), or the
+notes' typos ("-20% increased Light Radius", "Has (1–3) Charm Slot"). Mod ids don't name their unique
+(see [poe2-1-0-extraction](poe2-1-0-extraction.md)), so `linkRevealedLines` (ui `reveals-lib.mjs`, tested)
+matches by TEXT: same wording with numbers taken out, every revealed number inside the mod's range. When
+several wordings fit, it narrows in this order: exact revealed range, the unique's own pre-patch line, a
+row 1.0 retuned FROM that line, a row 1.0 added, exact text, a row no crawled unique uses. It still keeps
+the line as revealed when more than one wording is left. copy-catalog swaps each matched line for the mod's line + keyword
+segments (after the patch only), and logs "lines from the game's mods: 591 of 655 (17 fit several, 47 fit
+none)". ⚠️ The retune step is load-bearing: Ligurium Talisman's reveal repeated "+(25–35) to Spirit", 1.0
+made that row (`UniqueIncreasedSpirit6`) (30–35), and containment alone linked an unrelated (20–40) row.
+The 17 ambiguous are mostly new weapons where several 1.0-added rows fit one roll; the 47 unmatched are
+lines GGG reworded or retuned after the reveal (Kaom's Roots' cap 10 -> 15). Both stay as revealed until the crawl.
+
 The original design list, for reference:
 1. A per-unique gate replacing `revealsActive` for uniques: apply the reveal while no crawl bucket at
    or after the reveal's `patch` has actually OBSERVED the unique. A targeted bucket's carried-forward

@@ -38,6 +38,11 @@ tooling, `DEPOT_ARCHIVE` / DepotDownloader), then extracted with the same 1.0 ov
   Pitiless Killer, Chayula's Gift, I Am the Thunder, Smith's Masterwork...): the Assassin's coins appear to
   grant borrowed ascendancy notables. That is the obvious place to route the `assassin_coin` domain if it ever
   gets a page (the Assassin's ascendancy page), rather than an item class. Plus 3 more Conquerors mods.
+  The coin mods are cut-down STAT versions, not the notables themselves (A Solid Plan coin = 30-40% increased
+  Reservation Efficiency vs the notable's 50% less Reservation). `AssassinCoinEternalLife1` is a 0..0
+  placeholder ("0% of Maximum Life Converted"). Ignite/Freeze/Shock chance suffixes now roll on wands and staves
+  only; the Conquerors quarterstaff Freeze-consumption mod now also spawns on traps.
+- **The Beast** (Act 6 boss) phase-1 variant: damage multiplier 300 -> 360 (+20%), unannounced.
 - **Mod balance:** Kelari's Malediction coin (25-35% -> 30-50% Blind Effect), Navira's Well coin
   (16-25% -> 20-30% ES recovery), Expedition tablet frozen bosses (1-2 -> 1). Conquerors mods lost their stray
   `default=1` spawn weights and got real ModTypes (were `DummyStatDisplayNothing`); Ignite/Freeze/Shock

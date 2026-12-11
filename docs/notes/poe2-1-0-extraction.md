@@ -131,6 +131,15 @@ Three new uniques name 2D art the build does not ship, only 3D models (searched 
 Zalatl's Ire, Silver Wolves Heirloom, Gatecrasher. The resolver checks the bundle index and omits their
 `artPath`, so they show as names alone. Once the crawl gives them pages, they group by their real class.
 
+**Unique mod IDs don't name their unique (checked 2026-12-11).** 1.0 adds 940 `Unique*` Mods rows
+(GenerationType 3), named by EFFECT plus a running counter (`UniqueIncreasedLife68`,
+`UniqueLocalIncreasedPhysicalDamagePercent41`), and they are ordered by stat family, not grouped by unique. Matching each
+new unique's name and art basename against the IDs links only 3 of 72: Nightwalker (`UniqueShadowstepSkill1`),
+Agnar (`UniqueFangsOfAgnarSkill1`) and Brynabas (`UniqueByrnabas{Cold,Lightning}Variation1`). Across all 509
+uniques it's 43, nearly all granted-skill, `Loreweave*` or variant rows. Name-bearing IDs are the exception, so the crawl stays
+the only unique -> mods source. For REVEALED uniques a text join works instead: BUILT the same day, 591 of
+655 revealed lines linked (see [reveals-retirement-1-0](reveals-retirement-1-0.md)).
+
 ## Art: re-encode noise
 
 Running every extractor re-encodes paths another extractor (or an older run) wrote at a different quality,

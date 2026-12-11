@@ -8,6 +8,15 @@ updated: 2026-12-11
 
 Read this first, then the per-feature memories for detail.
 
+## 📋 TODO (added 2026-12-11) — 1.0 inherent skills are missing from our data (LIVE site gap)
+1.0's `ItemInherentSkills` has 58 rows (0.5.5h: 253) and parses cleanly against the schema, so GGG moved
+most inherent skills somewhere we don't read yet. Result: 208 bases lost their "Grants Skill" lines in
+`base-items.json` (catalog-changes 0.5.5h -> 1.0.0 `inherentSkills`), including Raise Shield / Parry on every
+shield (0 of 202 shield bases carry one). Find where they live now (start from `table-catalog.json`: tables
+that grew at 1.0, ItemClasses / WieldableClasses / BaseItemTypes columns; one remaining row lists 7 skills on a
+single weapon base), then fix `granted-skills` / resolve. Don't declare it absent after one search
+([dont-declare-data-absent](dont-declare-data-absent.md)). Context: [poe2-1-0-notes-vs-data](poe2-1-0-notes-vs-data.md).
+
 ## 📋 TODO (added 2026-12-11) — investigate `cf`, Cloudflare's new CLI
 wrangler 4.173's banner (seen on the assets deploy) says `cf` 1.0 is now Cloudflare's recommended default
 CLI, used alongside Wrangler, with typed Workers config and reusable builds. Investigate whether it helps

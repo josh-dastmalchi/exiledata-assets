@@ -23,6 +23,7 @@ index lines go stale.
 - [Pending work](pending-work.md) — ⭐⭐ THE canonical backlog + DO-NOT-RE-PROPOSE list and ship history; read before pitching anything. 2026-12-11: 1.0.0 game data SHIPPED (second pre-launch build); still owed: unique re-crawl once live, then reveals:retire. TODO: investigate Cloudflare's `cf` CLI
 - [PoE2 1.0 launch prep](poe2-1-0-launch-prep.md) — ⭐ 1.0 shipped 2026-12-11: FOLLOW `exiledata-extraction/LEAGUE-LAUNCH.md` (the runbook); launch-day status inside
 - [The two pre-launch 1.0 builds, diffed](poe2-1-0-prelaunch-build-diff.md) — 27308842 vs 27312575: where the saved diff lives, the FK-index-noise trap, AssassinCoin mods = borrowed ascendancy notables
+- [1.0.0 notes vs data](poe2-1-0-notes-vs-data.md) — 2026-12-11 reconcile: ~85% match; notes wrong on Stormblast, Corrupting Cry, Construct crossbow, Igniferis...; silent Amazon/Finality nerfs; ⚠️ OUR gaps: inherent skills (ItemInherentSkills 253 -> 58 rows) + gem renderer
 - [The 1.0.0 extraction](poe2-1-0-extraction.md) — six schema overrides (3 tables silently misaligned), ModDomains renumbered, the catalog-tables hang, Shield split into Tower/Targe/Crest, acts 11-13 endgame, base renames re-keyed by baseItemId, KB2n skill videos, the user's 1.0 calls (swords/daggers/traps, new domains, unverified hideout uniques), the second pre-launch build, art re-encode noise
 - [Currency analytics rollup](currency-analytics-rollup.md) — `/market/history` + the outlook SHIPPED; outlook gated per currency by a leave-one-out backtest, no disclaimers
 - [1.0 build theorycraft](build-theorycraft-1-0.md) — 2026-12-10: Reverie Amazon core (Azmeri + MoM-style + Meginord's Glory), companion Knight vs Tactician banners, unique-change combos, open in-game tests
@@ -108,7 +109,7 @@ index lines go stale.
 
 ## Features (shipped — reference)
 - [Pre-release reveals](reveals-feature.md) — ⭐ 2026-09-23 SHIPPED: `reveals/reveals.json` renders revealed content like extracted data; auto-retires at the patch
-- [1.0 reveals retirement](reveals-retirement-1-0.md) — ⭐ READ BEFORE RETIRING: ⚠️ revealed uniques stay PER UNIQUE until a trade harvest sees them (mods only come from the crawl); code `reveals:retire` doesn't clean (grantedBy, revealed URLs, keywords), every reveal-period issue, and the homepage must keep its 1.0 panel's look when the league roll-up takes over
+- [1.0 reveals retirement](reveals-retirement-1-0.md) — ⭐ READ BEFORE RETIRING: ⚠️ revealed uniques stay PER UNIQUE until a trade harvest sees them (mods only come from the crawl); their lines are TEXT-LINKED to 1.0 mods for real ranges (591/655); code `reveals:retire` doesn't clean (grantedBy, revealed URLs, keywords), every reveal-period issue, and the homepage must keep its 1.0 panel's look when the league roll-up takes over
 - [Bestiary feature](bestiary-feature.md) — monster stat browser; Life/Damage multipliers off the base curve; PoB removed, summon data from the dat
 - [Currency arbitrage feature](currency-arbitrage-feature.md) — /market Cross-Currency Flips from GGG's CX feed (was poe2scout SnapshotPairs)
 - [Filter generator feature](filter-generator-feature.md) — /filter: Density knob + AreaLevel-adaptive gear/gold
