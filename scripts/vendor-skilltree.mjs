@@ -116,6 +116,21 @@ if (!raw.edges) {
   console.log(`  edges rebuilt from node connections: ${raw.edges.length} (${raw.edges.filter((e) => e.orbitX != null).length} arcs)`)
 }
 
+// ⚠️ THE 1.0 EXPORT OMITS `replaces` ON REPLACING ASCENDANCIES. Abyssal Lich (`Witch3b`) has no start node
+// of its own: it plays on the Lich's (`Witch3`) disc and nodes. tree-core keeps an ascendancy only when it
+// has a start node, its own or the one `replaces` names, so without the field it silently DROPS Abyssal
+// Lich from the class picker. Synthesize the field until GGG ships it; once the export carries its own
+// `replaces`, this does nothing. Check every new export for a new replacing ascendancy (LEAGUE-LAUNCH.md).
+const REPLACING = { Witch3b: 'Witch3' }
+for (const asc of (raw.classes ?? []).flatMap((c) => c.ascendancies ?? [])) {
+  if (!(asc.id in REPLACING)) continue
+  if (asc.replaces) console.log(`  ${asc.id} already has replaces=${asc.replaces} in the export; the synthesized field can go`)
+  else {
+    asc.replaces = REPLACING[asc.id]
+    console.log(`  synthesized replaces: ${asc.id} (${asc.name}) -> ${asc.replaces}`)
+  }
+}
+
 // GGG's data.json is pretty-printed (~5.1 MB). Reparse + write it minified (~2.3 MB). Brotli makes
 // the on-the-wire cost nearly identical, but minifying halves the transient decompressed text buffer
 // the browser holds before parse and shaves parse time — free, since the browser normalizes it anyway.
