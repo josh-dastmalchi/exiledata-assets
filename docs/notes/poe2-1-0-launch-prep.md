@@ -29,6 +29,11 @@ Abyssal Lich (`Witch3b`, checked in `skilltree-versions/1.0.0.json`) and nothing
 synthesizes it, so per the note below tree-core drops it until that one field is added.
 Update 2026-12-11 (later): FIXED. `vendor-skilltree.mjs` now synthesizes `replaces: "Witch3"` on `Witch3b`; re-vendored (only `tree-data.json` + `ascendancy-tree-data.json` changed, identical apart from the field) and verified in the running app: Abyssal Lich is in the Witch picker and draws on the Lich disc. Deployed to assets.exiledata.com the same day; verified in the live picker. See [app-side-upstream-fixes](app-side-upstream-fixes.md).
 
+**RESUME POINT (2026-12-11, evening):** the user is downloading the 1.0 patch; next is parsing it per
+`exiledata-extraction/LEAGUE-LAUNCH.md`. Before any deploy carrying the 1.0 data, read
+[reveals-retirement-1-0](reveals-retirement-1-0.md): the per-unique reveal gate must exist first, or every new
+unique drops off the live site and every changed one shows 0.5.5 mods.
+
 **Launch-day checklist (superseded by LEAGUE-LAUNCH.md):**
 - Read Client.txt's `poe2_production/tags/` value, set `versionLabel`, teach `playerFromEngine` the new mapping.
 - ⚠️ Add 1.0 to `LEAGUE_LAUNCHES` in exiledata-ui `scripts/copy-catalog.mjs`. The newest CURATED launch
