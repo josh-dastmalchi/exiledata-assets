@@ -18,6 +18,33 @@ a reorder would have silently priced the whole site against a hardcore or last-s
 `pickCurrentLeague()` takes the first **softcore** current league, with tests for the exact launch-day
 payload. Same list also drives `currencyExchange.ts`'s public-league filter.
 
+### 1a. ⚠️ ...and it can be ZERO: the fallback then picks the OLDEST listed league
+Seen 2026-12-11 (1.0 launch day): the 0.5.x leagues ended ~2026-12-07 and poe2scout flagged **no** league
+current and did not list the 1.0 league at all. `pickCurrentLeague` then falls to `leagues[0]`, which in
+poe2scout's order is **Runes of Aldur**, so /market (valuation snapshot AND `cx_leagues.is_primary`) priced
+and labelled the long-dead league. Second effect: the cx allowlist is poe2scout's list, so once 1.0
+trading opens its CX rows are FILTERED OUT (and the R2 archive is written filtered) until poe2scout adds
+the league. Check `https://api.poe2scout.com/poe2/Leagues` and `/api/currency/leagues` at every launch.
+**FIXED same day (ui worker):** `pickCurrentLeague` returns null when nothing is current; the cx harvest then
+runs `no_current` mode (pattern-only filter, primary = `pickNewestCxLeague`, the newest softcore league by
+first day/hour in `cx_leagues`, so it self-heals a polluted `is_primary` and flips to the new league on its
+first stored hour); `discoverHarvest` falls back to `cx_leagues.is_primary` and publishes an EMPTY snapshot
+for a league poe2scout doesn't list (it 400s "Invalid league."). The rederive Workflow no longer writes
+`is_primary = 0` everywhere when nothing is current. Table in `worker/README.md` ("When poe2scout is down").
+
+**Market audit the same day, between leagues (all leagues ended 2026-12-07 ~22:00 UTC):**
+- Zero `provenance: exchange` rows in the snapshot is EXPECTED for an ended league: `loadExchangeValues`
+  drops exchange values once the league's newest hour is >6h old, so poe2scout's frozen last prices stand.
+  Runes of Aldur's are junk (Chaos 137 ex on 4 listings); Forbidden Rites' are sane.
+- FIXED same day: `buildFlipsBoard` served the league's newest stored hour WHATEVER ITS AGE (and the UI never
+  shows the hour), so an ended league or a stalled ingest showed days-old flips as live. Now empty past
+  `EXCHANGE_VALUE_MAX_STALENESS_SEC` (6h), with NO ETag (sharing the hour's ETag would 304 to the old board).
+  The `board_cache` row is still served as-is, which is fine only because the cron rebuilds it every tick.
+- Launch gap: /market shows the league-start notice until poe2scout LISTS the new league, even though the
+  GGG exchange has its data from the first hour (flips need poe2scout's canonical prices too).
+- Checked and fine: history endpoint, outlook (no hubs past ~day 40 = hidden by design; `pending` day 0),
+  category page, the Workflow's empty-category path.
+
 ### 1b. ⭐ poe2scout being DOWN and a league LAUNCHING are correlated, so the cx filter relaxes
 Added 2026-09-08 (ui `77ac86e`). Point 2 below is the evidence: poe2scout served nothing for the first
 hours of Forbidden Rites. So the cx ingest must not treat its league list as a hard dependency — its

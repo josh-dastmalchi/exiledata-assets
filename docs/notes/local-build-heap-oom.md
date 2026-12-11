@@ -1,7 +1,7 @@
 ---
 description: "2026-12-08 the exiledata-ui build OOMed (locally AND on Workers Builds, prod deploys failed from e3369b4) because 2763 pages inlined reveals.json; fixed by reveals-meta.json + a verify-build size gate"
 type: project
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 # Build heap OOM
@@ -18,6 +18,13 @@ item pages 645 KB -> 81 KB, builds at the default heap again. `scripts/verify-bu
 
 **How to apply:** a shared file loaded by a page prerendered once per entity is copied into every one of those
 pages; give such pages a slice. Next-largest offender (not fixed): skills/supports.json, 86 MB on 396 skill hubs.
+Update 2026-12-11 (ui `02aa4b0`): FIXED. Each hub's "Other applicable supports" is precomputed into
+`skills/skill/<id>.json` (still prerendered), and `/uniques/:section` reads `uniques/<section>.json` instead of the
+whole `uniques.json`. Build HTML 945 -> 873 MB; hubs avg 47 -> 27 KB br; flasks/jewels/tablets ~95 -> 12-15 KB br.
+Then (ui `732d064`) the glossary: `keywords.json` is RETIRED, every `/guide` + `/buffs` page reads its own
+`keywords/{guide,buffs}/<key>.json` (89 -> 11-34 KB br). Still open from the same page-weight audit: `/classes` inlines `reveals.json` (goes away at reveals retirement, don't slice it); `/notes` (2.45 MB) and
+`/passives/changes` (1.9 MB) need design calls. Inter is ALREADY Latin-subset (`scripts/subset-inter.mjs`): its
+102 KB is the two variable axes, so don't re-propose "subset Inter".
 If a build ever OOMs anyway, spawn it with a bigger heap to see the verify-build report:
 `node -e "require('child_process').spawnSync('npm',['--prefix','C:/dev/exiledata-ui','run','build'],{stdio:'inherit',shell:true,env:{...process.env,NODE_OPTIONS:'--max-old-space-size=12288'}})"`
 Related: [reveals-feature](reveals-feature.md), [detail-body-hydration-seed](detail-body-hydration-seed.md), [ci-gaps-and-deploy-gates](ci-gaps-and-deploy-gates.md).

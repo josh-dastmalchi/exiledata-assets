@@ -66,7 +66,7 @@ index lines go stale.
 - [UI layout measurement](ui-layout-measurement.md) — playwright-core IS installed; drive the dev server to MEASURE rather than estimate. Never `waitUntil: networkidle`
 - [Dependency upgrade policy](dependency-upgrade-policy.md) — what's HELD and why; `npm update` only; pixi is the one shipped lib no test covers
 - [Lint/format tooling speed](lint-format-tooling-speed.md) — ⛔ oxc/oxlint/oxfmt REJECTED; ⚠️ never `npx prettier <abs path>` from another repo's cwd
-- [Build heap OOM](local-build-heap-oom.md) — ⚠️ 2026-12-08 prod deploys failed (OOM): reveals.json inlined into 2763 pages. Fixed via reveals-meta.json; verify-build now gates prerender size
+- [Build heap OOM](local-build-heap-oom.md) — ⚠️ 2026-12-08 prod deploys failed (OOM): reveals.json inlined into 2763 pages. Fixed via reveals-meta.json; verify-build now gates prerender size. 2026-12-11: uniques + skill-hub supports sliced; the page-weight audit's open items + "Inter is already subset" live here
 - [CI gaps & deploy gates](ci-gaps-and-deploy-gates.md) — no hosted CI; `.husky/pre-push` runs the full `npm run check`; Workers Builds runs only `npm run build` + the postbuild guard
 - [poe2scout upstream](poe2scout-upstream.md) — API shape unchanged after its .NET port; currencies now priced from CX 24h VWAP (`exchangeValuation.ts`), poe2scout only for uniques + thin currencies; NEVER average across hubs
 - [Monitoring proposal](monitoring-proposal.md) — BACKLOGGED 2026-11-13: /api/health + one GitHub Action (deploy check on push, scheduled freshness); open: alert channel
@@ -77,7 +77,7 @@ index lines go stale.
 - [Local dev & deploy](local-dev-and-deploy.md) — full stack; canonical doc DEVELOPMENT.md. ⚠️ ART PATHS ARE CASE-SENSITIVE ON CF PAGES
 - [Backend hosting direction](backend-hosting-direction.md) — SETTLED + executed: CF Worker + D1 + R2 + Cron. Only the GGG-OAuth/user-filter half is unbuilt
 - [CSD duplicate stat blocks](csd-duplicate-stat-blocks.md) — ⭐ a .csd defines a stat id TWICE and the LAST is live. One mod showing two wordings = our pipeline, not the game
-- [League rollover](league-rollover.md) — what a NEW LEAGUE breaks that a patch does not: poe2scout flags FOUR leagues IsCurrent, the empty-economy window, a league is NOT a major version
+- [League rollover](league-rollover.md) — what a NEW LEAGUE breaks that a patch does not: poe2scout flags FOUR leagues IsCurrent (or ZERO, seen at 1.0: now handled by the newest-fed-league pick), the empty-economy window, a league is NOT a major version
 - [Dat schema drift](dat-schema-drift.md) — community schema moves and npm can't track it; `schema:check`/`schema:pull`; extraction reads the VENDORED schema by default
 - [Exiledata extraction tooling](exiledata-extraction-tooling.md) — run npm/node bare (node v24), EBUSY tables/ lock, schema validFor:2
 - [Exiledata UI data tiers](exiledata-ui-data-tiers.md) — index + per-route slices (full tier removed; `search.json` is the cross-cutting one); `loadOnce`/TransferState; hand-maintained routes
@@ -105,11 +105,12 @@ index lines go stale.
 
 ## Features (shipped — reference)
 - [Pre-release reveals](reveals-feature.md) — ⭐ 2026-09-23 SHIPPED: `reveals/reveals.json` renders revealed content like extracted data; auto-retires at the patch
+- [1.0 reveals retirement](reveals-retirement-1-0.md) — ⭐ READ BEFORE RETIRING: ⚠️ revealed uniques stay PER UNIQUE until a trade harvest sees them (mods only come from the crawl); code `reveals:retire` doesn't clean (grantedBy, revealed URLs, keywords), every reveal-period issue, and the homepage must keep its 1.0 panel's look when the league roll-up takes over
 - [Bestiary feature](bestiary-feature.md) — monster stat browser; Life/Damage multipliers off the base curve; PoB removed, summon data from the dat
 - [Currency arbitrage feature](currency-arbitrage-feature.md) — /market Cross-Currency Flips from GGG's CX feed (was poe2scout SnapshotPairs)
 - [Filter generator feature](filter-generator-feature.md) — /filter: Density knob + AreaLevel-adaptive gear/gold
 - [Hover tooltips](hover-tooltips-feature.md) — per-entity `tips/` tier; ONE delegated listener
-- [KeywordPopups glossary](keyword-popups-glossary.md) — /guide + /buffs; keywords.json is the shared tooltip source
+- [KeywordPopups glossary](keyword-popups-glossary.md) — /guide + /buffs; per-section `keywords/` slices (keywords.json RETIRED 2026-12-11), keyword-tips.json for app-wide tooltips
 - [Skills page revamp](skills-page-revamp.md) — /skills + /spirit + /supports dense tables + hub
 - [Equipment page revamp](equipment-page-revamp.md) — 2026-07-13 revamp, mostly superseded; keeps the named-Tailwind-breakpoint finding + UniqueRow model
 - [Quest permanent bonuses](quest-permanent-bonuses.md) — /quests/bonuses from QuestStaticRewards; #1/#7 = passive/weapon-set points; placement routes + user-confirmed retirements

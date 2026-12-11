@@ -1,10 +1,19 @@
 ---
-description: "/guide + /buffs glossary from KeywordPopups + BuffDefinitions; keywords.json / keyword-tips.json are the shared source for the app-wide term tooltips (shipped 2026-07-10)"
+description: "/guide + /buffs glossary from KeywordPopups + BuffDefinitions; per-section keywords/ slices (keywords.json retired 2026-12-11) + keyword-tips.json for the app-wide term tooltips"
 type: project
 updated: 2026-12-11
 ---
 
 # KeywordPopups glossary
+
+> Update 2026-12-11 (ui `732d064`): **`keywords.json` no longer exists.** copy-catalog writes one slice per
+> /guide section and /buffs category (`keywords/{guide,buffs}/<key>.json`, + `index.json` per landing): the
+> section's terms, flattened tips for every term they link to, and every section's count. It IMPORTS
+> `guide-sections.ts` / `buff-sections.ts` (Node strips the types), so keep those plain data, and it warns
+> on curated ids missing from the glossary. `GuideService.load()`/`sections()` are gone: pages call
+> `loadSlice(kind, key)` + `bindSlicePage()`. Where the text below says `keywords.json` or `load()`, read
+> "the slices". ⚠️ A glossary id RENAME drops a curated term silently from the page (HitDamage -> Hit at
+> 0.5.5b went unnoticed until this warning existed).
 
 The **`/guide`** term glossary **SHIPPED + deployed 2026-07-09** (exiledata-ui `2c00327` +
 exiledata-extraction `24fc858`, both pushed to `main` → Cloudflare Workers Builds deploy). It renders

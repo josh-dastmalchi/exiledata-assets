@@ -67,6 +67,8 @@ Update 2026-12-11 (1.0 launch day): `reveals.json` = `patch: "1.0"`, `releaseDat
 `patch-notes-1.0.0.json` (the 1.0.0 notes' unique changes, ui `e3369b4`). The shipped data is still
 0.5.5h, so reveals still render; retirement is step 5 of `exiledata-extraction/LEAGUE-LAUNCH.md`
 (read `reveals/retirement-report.md`, then `npm run reveals:retire`) once the 1.0 extraction lands.
+⭐ Before retiring, read [reveals-retirement-1-0](reveals-retirement-1-0.md): the workarounds retirement
+leaves behind, the issues hit, and the user's ask that the homepage keep its 1.0 panel's look after retirement.
 
 **Why:** user wants reveals displayed "just like extracted data"; images only where data can't be faked.
 **How to apply:** add reveals by editing the JSON only (a source file, or a patch entry for a scraped
