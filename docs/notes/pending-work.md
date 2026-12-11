@@ -1,5 +1,5 @@
 ---
-description: "THE canonical backlog + do-not-re-propose list + ship history, newest section first. 2026-12-10: the 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`); OWED at the 1.0 game update: re-vendor for Dance with Death, `resolve:tree-additions` + `extract:class-icons` on the 1.0 bundle (as of 2026-12-11 the game data is still 0.5.5h). Older sections hold the traps and corrections (D1 reclaims on DROP; 7429 = DDL committed; never pass `notes --pages`; diff sitemap vs live)."
+description: "THE canonical backlog + do-not-re-propose list + ship history, newest section first. 2026-12-11: 1.0.0 game data extracted, uncommitted (see the top section). 2026-12-10: the 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`); OWED at the 1.0 game update: re-vendor for Dance with Death, `resolve:tree-additions` + `extract:class-icons` on the 1.0 bundle. Older sections hold the traps and corrections (D1 reclaims on DROP; 7429 = DDL committed; never pass `notes --pages`; diff sitemap vs live)."
 type: project
 updated: 2026-12-11
 ---
@@ -7,6 +7,18 @@ updated: 2026-12-11
 # Pending work
 
 Read this first, then the per-feature memories for detail.
+
+## 🚧 2026-12-11 — 1.0.0 game data EXTRACTED, nothing committed or pushed yet
+The whole pipeline ran on the 1.0 install (build 27308842): tables, resolve, catalogs, notes, changelog,
+snapshot, art, class icons, hover posters, videos, `sync:ui`, UI build. Everything is in the working trees of
+all three repos. What it took is in [poe2-1-0-extraction](poe2-1-0-extraction.md); the reveal gate in
+[reveals-retirement-1-0](reveals-retirement-1-0.md). The user's answers are applied and the 1.0 301s are in
+`exiledata-ui/public/_redirects`. Re-run on the second pre-launch build (27312575). Still owed: a unique
+re-crawl ONCE THE GAME IS LIVE (116 uniques are shown from the reveal until one sees them), `reveals:retire`
+(not run), then commit and ship (assets first). Run `reveals:retire` only AFTER that crawl: before it, the
+cut drops the scraped keyword popups (`keepRevealedUniques` keeps unique popups only), and copy-catalog
+learns the keyword links for hand-typed unique lines from those popups, so the still-shown revealed uniques
+would lose underlines (Stun, Freeze, Ignited...). Checked 2026-12-11: 104 learned labels fall to 43.
 
 ## ✅ 2026-12-10 — 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`)
 UI first, then assets: the old live UI would have merged stale Duelist placeholders into the new tree data.

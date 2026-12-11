@@ -20,8 +20,10 @@ index lines go stale.
 - These notes are committed to the repo: never put secrets, tokens or personal contact details in them.
 
 ## ⭐ START HERE
-- [Pending work](pending-work.md) — ⭐⭐ THE canonical backlog + DO-NOT-RE-PROPOSE list and ship history; read before pitching anything. 2026-12-11: 1.0.0 tree vendored; game data still 0.5.5h; 1.0 data, `LEAGUE_LAUNCHES` and class icons still owed (Abyssal Lich fixed at vendor time)
+- [Pending work](pending-work.md) — ⭐⭐ THE canonical backlog + DO-NOT-RE-PROPOSE list and ship history; read before pitching anything. 2026-12-11: 1.0.0 game data extracted (uncommitted, second pre-launch build); still owed: unique re-crawl once live, reveals:retire, ship
 - [PoE2 1.0 launch prep](poe2-1-0-launch-prep.md) — ⭐ 1.0 shipped 2026-12-11: FOLLOW `exiledata-extraction/LEAGUE-LAUNCH.md` (the runbook); launch-day status inside
+- [The two pre-launch 1.0 builds, diffed](poe2-1-0-prelaunch-build-diff.md) — 27308842 vs 27312575: where the saved diff lives, the FK-index-noise trap, AssassinCoin mods = borrowed ascendancy notables
+- [The 1.0.0 extraction](poe2-1-0-extraction.md) — six schema overrides (3 tables silently misaligned), ModDomains renumbered, the catalog-tables hang, Shield split into Tower/Targe/Crest, acts 11-13 endgame, base renames re-keyed by baseItemId, KB2n skill videos, the user's 1.0 calls (swords/daggers/traps, new domains, unverified hideout uniques), the second pre-launch build, art re-encode noise
 - [Currency analytics rollup](currency-analytics-rollup.md) — `/market/history` + the outlook SHIPPED; outlook gated per currency by a leave-one-out backtest, no disclaimers
 - [1.0 build theorycraft](build-theorycraft-1-0.md) — 2026-12-10: Reverie Amazon core (Azmeri + MoM-style + Meginord's Glory), companion Knight vs Tactician banners, unique-change combos, open in-game tests
 - [Tree/notes queries](tree-and-notes-queries.md) — how to answer build questions from tree-data.json, patch-notes.json, unique-mods; ⚠️ `unlockConstraint` gates notables
@@ -43,6 +45,7 @@ index lines go stale.
 - [SEO audit 2026-12-10](seo-audit-2026-12-10.md) — 6 findings, all BUILT same day (gem canonicals, h1s, real 301s, auto breadcrumbs); GSC/Bing setup is on the user
 - [Nav SEO / crawlability](nav-seo-crawlability.md) — nav panels always-rendered + CSS-hidden, never behind `@if`: Googlebot renders but never hovers
 - [No site disclaimers](no-site-disclaimers.md) — no caveat/warning prose on site panels; gate unreliable data out instead of explaining it
+- [Site copy never names the pipeline](site-copy-no-internals.md) — no trade/crawl/dat/extraction words in rendered text; say what the player cares about (never "Awaiting trade data")
 - [Suggestions: evidence only](suggestions-evidence-only.md) — market suggestions come from past-league data only, never the user's habits; when this league diverges from history, hide the suggestion, never show a warning
 - [UI container grid preference](ui-container-grid-preference.md) — grid > flex > anything else
 - [UI shared primitives](ui-shared-primitives.md) — ⭐ check before writing page chrome: `ui/` PageHeader, FilterBar, StateNote, sort-state, and the renamed utilities

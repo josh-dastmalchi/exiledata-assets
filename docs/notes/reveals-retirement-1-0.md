@@ -1,5 +1,5 @@
 ---
-description: "1.0 reveals retirement (written 2026-12-11, before the 1.0 extraction): ⚠️ revealed uniques must stay per unique until a trade harvest sees them; every workaround and issue the reveal period produced, what `reveals:retire` does NOT clean up (grantedBy links, revealed gem/unique URLs, revealed keywords, tree-additions), and the order to retire in"
+description: "1.0 reveals retirement (written 2026-12-11, before the 1.0 extraction): ⚠️ revealed uniques must stay per unique until a trade harvest sees them (gate + retire-keeps-uniques BUILT 2026-12-11); every workaround and issue the reveal period produced, what `reveals:retire` does NOT clean up (grantedBy links, revealed gem/unique URLs, revealed keywords, tree-additions), and the order to retire in"
 type: project
 updated: 2026-12-11
 ---
@@ -36,7 +36,19 @@ the name and base, not the mods. So at 1.0 extraction the all-or-nothing `reveal
   [unique-crawl-pipeline](unique-crawl-pipeline.md)), and rare uniques can take longer still.
 
 **Decision: revealed uniques stay as TEMPORARY DATA per unique, until a harvest observes that unique.**
-What that needs (unbuilt):
+
+**BUILT 2026-12-11 (uncommitted at writing):** `derive:unique-mods` stamps each entry's `observedIn` (the
+bucket version that really saw it; a carried snapshot keeps the older value). copy-catalog applies a
+unique's reveal after the patch until `observedIn` reaches it, as live data (no `revealed` flag), and logs
+"N still shown from the reveal, M handed over". The report gives those uniques the verdict "awaiting a
+crawl" and carries a `<!-- still-from-reveal: [...] -->` line that `reveals:retire` reads: it archives
+copies of everything and leaves only those uniques' entries in `sources/` and `scraped/`; a second run
+after the crawl archives the rest (as `retirement-report-uniques.md`). At extraction 116 were pending.
+Zerphi's Serape's reveal said "Torment Jacket"; the 1.0 dat names that base row (`FourBodyDexInt11`)
+"Reckoner Jacket" while its runemastered variant is "Runemastered Torment Jacket", so the source entry was
+corrected to Reckoner Jacket (confirmed by `Expedition2VerisiumCrafts`, which ties Zerphi's to that row).
+
+The original design list, for reference:
 1. A per-unique gate replacing `revealsActive` for uniques: apply the reveal while no crawl bucket at
    or after the reveal's `patch` has actually OBSERVED the unique. A targeted bucket's carried-forward
    snapshot (`carriedFrom`) is not an observation. `unique-mods.json` today carries only file-level
