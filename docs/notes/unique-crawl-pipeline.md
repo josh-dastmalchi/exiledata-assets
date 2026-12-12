@@ -1,12 +1,33 @@
 ---
-description: "Archive-first unique crawl. ⭐ 2026-09-05 BUILT AND RUN: the 0.5.5 bucket exists (targeted, 25 crawled + 444 carried, 4 min): per-policy limiters (full crawl 1.9 h → ~45 min), `archive --since --plan` targeted re-crawl (0.5.4d→0.5.5 = 25 uniques not 469), failures now exit 1, search-time mutated:false, Sunsplinter's permutation pools + a shattered-stat guard. ⚠️ AND the big one: `item.mutated` is a CAPABILITY flag, not a history flag — the derive keyed on it for two patches and Hateforge shipped 2 of 5 mods. CRITICAL RULES: reduceItem is a DENYLIST; derives read both trade shapes; staleness is DAT-based; a value retune IS in the dat. `npm run crawl:post` now runs the whole offline tail. Left: /uniques/changes (unbuilt), staleness as a hard gate."
+description: "Archive-first unique crawl. 2026-12-12: 1.0.0 bucket is PARTIAL (listed-only crawl, 297 observed + 179 carried via `--carry-from`, pushed); full `--refetch-carried --refetch-empty` re-crawl owed once endgame uniques list; limiter fixed (no penalties from in-game searches; read limits from headers, GGG changes them). ⭐ 2026-09-05 BUILT AND RUN: the 0.5.5 bucket exists (targeted, 25 crawled + 444 carried, 4 min): per-policy limiters (full crawl 1.9 h → ~45 min), `archive --since --plan` targeted re-crawl (0.5.4d→0.5.5 = 25 uniques not 469), failures now exit 1, search-time mutated:false, Sunsplinter's permutation pools + a shattered-stat guard. ⚠️ AND the big one: `item.mutated` is a CAPABILITY flag, not a history flag — the derive keyed on it for two patches and Hateforge shipped 2 of 5 mods. CRITICAL RULES: reduceItem is a DENYLIST; derives read both trade shapes; staleness is DAT-based; a value retune IS in the dat. `npm run crawl:post` now runs the whole offline tail. Left: /uniques/changes (unbuilt), staleness as a hard gate."
 type: project
 updated: 2026-12-12
 ---
 
 # Unique crawl pipeline
 
-## 2026-12-12 — 1.0.0 bucket PROCESSED as a PARTIAL crawl (all uncommitted, ext + ui data-src)
+## 2026-12-12 (later) — listed uniques FINISHED, all PUSHED (ext `a0dd815` code, `854c457` + `96f00b6` data · ui `b66585e` + `928de93` · assets `a6cbd6a`)
+
+Resumed the listed-only crawl with the fixed limiter:
+`archive:unique-mods -- --only=<crawl-only.json> --refetch-carried --refetch-empty --carry-from=0.5.5 --rate-margin=0.5`.
+29 crawled, 5 empty, 6 re-carried, 308 s waiting, **NO penalties** (the limiter fix held; the user may have
+been trading). GGG had RELAXED the search limits back to `3/5s, 8/10s, 15/60s, 60/300s, 600/10800s` (launch
+day was 30/300s, 600/21600s): never hard-code them, the limiter reads headers. `crawl:post` all 10 steps
+clean: 476 uniques with mods, diff 0.5.5->1.0.0 = +35/-9/~110, **297 observed on 1.0, 179 carried**.
+Reveals report: 74 shipped as revealed, 89 changed, 4 not in data, 6 nothing to compare, 49 awaiting a crawl.
+- 8 roster uniques still have NO snapshot anywhere (new 1.0, unlisted): Alpha's Howl, Ashcaller, Collapsing
+  Horizon, Daresso's Defiance, Hand of Weeping Black, Hyrri's Ire, Midnight Braid, Pragmatism.
+- ⚠️ Some CARRIED uniques diff as "changed" only because 1.0 trade rewords their lines (Drillneck
+  "Surpassing chance", Uhtred's Chalice "maximum Charges"): wording, not a retune. A re-crawl clears it.
+- Unrendered stat ids in the reveals report (Seed of Cataclysm `explicit.stat_1133346493`, The Brass Dome
+  `implicit.stat_1415421363` + `explicit.stat_1978899297`): probably new 1.0 stats missing from our trade
+  `data/stats` copy. Not fixed.
+- The scratch `crawl-only.json` (281 `{name, baseType}`) lived in the session scratchpad; regenerate it with
+  the enumerator rather than relying on it.
+**Still owed:** full `--refetch-carried --refetch-empty` crawl once endgame uniques get listed, then
+`crawl:post`, `archive:cultivated` for 1.0, then `reveals:retire`.
+
+## 2026-12-12 — 1.0.0 bucket PROCESSED as a PARTIAL crawl (since committed, see above)
 
 **State:** the listed-only crawl reached 221/281, then hit the 6 h search cap (16494 s wait) and the user
 said pause and process. NEW `archive --carry-from[=<ver>]` (PARTIAL mode, ext): every roster unique with no
