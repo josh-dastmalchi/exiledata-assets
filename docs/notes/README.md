@@ -20,13 +20,13 @@ index lines go stale.
 - These notes are committed to the repo: never put secrets, tokens or personal contact details in them.
 
 ## ⭐ START HERE
-- [Pending work](pending-work.md) — ⭐⭐ THE canonical backlog + DO-NOT-RE-PROPOSE list and ship history; read before pitching anything. 2026-12-11: 1.0.0 game data SHIPPED (second pre-launch build); still owed: unique re-crawl once live, then reveals:retire. TODO: investigate Cloudflare's `cf` CLI
+- [Pending work](pending-work.md) — ⭐⭐ THE canonical backlog + DO-NOT-RE-PROPOSE list and ship history; read before pitching anything. 2026-12-11: 1.0.0 game data SHIPPED (second pre-launch build); 2026-12-12: Hotfixes 1-5 were exe-only, notes ingested, no data change; still owed: unique re-crawl once live, then reveals:retire. TODO: investigate Cloudflare's `cf` CLI
 - [PoE2 1.0 launch prep](poe2-1-0-launch-prep.md) — ⭐ 1.0 shipped 2026-12-11: FOLLOW `exiledata-extraction/LEAGUE-LAUNCH.md` (the runbook); launch-day status inside
 - [The two pre-launch 1.0 builds, diffed](poe2-1-0-prelaunch-build-diff.md) — 27308842 vs 27312575: where the saved diff lives, the FK-index-noise trap, AssassinCoin mods = borrowed ascendancy notables
-- [1.0.0 notes vs data](poe2-1-0-notes-vs-data.md) — 2026-12-11 reconcile: ~85% match; notes wrong on Stormblast, Corrupting Cry, Construct crossbow, Igniferis...; silent Amazon/Finality nerfs; ⚠️ OUR gaps: inherent skills (ItemInherentSkills 253 -> 58 rows) + gem renderer
+- [1.0.0 notes vs data](poe2-1-0-notes-vs-data.md) — 2026-12-11 reconcile: ~85% match; notes wrong on Stormblast, Corrupting Cry, Construct crossbow, Igniferis (Hotfix 5 confirms the dat)...; Hotfixes 1-5 server-side only; silent Amazon/Finality nerfs; ⚠️ OUR gaps: inherent skills (ItemInherentSkills 253 -> 58 rows) + gem renderer
 - [The 1.0.0 extraction](poe2-1-0-extraction.md) — six schema overrides (3 tables silently misaligned), ModDomains renumbered, the catalog-tables hang, Shield split into Tower/Targe/Crest, acts 11-13 endgame, base renames re-keyed by baseItemId, KB2n skill videos, the user's 1.0 calls (swords/daggers/traps, new domains, unverified hideout uniques), the second pre-launch build, art re-encode noise
 - [Currency analytics rollup](currency-analytics-rollup.md) — `/market/history` + the outlook SHIPPED; outlook gated per currency by a leave-one-out backtest, no disclaimers
-- [1.0 build theorycraft](build-theorycraft-1-0.md) — 2026-12-10: Reverie Amazon core (Azmeri + MoM-style + Meginord's Glory), companion Knight vs Tactician banners, unique-change combos, open in-game tests
+- [1.0 build theorycraft](build-theorycraft-1-0.md) — 2026-12-10: Reverie Amazon core (Azmeri + MoM-style; Meginord's is on-use, dead with Reverie), companion Knight vs Tactician banners, unique-change combos, open in-game tests
 - [Tree/notes queries](tree-and-notes-queries.md) — how to answer build questions from tree-data.json, patch-notes.json, unique-mods; ⚠️ `unlockConstraint` gates notables
 - [PoE2 mechanic readings](poe2-mechanic-readings.md) — wordings I misread (charm "when used", Cup Runneth Over, 1 banner per type); quote the exact trigger first
 - [1.0 meta forecast](meta-forecast-1-0.md) — 2026-12-10: predict strong ascendancies/skills from the 1.0 notes + Forbidden Rites wk13 prior; poe.ninja blocks bots, so the user supplies HARs
@@ -154,7 +154,7 @@ index lines go stale.
 - [Patch notes moved to poe2 site](patch-notes-moved-to-poe2-site.md) — from 1.0.0 notes live on pathofexile2.com/community; BUILT + pushed 2026-12-08, `npm run notes` reads both sources. `tags[]=` must be an array; GGG edits posts, so `--refetch-posts`
 - [Patch-notes feature](patch-notes-feature.md) — /notes verbatim + entity-linked; merged with data changes into one Patches section
 - [Unique retunes feature](unique-retunes-feature.md) — 89.3% match hinges on one normaliser; 3 noise classes read as fake buffs
-- [Unique crawl pipeline](unique-crawl-pipeline.md) — ⭐ BUILT: per-policy limiters, targeted re-crawl. ⚠️ `item.mutated` is a CAPABILITY flag, not history; reduceItem MUST be a denylist; crawl ONLY when staleness names changed uniques
+- [Unique crawl pipeline](unique-crawl-pipeline.md) — ⭐ BUILT: per-policy limiters, targeted re-crawl. ⚠️ `item.mutated` is a CAPABILITY flag, not history; reduceItem MUST be a denylist; crawl ONLY when staleness names changed uniques. 2026-12-12: 1.0 bucket processed as a PARTIAL crawl (268 fresh + 220 carried via new `--carry-from`); limiter no longer draws penalties from in-game searches; ⚠️ don't `crawl:post` a thin bucket without `--carry-from` (empties drop uniques)
 - [Uniques feature](uniques-feature.md) — Phase 1 + 2 both shipped; see the crawl pipeline for what's live
 - [Unique pools & Vaal cultivation](unique-pools-and-cultivation.md) — ⭐ 2026-11-16: EVERY pool complete + audited; `npm run crawl:post` after any crawl; cultivated sweep + lossless `pool`; all pushed
 - [Pipeline upgrades status](pipeline-upgrades-status.md) — PoB thread FULLY CLOSED; the point budget now comes from the dat (QuestStaticRewards), only the tree consuming it is unbuilt

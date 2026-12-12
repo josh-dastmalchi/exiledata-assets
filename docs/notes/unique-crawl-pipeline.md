@@ -1,10 +1,78 @@
 ---
 description: "Archive-first unique crawl. ⭐ 2026-09-05 BUILT AND RUN: the 0.5.5 bucket exists (targeted, 25 crawled + 444 carried, 4 min): per-policy limiters (full crawl 1.9 h → ~45 min), `archive --since --plan` targeted re-crawl (0.5.4d→0.5.5 = 25 uniques not 469), failures now exit 1, search-time mutated:false, Sunsplinter's permutation pools + a shattered-stat guard. ⚠️ AND the big one: `item.mutated` is a CAPABILITY flag, not a history flag — the derive keyed on it for two patches and Hateforge shipped 2 of 5 mods. CRITICAL RULES: reduceItem is a DENYLIST; derives read both trade shapes; staleness is DAT-based; a value retune IS in the dat. `npm run crawl:post` now runs the whole offline tail. Left: /uniques/changes (unbuilt), staleness as a hard gate."
 type: project
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # Unique crawl pipeline
+
+## 2026-12-12 — 1.0.0 bucket PROCESSED as a PARTIAL crawl (all uncommitted, ext + ui data-src)
+
+**State:** the listed-only crawl reached 221/281, then hit the 6 h search cap (16494 s wait) and the user
+said pause and process. NEW `archive --carry-from[=<ver>]` (PARTIAL mode, ext): every roster unique with no
+1.0.0 snapshot, or an EMPTY one, takes its 0.5.5 snapshot stamped `carriedFrom`/`observedIn` (+ `emptyAt`
+when it replaced a 1.0 empty); fresh snapshots with listings are never touched. Run as a carry-only pass:
+`archive --only=<file containing []> --carry-from=0.5.5` (no searches). Result: 268 fresh + 220 carried =
+490/504; the 14 left are new 1.0 uniques with no data anywhere (warned, exit 0; they were never on the site).
+Manifest says `mode: partial`; derive emits a `carriedNote`. `crawl:post` then ran clean: 475 uniques with
+mods (was 471 before the carry), diff 0.5.5->1.0.0 = +35/-10/~201 (273 re-observed, 202 carried), synced
+to `exiledata-ui/data-src` + `public/data`. NOT yet: `archive:cultivated` for 1.0, `reveals:retire`, commits.
+**To complete the bucket later:** `archive:unique-mods -- --refetch-carried --refetch-empty` (re-crawls the
+carried + empty snapshots; fresh ones are skipped), then `crawl:post`.
+- ⚠️ **The strict audits failed on PRE-1.0 listings vs 1.0 pools** (pools re-resolve from the current dat;
+  GGG reworded/dropped Loreweave's and Grip of Kulemak's lines, and Rathpith Globe / Quecholli / Zerphi's
+  Genesis cultivated lines from the 0.5.5f sweep). Both `audit-pools` and `audit-cultivation` now fail
+  `--strict` only on mods seen at the CURRENT bucket's version; older-only misses print as "seen only
+  before 1.0.0 (changed by a patch since?)". A re-crawled unique is checked as before.
+- ⭐ **Limiter fixed so penalties don't recur** (trade-limiter.ts). Root cause of the 30-min penalties:
+  requests the server counted but we didn't make (the user's in-game searches) were padded at the window's
+  START, so they expired at once and a post-wait request walked into a still-full window. Now they're kept
+  apart, assumed RECENT in short windows (<= 300 s), spread across a LONG window on first sighting (a prior
+  run's hours), and re-synced up AND down on every response. And `--rate-margin` no longer touches long
+  windows (`capFor`: >= 3600 s stays at >= 90%): 0.5 had halved the 600/6 h budget, which caused the 4.6 h wait.
+
+## 2026-12-11 — 1.0.0 crawl started on launch day (FULL, not targeted), then PAUSED
+
+**PAUSED by the user, same day:** 268 of 469 searches returned 0 listings (the in-game market was empty
+too; the league had just opened). User: listing items needs a character to reach roughly Act 4 (their
+recollection), so a new league has NO listings for its first stretch, however popular. Each empty result costs a SECOND search (the unfiltered cultivated
+fallback), so the run hit the 600-per-3h search cap and was about to wait 2h11m. Stopped; the empty
+`unique-crawls/1.0.0/` bucket was deleted (all 268 snapshots empty), manifest untouched. Left in place:
+`POE_LEAGUE` = Conquerors of Wraeclast, and `data/unique-items.json` refreshed to 777 (uncommitted, ext).
+**RESUMED 2026-12-12 as a LISTED-ONLY crawl** (user: "only low level things will be listed, target those").
+⭐ Method for a young league: ENUMERATE the market first, then crawl only what's listed. A league-wide
+`rarity: unique` search (no name), sliced by `req_filters.lvl` until each band totals <= 200, with asc +
+desc pages fetched, names every listed unique: 45 searches + 225 fetches found 2414 listings / 273 uniques.
+Bands that can't split (level 0: 392, level 16: 269) stay partial; the script reports them. Scratch script
+(not committed): `enumerate-listed-uniques.mjs` in the session scratchpad. Then the NEW
+`archive --only=<json [{name, baseType}]>` (ext, resolve-unique-mods.ts) crawls just that list; the bucket
+stays partial and the run exits 1 by design. Crawled 281 (271 listed + 10 level-16 roster uniques).
+⚠️ Trade's own roster lagged the market: The Honoured Dead and The Leviathan were LISTED but not in trade2
+`data/items`, and `resolve:uniques` grew 777 -> 806 in a day. ⚠️ GGG TIGHTENED the search limits at 1.0:
+`5/10s, 15/60s, 30/300s, 600/21600s` (0.5.5: 60/300s, 600/10800s); the limiter adopts them from headers.
+Fetch 429s still hit at one fetch per 3.3s, so the enumerator needs a slower fetch pace or header-driven limits.
+⚠️⚠️ **In-game trade searches share the crawl's budget** (user confirmed 2026-12-12: they searched in game
+while it ran). The limiter learns of outside requests only from the NEXT response's `-state`, so at the
+default 0.9 margin it drew a 30-min search penalty, then a 60 s one every 2-3 searches, and was stopped
+at 163/281. NEW `--rate-margin=<0..1>` (ext): use 0.5 whenever the user may be playing/trading; the run
+resumed at 0.5. Starting a crawl right after the enumerator also tripped a fetch penalty (its 225 fetches
+were still in the 300 s window): leave 5 minutes between them.
+**Full resume** once the market has filled in: `resolve:uniques`, then a full `archive:unique-mods`, count empties
+BEFORE `crawl:post`, then `reveals:retire`. Lesson: on a fresh league, probe a handful of common uniques
+(`--limit=5`) before a full run; an all-empty start burns the 3h search cap twice as fast.
+
+- `--since 0.5.5 --plan` refused targeted mode: 926 `Unique*` affixes ADDED (a content patch always does
+  this, per the split below), so it's a full crawl (`archive:unique-mods`, no flags). `POE_LEAGUE` is now
+  `Conquerors of Wraeclast` (trade2 `data/leagues` gives the exact id).
+- ⚠️ **The trade roster grew AFTER our 1.0 resolve**: `unique-items.json` had 771, live trade had 777
+  (Nightwalker, Midnight Braid, Agnar, Greentusk, Seske's Spoon, Shiversting). Run `resolve:uniques` right
+  before any launch-window crawl. The archive loads the roster at startup, so a refresh mid-crawl needs a
+  second (resuming) `archive` run to pick up the new rows. Fidelio and Belmund's Bane were still not on trade.
+- ⚠️⚠️ **Don't `crawl:post` a thin bucket.** `derive-mods` reads ONLY the newest bucket and skips a unique
+  whose snapshot has no usable mods (`resolve-unique-mods.ts` ~L1533); copy-catalog then drops uniques
+  without mods. On launch day many uniques have 0 listings (Ab Aeterno did), so deriving would pull
+  UNCHANGED uniques off the site. Count the empties first; re-run with `--refetch-empty` later in the league,
+  or carry the previous snapshot forward: now built as `--carry-from` (see the 2026-12-12 section).
 
 ## 2026-09-05 — FIRST TARGETED CRAWL RUN (ext `7f6d63b` + `5c47551` bucket + `c3a90d2` data · ui `b1a3228`)
 

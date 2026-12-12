@@ -1,7 +1,7 @@
 ---
-description: "2026-12-11 reconcile of GGG's 1.0.0 patch notes against the 1.0 data (build 27312575): where the notes and the game disagree, big silent changes, and two gaps that are OURS (inherent skills lost, gem renderer gaps)"
+description: "2026-12-11 reconcile of GGG's 1.0.0 patch notes against the 1.0 data (build 27312575): where the notes and the game disagree, big silent changes, and two gaps that are OURS (inherent skills lost, gem renderer gaps). Hotfixes 1-5 were exe-only (server-side balance, e.g. Igniferis, Shroud)"
 type: project
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 1.0.0 patch notes vs our data
@@ -33,6 +33,15 @@ are slightly off (dat: "of Putrefaction", "of Collection", "of Hording"). Dance 
 NEW mismatches from the edits: Bleak Crossbow is listed with the cooldown implicit but the dat keeps "Loads an
 additional bolt"; Striking Spear keeps its lightning implicit beside the new +20 Spirit (notes: replaced).
 Everything else below still stands unrevised.
+
+## Hotfixes 1-5 (Dec 11-12, ingested 2026-12-12): server-side only, client data unchanged
+All five shipped as Steam depot 2694492 updates that rewrote only `PathOfExile*Steam.exe`; the data depot 2694491
+is still manifest `4287748435545914155` and `Bundles2/_.index.bin` is still the 27312575 file, so nothing to
+re-extract. Their balance bullets are therefore invisible in the dat: Hotfix 4 (Lumerius phase 2 damage cut, Shroud
+can't kill with hits or inflict damaging ailments "temporarily", Hulking Form vs campaign bonuses, Manifold Master
+unallocation) and Hotfix 5 (Igniferis "once again" 1 Life per 0.2 regen every 4s; GGG says the 1.0.0 notes meant
+4 per 0.5s but it actually shipped as 4 per 0.2s, "temporary until we can correct both values"). That explains the
+Igniferis 0.2 vs 0.5 mismatch above: the dat was right, the notes were wrong. Expect its real fix in a later client patch.
 
 ## Big silent changes
 Amazon Predatory Instinct 50% -> 25% more (no Amazon section in the notes); Finality 120% -> 60%; Acolyte lost

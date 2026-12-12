@@ -1,5 +1,5 @@
 ---
-description: "THE canonical backlog + do-not-re-propose list + ship history, newest section first. 2026-12-11: 1.0.0 game data SHIPPED (assets `f255ff6`, ext `05fc847`, ui `a654d92`); owed: unique re-crawl once the game is live, THEN `reveals:retire`. TODO: investigate Cloudflare's `cf` CLI. 2026-12-10: the 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`); OWED at the 1.0 game update (Dance with Death closed: removed, 301'd): `resolve:tree-additions` + `extract:class-icons` on the 1.0 bundle. Older sections hold the traps and corrections (D1 reclaims on DROP; 7429 = DDL committed; never pass `notes --pages`; diff sitemap vs live)."
+description: "THE canonical backlog + do-not-re-propose list + ship history, newest section first. 2026-12-12: 1.0.0 Hotfixes 1-5 ingested (notes only, exe-only client updates, no data change). 2026-12-11: 1.0.0 game data SHIPPED (assets `f255ff6`, ext `05fc847`, ui `a654d92`); owed: unique re-crawl once the game is live, THEN `reveals:retire`. TODO: investigate Cloudflare's `cf` CLI. 2026-12-10: the 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`); OWED at the 1.0 game update (Dance with Death closed: removed, 301'd): `resolve:tree-additions` + `extract:class-icons` on the 1.0 bundle. Older sections hold the traps and corrections (D1 reclaims on DROP; 7429 = DDL committed; never pass `notes --pages`; diff sitemap vs live)."
 type: project
 updated: 2026-12-11
 ---
@@ -7,6 +7,16 @@ updated: 2026-12-11
 # Pending work
 
 Read this first, then the per-feature memories for detail.
+
+## ✅ 2026-12-12 — 1.0.0 Hotfixes 1-5 ingested: notes only, NO data change (nothing committed yet)
+`npm run notes -- --refetch-posts` + `sync:ui`: 5 new posts (ext `data/patch-notes.json` + `patch-notes-raw/post-*`,
+ui `data-src/patch-notes.json`); the 1.0.0 post's bullets unchanged. Steam buildid moved 27312575 -> 27340507,
+but every update since 1.0.0 touched only depot 2694492 and wrote only the two `PathOfExile*Steam.exe` files
+(install mtimes; the data depot 2694491 manifest and `_.index.bin` are the shipped 1.0.0 ones), so no extract,
+snapshot or manifests.json entry. ⚠️ Method for the next hotfix: `patch:status` only compares the 2694491
+manifest, so also list install files newer than the last extraction (skip `logs/`); a Bundles2 change there
+means re-extract. Balance bullets are server-side, see [poe2-1-0-notes-vs-data](poe2-1-0-notes-vs-data.md).
+These sit beside the uncommitted 1.0 partial-crawl changes in both repos: stage by file.
 
 ## 📋 TODO (added 2026-12-11) — 1.0 inherent skills are missing from our data (LIVE site gap)
 1.0's `ItemInherentSkills` has 58 rows (0.5.5h: 253) and parses cleanly against the schema, so GGG moved
@@ -36,6 +46,10 @@ new uniques have no page), then `reveals:retire`. Run `reveals:retire` only AFTE
 cut drops the scraped keyword popups (`keepRevealedUniques` keeps unique popups only), and copy-catalog
 learns the keyword links for hand-typed unique lines from those popups, so the still-shown revealed uniques
 would lose underlines (Stun, Freeze, Ignited...). Checked 2026-12-11: 104 learned labels fall to 43.
+Update 2026-12-12: 1.0.0 bucket processed as a PARTIAL crawl (268 fresh, 220 carried from 0.5.5) and synced
+to exiledata-ui, all uncommitted. Still owed: complete it with `--refetch-carried --refetch-empty` once
+the market fills in, `archive:cultivated` for 1.0, then `reveals:retire`. Steps in
+[unique-crawl-pipeline](unique-crawl-pipeline.md).
 
 ## ✅ 2026-12-10 — 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`)
 UI first, then assets: the old live UI would have merged stale Duelist placeholders into the new tree data.
