@@ -1,5 +1,5 @@
 ---
-description: "THE canonical backlog + do-not-re-propose list + ship history, newest section first. 2026-12-13: Hotfix 6/7 build 27353744 CHANGED DATA (small balance: Conquerors mods, Beast/Lumerius bosses), extraction owed; use `extract:tables:patched`. 1.0 unique crawl COMPLETED (491 observed, 22 carried); owed: archive:cultivated, reveals:retire. 2026-12-12: 1.0.0 Hotfixes 1-5 ingested (notes only, exe-only client updates, no data change). 2026-12-11: 1.0.0 game data SHIPPED (assets `f255ff6`, ext `05fc847`, ui `a654d92`); owed: unique re-crawl once the game is live, THEN `reveals:retire`. TODO: investigate Cloudflare's `cf` CLI. 2026-12-10: the 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`); OWED at the 1.0 game update (Dance with Death closed: removed, 301'd): `resolve:tree-additions` + `extract:class-icons` on the 1.0 bundle. Older sections hold the traps and corrections (D1 reclaims on DROP; 7429 = DDL committed; never pass `notes --pages`; diff sitemap vs live)."
+description: "THE canonical backlog + do-not-re-propose list + ship history, newest section first. 2026-12-13: Hotfix 6/7 build 27353744 EXTRACTED as `1.0.0.7` (label rule from 1.0: 4th number = GGG hotfix number); no site-visible change; not yet committed; use `extract:tables:patched`. 1.0 unique crawl COMPLETED (491 observed, 22 carried); owed: archive:cultivated, reveals:retire. 2026-12-12: 1.0.0 Hotfixes 1-5 ingested (notes only, exe-only client updates, no data change). 2026-12-11: 1.0.0 game data SHIPPED (assets `f255ff6`, ext `05fc847`, ui `a654d92`); owed: unique re-crawl once the game is live, THEN `reveals:retire`. TODO: investigate Cloudflare's `cf` CLI. 2026-12-10: the 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`); OWED at the 1.0 game update (Dance with Death closed: removed, 301'd): `resolve:tree-additions` + `extract:class-icons` on the 1.0 bundle. Older sections hold the traps and corrections (D1 reclaims on DROP; 7429 = DDL committed; never pass `notes --pages`; diff sitemap vs live)."
 type: project
 updated: 2026-12-13
 ---
@@ -8,8 +8,27 @@ updated: 2026-12-13
 
 Read this first, then the per-feature memories for detail.
 
-## 📋 OWED (found 2026-12-13) — Hotfix 6/7 build 27353744 CHANGED DATA: extract it (label `1.0.0b`?)
-Unlike Hotfixes 1-5, Steam rewrote the data depot (2694491 manifest 7324918523607184716: `_.index.bin`,
+## ✅ 2026-12-13 — Hotfix 6/7 build 27353744 EXTRACTED as `1.0.0.7` (NOT yet committed or shipped)
+**Label rule from 1.0 (user decision 2026-12-13): `<major>.<minor>.<patch>.<hotfix>`.** GGG now titles
+patches "1.0.0 Hotfix 7", with no letter, and Client.txt still tags this client `poe2_production/tags/1.0.0`,
+so there is no letter to copy. The 4th number is GGG's hotfix number. Checked before choosing: `cmpVersion`
+sorts it numerically (test added: 1.0.0.10 > 1.0.0.9), release order comes from `manifests.json`, the UI's
+`isMajorVersion` treats it as non-major, and the stale-label warning compares only 3 numbers. Spaces
+("1.0.0 Hotfix 7") would break folder names and sorting. Exe-only hotfixes (1-5) get no label.
+Done: the 6 schema overrides gained `"1.0.0.7"` (overrides are gated on EXACT labels: add the new label to
+every override still needed, every build), `extract:tables:patched` (schema:verify clean), catalogs, it-tags,
+`resolve:offline`, `notes` (Hotfix 6/7 posts), snapshot, `changelog`, snapshot again, `sync:ui`.
+**Result: `1.0.0 → 1.0.0.7: no changes`**, and every resolved file is provenance-only. The shield/focus weight
+0 changes no mod pool, and the Beast/Lumerius skill retunes are on fields we don't resolve. Two non-provenance
+diffs come from today's `resolve:uniques`, not the game: item-rules gains Pale Sovereign's Demand's jewel
+limit and stonefist adds a Killjoy base. Neither hotfix's noted data change is in the dat (Gemling Mage, a
+monster, has no Lightning Slam in its skills; Prospero's Coin mods are unchanged).
+- ⚠️ The data label moving past 1.0.0 switched OFF the 1.0 reveals in copy-catalog ("reveals: none active"),
+  as designed. `reveals:retire` still owed to archive them.
+- Patch-notes posts keep the title's version (`versionOf("1.0.0 Hotfix 7")` = `1.0.0`), so the Hotfix 6/7
+  notes file under 1.0.0, not 1.0.0.7. That only matters to `--plan`'s "uniques named in notes" span.
+
+Original finding (kept for the method): Unlike Hotfixes 1-5, Steam rewrote the data depot (2694491 manifest 7324918523607184716: `_.index.bin`,
 `data/balance.datc*64` + `statdescriptions` bundles; no art/audio). Checked by extracting to a scratch dir
 and diffing against `patches/1.0.0`: 186 of 190 tables identical. Real changes: 3 `ConquerorsBodyArmour*`
 mods gained `shield`/`focus` weight 0 (no longer roll on shields/foci); The Beast's 26 skills gained
