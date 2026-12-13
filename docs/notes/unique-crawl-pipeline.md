@@ -1,10 +1,33 @@
 ---
-description: "Archive-first unique crawl. 2026-12-12: 1.0.0 bucket is PARTIAL (listed-only crawl, 297 observed + 179 carried via `--carry-from`, pushed); full `--refetch-carried --refetch-empty` re-crawl owed once endgame uniques list; limiter fixed (no penalties from in-game searches; read limits from headers, GGG changes them). ⭐ 2026-09-05 BUILT AND RUN: the 0.5.5 bucket exists (targeted, 25 crawled + 444 carried, 4 min): per-policy limiters (full crawl 1.9 h → ~45 min), `archive --since --plan` targeted re-crawl (0.5.4d→0.5.5 = 25 uniques not 469), failures now exit 1, search-time mutated:false, Sunsplinter's permutation pools + a shattered-stat guard. ⚠️ AND the big one: `item.mutated` is a CAPABILITY flag, not a history flag — the derive keyed on it for two patches and Hateforge shipped 2 of 5 mods. CRITICAL RULES: reduceItem is a DENYLIST; derives read both trade shapes; staleness is DAT-based; a value retune IS in the dat. `npm run crawl:post` now runs the whole offline tail. Left: /uniques/changes (unbuilt), staleness as a hard gate."
+description: "Archive-first unique crawl. 2026-12-13: 1.0.0 bucket COMPLETED (491 observed on 1.0, 22 carried; new `--no-cultivated-fallback`); recon pools hand-fixed for 1.0 rewords; owed: archive:cultivated, reveals:retire. 2026-12-12: listed-only partial crawl via `--carry-from`; limiter fixed (no penalties from in-game searches; read limits from headers, GGG changes them). ⭐ 2026-09-05 BUILT AND RUN: the 0.5.5 bucket exists (targeted, 25 crawled + 444 carried, 4 min): per-policy limiters (full crawl 1.9 h → ~45 min), `archive --since --plan` targeted re-crawl (0.5.4d→0.5.5 = 25 uniques not 469), failures now exit 1, search-time mutated:false, Sunsplinter's permutation pools + a shattered-stat guard. ⚠️ AND the big one: `item.mutated` is a CAPABILITY flag, not a history flag — the derive keyed on it for two patches and Hateforge shipped 2 of 5 mods. CRITICAL RULES: reduceItem is a DENYLIST; derives read both trade shapes; staleness is DAT-based; a value retune IS in the dat. `npm run crawl:post` now runs the whole offline tail. Left: /uniques/changes (unbuilt), staleness as a hard gate."
 type: project
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # Unique crawl pipeline
+
+## 2026-12-13 — 1.0.0 bucket COMPLETED (one-search re-crawl of the carried/empty/missing)
+
+User: "almost everything should be listed by now", so no enumerator pass. `resolve:uniques` (806 -> 838 trade
+rows), then `archive:unique-mods -- --refetch-carried --refetch-empty --carry-from=0.5.5 --rate-margin=0.5
+--no-cultivated-fallback`: 531 roster rows, 37 min (2234 s waiting), NO penalties, 39 empty (37 re-carried).
+`crawl:post`: 513 uniques with mods, **491 observed on 1.0, 22 carried**; diff 0.5.5->1.0.0 +72/-9/~162.
+Reveals: 88 shipped as revealed, 120 changed, **4 still await a crawl** (Belmund's Bane, Aerisvane's Wings,
+The Dancing Mirage, Thunderstep). The sync log says "crawl differs from the reveal" for nearly all of them;
+the report's own counts (`exiledata-ui/reveals/retirement-report.md`) are the ones to quote.
+- NEW `--no-cultivated-fallback` (ext): an empty non-cultivated search normally costs a SECOND, unfiltered
+  search (to keep cultivated-only uniques); this skips it. Use it on a filled market; a cultivated-only
+  unique then stores empty and `--carry-from` carries it.
+- ⚠️ **audit-pools failed on two RECON pools that 1.0 changed** (recon pools are trade-harvested text, so a
+  reword is invisible to the dat): Heart of the Well's ES-to-Stun/Ailment-Threshold members were reworded
+  under new stat ids, and The Unborn Lich's "(148–178)% increased Spell Damage with Spells that cost Life"
+  became "(71–81)% more ..." (`desecrated.stat_2473828449`). Edited the three members in
+  `recon-snapshots/*.json` BY HAND (no 1.0 listing carries the old ids). ⚠️ Re-running
+  `make-recon-snapshots.mjs` from the old `.cache/recon` harvests would revert this: re-harvest first.
+  Heart of the Well DOES have a dat grouping (`heart_unique_jewel_prefix/suffix` tags, 34+34 mods, domain
+  28), contradicting resolve-pool-sources' "no clean DAT grouping" comment; affixes.json doesn't carry
+  those mods, so binding it like Grip of Kulemak needs that first. Not done.
+**Still owed:** `archive:cultivated` for 1.0, then `reveals:retire` (now safe: only 4 reveals left).
 
 ## 2026-12-12 (later) — listed uniques FINISHED, all PUSHED (ext `a0dd815` code, `854c457` + `96f00b6` data · ui `b66585e` + `928de93` · assets `a6cbd6a`)
 

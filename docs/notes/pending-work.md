@@ -1,12 +1,28 @@
 ---
-description: "THE canonical backlog + do-not-re-propose list + ship history, newest section first. 2026-12-12: 1.0.0 Hotfixes 1-5 ingested (notes only, exe-only client updates, no data change); 1.0 unique crawl PARTIAL and pushed (297 observed, 179 carried), full re-crawl owed once endgame uniques list. 2026-12-11: 1.0.0 game data SHIPPED (assets `f255ff6`, ext `05fc847`, ui `a654d92`); owed: unique re-crawl once the game is live, THEN `reveals:retire`. TODO: investigate Cloudflare's `cf` CLI. 2026-12-10: the 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`); OWED at the 1.0 game update (Dance with Death closed: removed, 301'd): `resolve:tree-additions` + `extract:class-icons` on the 1.0 bundle. Older sections hold the traps and corrections (D1 reclaims on DROP; 7429 = DDL committed; never pass `notes --pages`; diff sitemap vs live)."
+description: "THE canonical backlog + do-not-re-propose list + ship history, newest section first. 2026-12-13: Hotfix 6/7 build 27353744 CHANGED DATA (small balance: Conquerors mods, Beast/Lumerius bosses), extraction owed; use `extract:tables:patched`. 1.0 unique crawl COMPLETED (491 observed, 22 carried); owed: archive:cultivated, reveals:retire. 2026-12-12: 1.0.0 Hotfixes 1-5 ingested (notes only, exe-only client updates, no data change). 2026-12-11: 1.0.0 game data SHIPPED (assets `f255ff6`, ext `05fc847`, ui `a654d92`); owed: unique re-crawl once the game is live, THEN `reveals:retire`. TODO: investigate Cloudflare's `cf` CLI. 2026-12-10: the 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`); OWED at the 1.0 game update (Dance with Death closed: removed, 301'd): `resolve:tree-additions` + `extract:class-icons` on the 1.0 bundle. Older sections hold the traps and corrections (D1 reclaims on DROP; 7429 = DDL committed; never pass `notes --pages`; diff sitemap vs live)."
 type: project
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # Pending work
 
 Read this first, then the per-feature memories for detail.
+
+## 📋 OWED (found 2026-12-13) — Hotfix 6/7 build 27353744 CHANGED DATA: extract it (label `1.0.0b`?)
+Unlike Hotfixes 1-5, Steam rewrote the data depot (2694491 manifest 7324918523607184716: `_.index.bin`,
+`data/balance.datc*64` + `statdescriptions` bundles; no art/audio). Checked by extracting to a scratch dir
+and diffing against `patches/1.0.0`: 186 of 190 tables identical. Real changes: 3 `ConquerorsBodyArmour*`
+mods gained `shield`/`focus` weight 0 (no longer roll on shields/foci); The Beast's 26 skills gained
+`base_skill_can_be_avoided_by_dodge_roll`, its Phase 2 variety got `MonsterNoDropsOrExperience`; Lumerius
+boss damage retuned (bombard, P2 lasers all to 13 effectiveness, flamethrower, dash strikes). Resolved
+stat-translations are byte-identical, and no `Unique*` mod changed, so the unique crawl is unaffected. NOT
+yet: extract/resolve/snapshot as a build, `npm run notes` for the Hotfix 6/7 posts. Ask the user for the label.
+- ⚠️ **Extract with `npm run extract:tables:patched`, never plain `extract:tables`**: the plain one reads the
+  VENDORED schema (1.0.0 was extracted with `.cache/schema-patched.json`), fails on GrantedEffects /
+  GrantedEffectStatSetsPerLevel / PassiveSkills, and silently misreads Characters.BaseClass. And it
+  `rmSync`s `tables/English` FIRST, so a failed run leaves the working tables half-gone (restore by copying
+  `patches/<ver>/*.json` minus `_meta.json`). To just inspect a build: `node extract-tables-clip.ts
+  "<steam dir>" <scratch out> --allow-missing --schema=<abs .cache/schema-patched.json>`.
 
 ## ✅ 2026-12-12 — 1.0.0 Hotfixes 1-5 ingested: notes only, NO data change (PUSHED: ext `d7d628b`, ui `af367f6`)
 `npm run notes -- --refetch-posts` + `sync:ui`: 5 new posts (ext `data/patch-notes.json` + `patch-notes-raw/post-*`,
@@ -45,10 +61,8 @@ new uniques have no page), then `reveals:retire`. Run `reveals:retire` only AFTE
 cut drops the scraped keyword popups (`keepRevealedUniques` keeps unique popups only), and copy-catalog
 learns the keyword links for hand-typed unique lines from those popups, so the still-shown revealed uniques
 would lose underlines (Stun, Freeze, Ignited...). Checked 2026-12-11: 104 learned labels fall to 43.
-Update 2026-12-12: 1.0.0 bucket crawled PARTIALLY (listed uniques only) and PUSHED (ext `96f00b6`, ui
-`928de93`): 297 uniques observed on 1.0, 179 carried from 0.5.5, 8 with no data yet; 49 reveals still await
-a crawl. Still owed: complete it with `--refetch-carried --refetch-empty` once endgame uniques get listed,
-`archive:cultivated` for 1.0, then `reveals:retire`. Steps in [unique-crawl-pipeline](unique-crawl-pipeline.md).
+Update 2026-12-13: 1.0.0 bucket COMPLETED and shipped: 491 uniques observed on 1.0, 22 carried; only 4
+reveals still await a crawl. Still owed: `archive:cultivated` for 1.0, then `reveals:retire`. Steps in [unique-crawl-pipeline](unique-crawl-pipeline.md).
 
 ## ✅ 2026-12-10 — 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`)
 UI first, then assets: the old live UI would have merged stale Duelist placeholders into the new tree data.
