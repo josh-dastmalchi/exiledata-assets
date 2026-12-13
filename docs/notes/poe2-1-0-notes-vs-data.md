@@ -1,7 +1,7 @@
 ---
 description: "2026-12-11 reconcile of GGG's 1.0.0 patch notes against the 1.0 data (build 27312575): where the notes and the game disagree, big silent changes, and two gaps that are OURS (inherent skills lost, gem renderer gaps). Hotfixes 1-5 were exe-only (server-side balance, e.g. Igniferis, Shroud)"
 type: project
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 1.0.0 patch notes vs our data
@@ -56,7 +56,9 @@ Also don't compare swords/daggers/traps against their pre-1.0 rows: they were un
 - **Inherent skills:** 1.0's ItemInherentSkills has 58 rows (was 253) and parses cleanly, so GGG moved most
   of them elsewhere; 208 bases lost their "Grants Skill" lines in our data, incl. Raise Shield/Parry on every
   shield. Where they moved is uninvestigated.
-- **Gem renderer:** crossbow ammo skills show no cost (cost moved to the parent skill); missing lines on Frozen
+- **Gem renderer:** ~~crossbow ammo skills show no cost~~ FIXED 2026-12-13 (resolve.ts `_ammo` branch): a
+  Load-X gem's cost, cost type AND attack speed live on the FIRED skill's GrantedEffectsPerLevel row, not
+  the loader's; ammo gems had never shown attack speed (Armour Piercing Rounds 425%, Rapid Shot 550%); missing lines on Frozen
   Locus (quality), Frozen Spite, Mana Flare, Bone Shrapnel; Dreamer's Knell's triggered skill not rendered;
   Vine Arrow shows -50%/-33% for 50%->67%; unresolved `<<support_context_spell>>` / `[Matching|S]` labels;
   Rampage's rage cost not shown.
