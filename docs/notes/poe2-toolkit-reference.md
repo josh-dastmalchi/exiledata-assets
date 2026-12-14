@@ -1,7 +1,7 @@
 ---
 description: "Local sibling repo C:\\dev\\poe2-toolkit — PoE2 extraction reference; what to reuse and what NOT to copy"
 type: reference
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # poe2-toolkit reference
@@ -72,6 +72,11 @@ GGPK tables it reads), ggpk 1.6.0, gem-extractor 2.5.0, plus an "explorer" refer
 unchanged since `5fde1a0`, so the vendored decoder is still current. Still NOT fixed upstream: `overridePairs` targets
 dropped, arcs read only from `raw.edges`. ⚠️ The local clone had sat 176 commits behind origin: compare against
 `origin/main` after a fetch, never the clone's HEAD.
+
+**2026-12-14 sweep (origin/main `2b5857f`):** tree-core **3.6.0** TAKEN (markup kept apart from shown text, see
+[dependency-upgrade-policy](dependency-upgrade-policy.md)); tree-extractor 2.4.1, ggpk 1.8.0, gem-extractor 2.7.0, and a
+new tooltip-core/-extractor/-react family. Still NOT fixed upstream: `overridePairs` targets dropped, arcs read only
+from `raw.edges`, no ascendancy flavour on `AscendancyDef`.
 
 **BC decoder porting verdict (2026-07): DONE — vendored, ImageMagick dropped entirely.** Supersedes
 the earlier "keep ImageMagick" call. We vendored the toolkit's `image/bc7.ts` + `decodeDds` verbatim

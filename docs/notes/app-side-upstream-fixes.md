@@ -1,7 +1,7 @@
 ---
 description: "User rule 2026-12-11: fix gaps in upstream sources (GGG's tree export, tree-core) in OUR code, record each workaround here, and look for the real fix at every update. Lists the live workarounds."
 type: feedback
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # Fix upstream gaps in our code; re-check them at each update
@@ -68,6 +68,29 @@ ships now. The cost is that workarounds go stale silently, so they have to be li
     upstream leaves unnamed. Throws once upstream names them; then switch to upstream's names and delete.
   - `resolve.ts` `PoE1_ONLY_GENERATION_TYPES` (33, 37): keeps PoE1 league names off PoE2 mods. Delete an entry if a
     PoE2 schema names the value for what it is.
+
+## Walk of 2026-12-14 (GGG export still `73854d1`; tree-core 3.6.0 TAKEN, poe2-toolkit origin `2b5857f`)
+
+Probed by normalizing the vendored 1.0 `tree-data.json` with 3.6.0 (a throwaway node script):
+- edges rebuild: STILL NEEDED. Without the table, 0 of 3990 arcs get a centre.
+- `replaces` synthesis: STILL NEEDED (export unchanged; tree-core honours the field when present).
+- `withOverrideNodes`: STILL NEEDED. All 236 `overridePairs` targets (classes + ascendancies at 1.0; the 74 above
+  was the 0.5 count) are missing from `data.nodes` without our merge. 3.6.0 only added markup/flavour to the
+  attribute and variant-pick paths.
+- `ascendancyFlavour`: STILL NEEDED. `AscendancyDef` carries no flavour; 3.6.0's new `flavourText` is per variant pick.
+- `variant-choices.ts`: unchanged. 3.6.0 now EXPORTS the cleanup as `plainText`, but it strips `<underline>{…}` too,
+  which our option cards keep for app-stat-text, so our keyword-only cleanup stays (comment updated).
+- Fixed upstream, no workaround of ours involved: 65 jewel sockets were named `[Jewel] Socket` (raw markup); 3.6.0
+  reads them as "Jewel Socket" / "Sinister Jewel Socket".
+- ⭐ Root cause of edges / `replaces` / `withOverrideNodes`: they are SOURCE mismatches, not library bugs as such.
+  tree-core's normalizer tracks the shape upstream's own `tree-extractor` (2.4.1) writes, not GGG's 1.0 web export:
+  the extractor emits an `edges` table, `replaces`, AND the override targets as data-only entries in `nodes`
+  (`buildTree.ts`, "Override target nodes aren't in the graph"), where GGG's export puts them in `skillOverrides`.
+  Feeding it the extractor's `data.json` would retire all three (our vendor steps and the merge are no-ops on it).
+  It does NOT emit ascendancy `flavourTextRect` banners, so `ascendancyFlavour` would need another source.
+  Swapping sources (sprites, CDN layout, the stale-preview question) is its own decision; not taken.
+- Opportunity, not built: 3.6.0's `statsMarkup` (4580 nodes) keeps `[Spell]`-style keyword links, so tree tooltips
+  could open KeywordPopups.
 
 Related: [poe2-toolkit-reference](poe2-toolkit-reference.md), [tree-core-upstream](tree-core-upstream.md),
 [poe2-1-0-launch-prep](poe2-1-0-launch-prep.md).

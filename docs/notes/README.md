@@ -38,7 +38,7 @@ index lines go stale.
 
 ## Working rules / prefs
 - [Hold pushes until asked](hold-pushes-until-asked.md) — don't commit/push each change while iterating; a push to ui main deploys live. Once pushed, don't watch the deploy
-- [App-side upstream fixes](app-side-upstream-fixes.md) — ⭐ fix upstream gaps (GGG export, tree-core) in OUR code, list each one, re-check at every update; the live list
+- [App-side upstream fixes](app-side-upstream-fixes.md) — ⭐ fix upstream gaps (GGG export, tree-core) in OUR code, list each one, re-check at every update; the live list. 2026-12-14 walk at tree-core 3.6.0: all four tree workarounds still needed
 - [Stage by file, not wholesale](stage-by-file-not-wholesale.md) — one file can hold two unrelated changes; re-verify after commit hooks reformat
 - [Bash permission friction](bash-permission-friction.md) — Read/Glob/Grep not cat/ls/grep; keep Bash bare to hit the allowlist
 - [Grep is blind to NUL files](grep-blind-to-nul-files.md) — ripgrep SILENTLY skips a file containing a NUL byte, so "no matches" is NOT proof of absence
@@ -88,7 +88,7 @@ index lines go stale.
 - [Dataset-backed page recipe](dataset-backed-page-recipe.md) — 5-touchpoint recipe for a new self-contained page; bestiary is the template
 - [poe2-toolkit reference](poe2-toolkit-reference.md) — sibling repo; BC7/DDS decoder now VENDORED; UI on tree-core 3.1.1
 - [PathOfBuilding-PoE2 reference](pathofbuilding-poe2-reference.md) — parseable unique→mods source; don't copy their text-first model
-- [exile2exile reference](exile2exile-reference.md) — competitor by the same author; build planner is the feature we lack
+- [exile2exile reference](exile2exile-reference.md) — competitor by the same author; build planner is the feature we lack. 2026-12-14: how they use tree-core (extractor-only source, per-patch trees + build migration, attribute picks)
 - [UI texture padding](ui-texture-padding.md) — ⚠️ since 0.5.5f UI textures carry +8px padding; crop to `art/uiimages1.txt` rects (extractors do now)
 - [Art inventory](art-inventory.md) — full PoE2 art survey; canonical doc in the asset-extraction skill
 - Data catalog (exiledata-extraction, not a note here) — DATA-TABLES/DATA-FILES/DATA-CATALOG.md; labels in `dat-export/catalog-notes.json`

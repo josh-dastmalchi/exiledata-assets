@@ -1,7 +1,7 @@
 ---
 description: "Passive skill tree — /passives list, /passives/changes, and the /passives/tree WebGL planner, ALL SHIPPED. 2026-08-05: node art + frames now come from the game bundle instead of GGG's half-resolution web export. Every 'uncommitted' note below is from July and long since shipped."
 type: project
-updated: 2026-12-11
+updated: 2026-12-14
 ---
 
 # Skill tree feature
@@ -177,7 +177,19 @@ link on `/passives/changes`** per transition → `/passives/tree?diff=<t.to>` (q
 Caveat: if poe2-skilltree-export (tree-data) drifts ahead of the extraction manifest (changes.json), ids may mismatch —
 keep them in lockstep when vendoring a new patch.
 
-**PENDING Track B polish (after diff-on-tree):** weapon sets (`toggleAllocationInMode` — engine ready); attribute/jewel
+**Share link v2 + attribute picks BUILT 2026-12-14 (uncommitted at time of writing; lessons from exile2exile, see
+[exile2exile-reference](exile2exile-reference.md)):** the codec moved to `skill-tree/share-link.ts` (`readBuild`/`writeBuild`,
+spec alongside). Link = `?c=<class NAME>&a=<asc>&n=<nodes>&p=<skill>.<effect id>&as|ad|ai=<nodes per attribute>`. Old links
+(`c=<index>`, `v=<skill>.<option index>`) still read, and the page REWRITES the URL in the new form on load. Reading cuts the
+build to the tree it's opened on: unknown nodes, a foreign or inactive ascendancy's nodes, picks naming no option, then
+whatever no longer connects (`pruneAllocation`, which on its own keeps an inactive ascendancy's connected nodes). No
+tree-version stamp: without per-patch tree snapshots it could only be stored, never used. Attribute picks (user's
+choice): a click on an ALLOCATED generic +attribute node opens a Str/Dex/Int chooser (with "Any attribute" and Remove
+passive) instead of removing it; the hover preview shows nothing for it; the tooltip goes through `shownNode`; tree-core
+draws the pick's icon from `attributeChoices`. Verified on the real 1.0 tree in headless Chrome (pick, reload, old link,
+stray node, Remove).
+
+**PENDING Track B polish (after diff-on-tree):** weapon sets (`toggleAllocationInMode` — engine ready); jewel
 choices; PoB import/export; optional WebGPU preference; point-budget enforcement (counter is display-only, cap 123
 plus what the allocated nodes grant, via tree-core 3's `pointUsage`/`passivePointBonus` since 2026-12-11. 123 =
 99 level points + 24 weapon-set points, per tree-extractor's DATA.md; it was 120, unsourced, until the user

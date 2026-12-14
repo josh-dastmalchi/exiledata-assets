@@ -1,7 +1,7 @@
 ---
 description: "What's deliberately HELD back in the three repos and why (typescript ~6.0 blocked by Angular's peer range; @types/node ^24 in dat-export), the npm-audit finding that must NOT be 'fixed', and the tarball-diff method that catches a minor bump silently moving behaviour."
 type: reference
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # Dependency upgrade policy
@@ -112,7 +112,8 @@ CHANGELOG.md is current). The 3.0 breaks (`WeaponSet` 1|2|3, set paths detour ar
 nothing: we never paint weapon sets. The REAL trap: 3.0's `normalizeGggTree` strips `<underline>{…}` from node
 stats, which our `app-stat-text` used to find "Grants Skill" links (53 tree nodes + the ascendancy pages); it now
 also underlines a plain `Grants Skill|Item: X` line. Picks moved onto tree-core's `variantChoices` (effect ids);
-the share URL keeps `v=<skill>.<option index>`, so old links read the same. The counter uses `pointUsage` +
+the share URL kept `v=<skill>.<option index>`, so old links read the same (2026-12-14: now `p=<skill>.<effect id>`,
+with `v` still read; see [skilltree-feature](skilltree-feature.md)). The counter uses `pointUsage` +
 `passivePointBonus` (start nodes and free nodes no longer count; Pathfinder's path adds +4 to the cap; the base cap went 120 → 123). Verified
 with a throwaway spec on the real 1.0 export (Path of the Warrior: a node by the Warrior start costs 1 point vs
 21 via the Sorceress; Lessons in War placeholder → Redblade slot, Mutewind swap moves the points) and in Chrome.
@@ -143,6 +144,13 @@ referenced, a Turkish locale) and `analysis.wasm` moved, none on our path. Still
 "after launch + a 5.0.x patch" hold has lapsed: re-run the route-table comparison before taking it); TS 7 still
 blocked (Angular 22.3.3 peer `>=6.0 <6.1`). The scratch tarball-diff script is ~30 lines: fetch both `.tgz` from the
 registry, `zlib.gunzipSync`, walk 512-byte tar headers, compare per file.
+
+**tree-core 3.5.1 → 3.6.0 TAKEN (2026-12-14, lockfile only, `npm update @poe2-toolkit/tree-core`):** additive
+per its CHANGELOG (`nameMarkup`/`statsMarkup`, variant-pick `flavourText`, exported `plainText`/`markedName`/
+`markedStats`; `shownNode` carries the shown override's flavour and recipe). `scene/nodeSize.ts` changed only a
+type (`classifyNode` takes `NodeKindFlags`), so no geometry moved and no screenshot was needed. Visible effect:
+jewel sockets lose their raw `[Jewel]` brackets. UI `check` green. Workaround walk in
+[app-side-upstream-fixes](app-side-upstream-fixes.md).
 
 ⚠️ **Don't verify a WebGL canvas with `gl.readPixels`.** Pixi renders without `preserveDrawingBuffer`,
 so reading the default framebuffer after the frame is presented returns a blank buffer — my probe

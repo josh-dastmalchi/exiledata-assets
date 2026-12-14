@@ -1,7 +1,7 @@
 ---
 description: "Local sibling repo C:\\dev\\exile2exile — competitor PoE2 build site (Laravel/React); learnings + missing features"
 type: reference
-updated: 2026-12-11
+updated: 2026-12-14
 ---
 
 # exile2exile reference
@@ -32,3 +32,22 @@ out of the UTF-16LE reply, regex the build string. Authoritative + cleaner than 
 GitHub-commit + CDN-`HEAD` discovery. Basis for the parked Part-3 poller (the user SKIPPED it; see
 [pipeline-upgrades-status](pipeline-upgrades-status.md)). Their symlink-swap deploy doesn't transfer (we're git-push→Cloudflare);
 only the **contract-test-gate** idea does.
+
+## How they use tree-core (surveyed 2026-12-14, their HEAD `bebec39`, tree-core ^3.6.0)
+
+- **Source:** `tree-extractor` ONLY (game files, `tools/poe-data-extract/tree/publish.mjs`), never GGG's web export,
+  so `normalizeGggTree(raw)` runs with ZERO app-side fixes (see [app-side-upstream-fixes](app-side-upstream-fixes.md)
+  for why). The price (the user, 2026-12-14): GGG's export ships BEFORE the game data, so their tree lags a patch;
+  they also have no ascendancy flavour banners and no Lessons in War placeholder handling.
+- **Per-patch tree snapshots** (`/tree/patches/<patch>`, `app/Services/TreeSnapshots.php`) and a **build migration**
+  (`resources/js/lib/treeMigration.ts`): nodes matched by skill id, re-pathed with `pruneAllocation`, and a report of
+  changed / removed / disconnected nodes; 1.0's folded choice nodes become variant picks by effect id. Builds store
+  the class by NAME and picks by effect id.
+- Tooltips: `shownNode` (override + attribute/variant pick in one call), drawn by `tooltip-core` (framework-free)
+  + `tooltip-react`, with keyword links from `statsMarkup`. Attribute picks (Str/Dex/Int) on generic nodes supported.
+- Contract test (`tests/Contract/GameDataContractTest.php`) gates a release on every class + ascendancy portrait
+  and both hub rings existing on disk.
+- Ours (2026-12-14): was share link `c=<class index>`, `v=<skill>.<option index>`, no prune on load, no attribute picks.
+  The same day we took the link fixes (class by name, picks by effect id, prune on load) and attribute picks; see
+  [skilltree-feature](skilltree-feature.md). Not taken: per-patch tree snapshots + a tree-version stamp. `TREE_VERSION =
+  '0_5'` is still stale (a tag only).
