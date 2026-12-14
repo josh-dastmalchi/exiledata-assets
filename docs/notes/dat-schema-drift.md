@@ -1,7 +1,7 @@
 ---
 description: "The community dat-schema is a MOVING TARGET that npm cannot track — the package ships only a URL + SCHEMA_VERSION, and the schema sits behind a mutable `latest` GitHub release. Use `npm run schema:check` / `schema:pull` (added 2026-07-29, ext ef382a0). ⚠️ 2026-09-05: overrides now REQUIRE `expectRowWidth` — the anchor check could not detect upstream catching up and silently double-inserted a column; and 'these values look like garbage' once cost us two real, populated columns."
 type: reference
-updated: 2026-12-11
+updated: 2026-12-13
 ---
 
 # Dat schema drift
@@ -222,3 +222,35 @@ necessarily wrong for one side of every patch diff. See [liquid-emotion-schema-q
 **How it was actually caught:** classifying the post-resolve diff (strip `provenance`, compare every regenerated
 file against HEAD) and noticing four distilled-currency bases whose grants had SWAPPED rather than changed.
 **Do not eyeball a patch diff — classify it.**
+
+## ⭐ 2026-12-13 (1.0.0.7) — upstream caught up to 1.0; three workarounds kept as `rename` overrides
+
+`schema:pull` took the vendored copy 1,550 → **1,687 tables** (dat-schema #263-#270: 1.0 and 1.0.0.1 work). Method
+that settled it in one pass: compare, per config.json column, its BYTE OFFSET under the old patched schema vs the
+new one (a name diff alone can't tell a rename from a move), then re-extract the build into a SCRATCH dir and diff
+every table against the shipped `tables/English`: **190/190 identical** (renamed columns mapped). Never let
+`extract:tables*` write over `tables/` to find out: it `rmSync`s first.
+
+- **Retired** (now in `schema-overrides.json` `retired`): GrantedEffects, GrantedEffectStatSetsPerLevel,
+  PassiveSkills, Characters, BrequelItemResourceValues. Upstream matches each byte for byte; `Variant` is now
+  upstream's `Reward` (-> BrequelFruitRewardTypes), and config.json + resolve-breach use that name.
+- ⚠️ **Upstream can be WRONG when it catches up.** WorldAreaLeagueChances: upstream (#266) inserted the 1.0 i32
+  blind and kept the 0.5.5 order (Expedition @112, Ritual @116). Our 1.0.0 value-join says the reverse, and
+  `schema:verify` against 0.5.5h confirms it (Ritual @112 1.000, Expedition @116 0.944). Kept as a swap.
+- **New `rename` op** in schema-patch (`index` + `expect` + `to`): names a column at a position without moving
+  an offset, and throws once upstream names, renames or retypes that column. Used for the WorldAreaLeagueChances
+  swap and for the two Atlas Hideout tables, which upstream now defines (same layout) but leaves `Name` /
+  `MinMaps` / `MaxMaps` unnamed: the user's 2026-12-11 call keeps our names, so `local-tables.json` is empty now.
+- ⚠️ **A catch-up can expose a LIVE misread.** `Incursion2Crafting.BaseItemType` is upstream's `CurrencyItem`, a
+  foreignrow into CurrencyItems. Our BaseItemTypes reading had /temple showing the Exalted Workbench as Regal Orb,
+  Regal as Augmentation, Alchemy as Greater Transmutation (and two temple benches a tier off) since 1.0, because
+  the two tables' rows stopped lining up. Fixed in resolve-temple. Renames that were harmless: `Flasks.BuffDefinition`
+  -> `GrantedEffect` (null on every row, unread), `ItemInherentSkills.IsWeapon` -> `NoReservation` (set on 3
+  amulets only, unread), `SkillGems.GemType` i32 -> enumrow (same values).
+- **Enums grow PoE1 names:** ModGenerationType raw 33 is now AZMERI_EMPOWERED_MONSTER, carried in PoE2 only by the 10
+  `InstilledMapDelirium*` waystone mods. resolve.ts keeps 33 and 37 null (`PoE1_ONLY_GENERATION_TYPES`). Check
+  `generationType` / `domain` counts in affixes.json after every pull. ModDomains only grew past what we map.
+- **schema-check fixed:** it reported every `#N` positional column as "missing" (so it could never pass after 1.0)
+  and didn't know about rename overrides. It now accepts `#N` while that position is still unnamed.
+- `catalog:tables`: `partial` 87 → 1. `catalog:doc` lists 80 newly described tables with no label (Conquerors*,
+  Affinity*, Duplicant*, `PassiveSkillQuestStaticRewards`...): unexplored, not urgent.

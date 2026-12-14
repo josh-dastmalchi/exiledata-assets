@@ -1,7 +1,7 @@
 ---
 description: "/atlas/hideouts SHIPPED 2026-11-14 (ext e93e5b3, ui 258eddd): the Corrupted Precursor Beacon, from two dat tables the community schema does NOT define. Introduces local-tables.json for schema-less tables and a `notInSchema` report in catalog:tables. Read before touching a table the schema lacks."
 type: project
-updated: 2026-12-11
+updated: 2026-12-13
 ---
 
 # Atlas Hideouts
@@ -21,6 +21,9 @@ normally. Guards: throws if upstream starts defining the table (retire the entry
 row width differs from the recorded `rowWidth`; `schema:check` skips local tables and reports
 retirement; `local-schema.test.ts` asserts each layout tiles its width. Derivation method is in the
 file's `howToDerive` (8-byte words, string offsets, 16x0xFE = null foreignrow).
+**2026-12-13: both tables RETIRED from local-tables.json** (now empty, the mechanism stays): upstream defines them
+with our layout byte for byte but leaves `Name`, `MinMaps`, `MaxMaps` unnamed, so those three names now come from
+`rename` overrides in `schema-overrides.json` (version-gated like every override). See [dat-schema-drift](dat-schema-drift.md).
 
 **Data facts**
 - Modifier types join to `Mods` by NAME only: hideout mods are `EndgamePlayerHideout<Type><Effect>` with

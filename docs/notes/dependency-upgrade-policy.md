@@ -1,7 +1,7 @@
 ---
 description: "What's deliberately HELD back in the three repos and why (typescript ~6.0 blocked by Angular's peer range; @types/node ^24 in dat-export), the npm-audit finding that must NOT be 'fixed', and the tarball-diff method that catches a minor bump silently moving behaviour."
 type: reference
-updated: 2026-12-08
+updated: 2026-12-13
 ---
 
 # Dependency upgrade policy
@@ -133,6 +133,16 @@ literal; POST bodies use `c.req.text()`; worker tsconfig is already `moduleResol
 rewrite was the risk (auth = `app.use('/characters/*', requireSession)`), and since the worker tests never
 touch a route, it was checked by running our route table through v4 and v5 side by side: IDENTICAL
 middleware coverage and statuses. Migration guide: `honojs/hono` `docs/MIGRATION.md`.
+
+**2026-12-13 upstream sweep** (lockfiles only, the PoE2 libs only; the general `npm update` was NOT run):
+**tree-core 3.1.1 → 3.5.1** TAKEN: all additive per its CHANGELOG (class catalog, hub art, `shownNode`,
+`searchNodes`, `arcOrbit`); we read no `orbit` off arcs. UI `check` green; `/passives/tree` screenshot identical to
+live (still on 3.1.1), `/atlas/tree` clean. **pathofexile-dat 16.0.1 → 16.1.1** TAKEN after a tarball diff:
+`dat/*` and `cli/bundle-loaders.js` byte-identical; only the CLI exporters (sprite lists fetched only when
+referenced, a Turkish locale) and `analysis.wasm` moved, none on our path. Still open: hono 5 (now 5.0.2, so the
+"after launch + a 5.0.x patch" hold has lapsed: re-run the route-table comparison before taking it); TS 7 still
+blocked (Angular 22.3.3 peer `>=6.0 <6.1`). The scratch tarball-diff script is ~30 lines: fetch both `.tgz` from the
+registry, `zlib.gunzipSync`, walk 512-byte tar headers, compare per file.
 
 ⚠️ **Don't verify a WebGL canvas with `gl.readPixels`.** Pixi renders without `preserveDrawingBuffer`,
 so reading the default framebuffer after the frame is presented returns a blank buffer — my probe

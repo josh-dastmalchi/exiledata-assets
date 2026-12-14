@@ -20,7 +20,7 @@ index lines go stale.
 - These notes are committed to the repo: never put secrets, tokens or personal contact details in them.
 
 ## ⭐ START HERE
-- [Pending work](pending-work.md) — ⭐⭐ THE canonical backlog + DO-NOT-RE-PROPOSE list and ship history; read before pitching anything. 2026-12-11: 1.0.0 game data SHIPPED (second pre-launch build); 2026-12-13: Hotfix 6/7 build extracted as `1.0.0.7` (from 1.0 the label's 4th number is GGG's hotfix number), no site-visible change; 1.0 unique crawl completed; owed: archive:cultivated, then reveals:retire. 2026-12-12: Hotfixes 1-5 were exe-only. TODO: investigate Cloudflare's `cf` CLI
+- [Pending work](pending-work.md) — ⭐⭐ THE canonical backlog + DO-NOT-RE-PROPOSE list and ship history; read before pitching anything. 2026-12-13: upstream sources refreshed, ui `724357a` SHIPPED, ext `127d424` not pushed (dat-schema caught up to 1.0, /temple bench-currency fix, tree-core 3.5.1). 2026-12-11: 1.0.0 game data SHIPPED (second pre-launch build); 2026-12-13: Hotfix 6/7 build extracted as `1.0.0.7` (from 1.0 the label's 4th number is GGG's hotfix number), no site-visible change; 1.0 unique crawl completed; owed: archive:cultivated, then reveals:retire. 2026-12-12: Hotfixes 1-5 were exe-only. TODO: investigate Cloudflare's `cf` CLI
 - [PoE2 1.0 launch prep](poe2-1-0-launch-prep.md) — ⭐ 1.0 shipped 2026-12-11: FOLLOW `exiledata-extraction/LEAGUE-LAUNCH.md` (the runbook); launch-day status inside
 - [The two pre-launch 1.0 builds, diffed](poe2-1-0-prelaunch-build-diff.md) — 27308842 vs 27312575: where the saved diff lives, the FK-index-noise trap, AssassinCoin mods = borrowed ascendancy notables
 - [1.0.0 notes vs data](poe2-1-0-notes-vs-data.md) — 2026-12-11 reconcile: ~85% match; notes wrong on Stormblast, Corrupting Cry, Construct crossbow, Igniferis (Hotfix 5 confirms the dat)...; Hotfixes 1-5 server-side only; silent Amazon/Finality nerfs; ⚠️ OUR gaps: inherent skills (ItemInherentSkills 253 -> 58 rows) + gem renderer
@@ -68,7 +68,7 @@ index lines go stale.
 - [copy-catalog review](copy-catalog-review.md) — ✅ ALL 13 findings BUILT, don't re-propose. Survives: **hash public/data before/after every change**, the only test this script has
 - [Worker review](worker-review.md) — 2026-09-05, 13 findings: most BUILT; still open: #8 (no route/SQL/Workflow tests), #9 (no cron status surface)
 - [UI layout measurement](ui-layout-measurement.md) — playwright-core IS installed; drive the dev server to MEASURE rather than estimate. Never `waitUntil: networkidle`
-- [Dependency upgrade policy](dependency-upgrade-policy.md) — what's HELD and why; `npm update` only; pixi is the one shipped lib no test covers
+- [Dependency upgrade policy](dependency-upgrade-policy.md) — what's HELD and why; `npm update` only; pixi is the one shipped lib no test covers; tarball-diff load-bearing libs (2026-12-13: tree-core 3.5.1, pathofexile-dat 16.1.1)
 - [Lint/format tooling speed](lint-format-tooling-speed.md) — ⛔ oxc/oxlint/oxfmt REJECTED; ⚠️ never `npx prettier <abs path>` from another repo's cwd
 - [Build heap OOM](local-build-heap-oom.md) — ⚠️ 2026-12-08 prod deploys failed (OOM): reveals.json inlined into 2763 pages. Fixed via reveals-meta.json; verify-build now gates prerender size. 2026-12-11: uniques + skill-hub supports sliced; the page-weight audit's open items + "Inter is already subset" live here
 - [CI gaps & deploy gates](ci-gaps-and-deploy-gates.md) — no hosted CI; `.husky/pre-push` runs the full `npm run check`; Workers Builds runs only `npm run build` + the postbuild guard
@@ -82,7 +82,7 @@ index lines go stale.
 - [Backend hosting direction](backend-hosting-direction.md) — SETTLED + executed: CF Worker + D1 + R2 + Cron. Only the GGG-OAuth/user-filter half is unbuilt
 - [CSD duplicate stat blocks](csd-duplicate-stat-blocks.md) — ⭐ a .csd defines a stat id TWICE and the LAST is live. One mod showing two wordings = our pipeline, not the game
 - [League rollover](league-rollover.md) — what a NEW LEAGUE breaks that a patch does not: poe2scout flags FOUR leagues IsCurrent (or ZERO, seen at 1.0: now handled by the newest-fed-league pick), the empty-economy window, a league is NOT a major version
-- [Dat schema drift](dat-schema-drift.md) — community schema moves and npm can't track it; `schema:check`/`schema:pull`; extraction reads the VENDORED schema by default
+- [Dat schema drift](dat-schema-drift.md) — community schema moves and npm can't track it; `schema:check`/`schema:pull`; extraction reads the VENDORED schema by default. 2026-12-13: caught up to 1.0, but upstream can be WRONG when it catches up (WorldAreaLeagueChances); `rename` overrides; diff offsets, then re-extract to scratch
 - [Exiledata extraction tooling](exiledata-extraction-tooling.md) — run npm/node bare (node v24), EBUSY tables/ lock, schema validFor:2
 - [Exiledata UI data tiers](exiledata-ui-data-tiers.md) — index + per-route slices (full tier removed; `search.json` is the cross-cutting one); `loadOnce`/TransferState; hand-maintained routes
 - [Dataset-backed page recipe](dataset-backed-page-recipe.md) — 5-touchpoint recipe for a new self-contained page; bestiary is the template
@@ -125,7 +125,7 @@ index lines go stale.
 - [Expedition runeforging data](expedition-runeforging-data.md) — UniqueName is the INPUT unique; Words[18]="Void" is a SENTINEL
 - [Chaos trial rework pending](chaos-trial-rework-pending.md) — 2026-11-14 investigated, NOT built: currency "stakes" are probably REWARDS, "10 rounds" probably the first leg of 30, wagers ungrouped, Fates missing; two questions open
 - [Abyss fissure data](abyss-fissure-data.md) — 2026-11-13 investigated, NOT built: no Abyss page exists; 3 fissure patterns (one per lich) x 6 step mods; two questions open with the user
-- [Atlas Hideouts](atlas-hideouts-feature.md) — /atlas/hideouts from 2 tables the schema lacks; ⭐ `local-tables.json` for schema-less tables
+- [Atlas Hideouts](atlas-hideouts-feature.md) — /atlas/hideouts from 2 tables the schema lacked (upstream defines them since 2026-12-13; our names kept as rename overrides); ⭐ `local-tables.json` for schema-less tables
 - [Atlas feature](atlas-feature.md) — /atlas + /atlas/masters; Atlas* tables mix PoE1 leftovers into LIVE tables
 - [Ritual feature](ritual-feature.md) — /ritual + /ritual/rites; the Rite system is in **Mods**, not a Ritual table
 - [Delirium feature](delirium-feature.md) — /delirium + /delirium/{progression,simulacrum,emotions}; the mechanic lives in **KeywordPopups**; they're **Liquid** not Distilled Emotions

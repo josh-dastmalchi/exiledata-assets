@@ -1,7 +1,7 @@
 ---
 description: "Local sibling repo C:\\dev\\poe2-toolkit — PoE2 extraction reference; what to reuse and what NOT to copy"
 type: reference
-updated: 2026-12-11
+updated: 2026-12-13
 ---
 
 # poe2-toolkit reference
@@ -65,6 +65,13 @@ GGG-export-shaped `data.json` + atlases straight from the game files (released c
 variant picks, point budget). Its `DATA.md` is the best map of the tree's game data, and it records that the 1.0.0
 preview export predates live 1.0.0.1 (older Owl Feathers value, a fixed typo, Blood Mage 13254 missing). Live CDN
 patch at that time: **1.0.0.2**.
+
+**2026-12-13 sweep (clone fast-forwarded to origin/main `ee7d609`):** tree-core **3.5.1** TAKEN in the UI (see
+[dependency-upgrade-policy](dependency-upgrade-policy.md)); tree-extractor 2.3.0 (writes `classes.json`, exports the
+GGPK tables it reads), ggpk 1.6.0, gem-extractor 2.5.0, plus an "explorer" reference viewer app. `packages/poe2-ggpk/src/image`
+unchanged since `5fde1a0`, so the vendored decoder is still current. Still NOT fixed upstream: `overridePairs` targets
+dropped, arcs read only from `raw.edges`. ⚠️ The local clone had sat 176 commits behind origin: compare against
+`origin/main` after a fetch, never the clone's HEAD.
 
 **BC decoder porting verdict (2026-07): DONE — vendored, ImageMagick dropped entirely.** Supersedes
 the earlier "keep ImageMagick" call. We vendored the toolkit's `image/bc7.ts` + `decodeDds` verbatim

@@ -1,7 +1,7 @@
 ---
 description: "User rule 2026-12-11: fix gaps in upstream sources (GGG's tree export, tree-core) in OUR code, record each workaround here, and look for the real fix at every update. Lists the live workarounds."
 type: feedback
-updated: 2026-12-11
+updated: 2026-12-13
 ---
 
 # Fix upstream gaps in our code; re-check them at each update
@@ -54,6 +54,20 @@ ships now. The cost is that workarounds go stale silently, so they have to be li
 - Not upstream, but temporary: the tree-additions plumbing (empty at 1.0; KEPT dormant by the user's call, see
   [skilltree-feature](skilltree-feature.md)) and the tree's reveal lookups (`itemSkills`, `skillRoutes`; REPLACED
   2026-12-11 by `grants` in skilltree.json + `granted-items.json`, see [reveals-retirement-1-0](reveals-retirement-1-0.md)).
+
+## Walk of 2026-12-13 (GGG export still `73854d1`; tree-core 3.5.1 TAKEN; dat-schema pulled to 1,687 tables)
+
+- edges rebuild, `replaces` synthesis, `withOverrideNodes`, `ascendancyFlavour`: ALL STILL NEEDED. The export is
+  unchanged; tree-core 3.5.1's normalizer still reads arcs only from `raw.edges` (3.5.0 only added `arcOrbit`) and
+  still keeps only attribute choices + variant picks from `skillOverrides` (its new `shownNode`/`overrideTargetIds`
+  work on whatever `overridePairs` targets the data has, so they rely on our merge).
+- NEW, dat-schema side (`exiledata-extraction/dat-export`, see [dat-schema-drift](dat-schema-drift.md)):
+  - `schema-overrides.json` WorldAreaLeagueChances: swaps upstream's ExpeditionChance/RitualChance back (the data
+    says @112 is Ritual). Throws once upstream changes either column.
+  - `schema-overrides.json` EndgamePlayerHideoutRewards / ApplyMods: our `Name`, `MinMaps`, `MaxMaps` on columns
+    upstream leaves unnamed. Throws once upstream names them; then switch to upstream's names and delete.
+  - `resolve.ts` `PoE1_ONLY_GENERATION_TYPES` (33, 37): keeps PoE1 league names off PoE2 mods. Delete an entry if a
+    PoE2 schema names the value for what it is.
 
 Related: [poe2-toolkit-reference](poe2-toolkit-reference.md), [tree-core-upstream](tree-core-upstream.md),
 [poe2-1-0-launch-prep](poe2-1-0-launch-prep.md).

@@ -1,5 +1,5 @@
 ---
-description: "THE canonical backlog + do-not-re-propose list + ship history, newest section first. 2026-12-13: Hotfix 6/7 build 27353744 EXTRACTED as `1.0.0.7` (label rule from 1.0: 4th number = GGG hotfix number); no site-visible change; not yet committed; use `extract:tables:patched`. 1.0 unique crawl COMPLETED (491 observed, 22 carried); owed: archive:cultivated, reveals:retire. 2026-12-12: 1.0.0 Hotfixes 1-5 ingested (notes only, exe-only client updates, no data change). 2026-12-11: 1.0.0 game data SHIPPED (assets `f255ff6`, ext `05fc847`, ui `a654d92`); owed: unique re-crawl once the game is live, THEN `reveals:retire`. TODO: investigate Cloudflare's `cf` CLI. 2026-12-10: the 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`); OWED at the 1.0 game update (Dance with Death closed: removed, 301'd): `resolve:tree-additions` + `extract:class-icons` on the 1.0 bundle. Older sections hold the traps and corrections (D1 reclaims on DROP; 7429 = DDL committed; never pass `notes --pages`; diff sitemap vs live)."
+description: "THE canonical backlog + do-not-re-propose list + ship history, newest section first. 2026-12-13: upstream sources refreshed, ui `724357a` SHIPPED, ext `127d424` not pushed (dat-schema caught up to 1.0: 5 overrides retired, 3 kept as renames; /temple bench-currency fix; tree-core 3.5.1, pathofexile-dat 16.1.1). 2026-12-13: Hotfix 6/7 build 27353744 EXTRACTED as `1.0.0.7` (label rule from 1.0: 4th number = GGG hotfix number); no site-visible change; not yet committed; use `extract:tables:patched`. 1.0 unique crawl COMPLETED (491 observed, 22 carried); owed: archive:cultivated, reveals:retire. 2026-12-12: 1.0.0 Hotfixes 1-5 ingested (notes only, exe-only client updates, no data change). 2026-12-11: 1.0.0 game data SHIPPED (assets `f255ff6`, ext `05fc847`, ui `a654d92`); owed: unique re-crawl once the game is live, THEN `reveals:retire`. TODO: investigate Cloudflare's `cf` CLI. 2026-12-10: the 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`); OWED at the 1.0 game update (Dance with Death closed: removed, 301'd): `resolve:tree-additions` + `extract:class-icons` on the 1.0 bundle. Older sections hold the traps and corrections (D1 reclaims on DROP; 7429 = DDL committed; never pass `notes --pages`; diff sitemap vs live)."
 type: project
 updated: 2026-12-13
 ---
@@ -7,6 +7,23 @@ updated: 2026-12-13
 # Pending work
 
 Read this first, then the per-feature memories for detail.
+
+## ✅ 2026-12-13 — upstream data sources refreshed: ui SHIPPED `724357a` (pushed), ext `127d424` committed NOT pushed
+- **dat-schema** pulled (1,550 → 1,687 tables, caught up to 1.0): 5 of the 6 1.0 overrides retired, 190/190 tables
+  re-extract identical; WorldAreaLeagueChances (upstream reads it wrong) and the two Atlas Hideout tables (upstream
+  unnamed) kept as `rename` overrides; `local-tables.json` empty. Detail: [dat-schema-drift](dat-schema-drift.md).
+  ⚠️ `extract:tables:patched` is STILL the extraction command (plain `extract:tables` would lose the hideout names
+  and swap Ritual/Expedition), and a new version label still has to be added to every remaining override.
+- **Live fix it carried:** /temple bench currencies were wrong since 1.0 (Exalted Workbench showed Regal Orb, etc.;
+  `Incursion2Crafting` points into CurrencyItems). `temple.json` re-resolved and synced to ui `data-src`.
+- **tree-core 3.5.1** (ui lockfile) and **pathofexile-dat 16.1.1** (dat-export lockfile) taken; PoB re-parsed (no data
+  change); GGG tree export unchanged. Workarounds walked in [app-side-upstream-fixes](app-side-upstream-fixes.md).
+- Shipped by file: ext `127d424` (schema files, config, resolvers, `data/temple.json`, catalogs, lockfile), ui `724357a`
+  (`package-lock.json`, `data-src/temple.json`, `data-src/unique-sources.json`). No assets change. LEFT OUT on purpose:
+  the Cradle of Blood crawl import in both repos, and `data/unique-mods.reconcile.json` (regenerated from the whole tree,
+  so it already lists Cradle of Blood as crawlOnly; commit it with that import).
+- Open from the sweep: PoB reconcile vs the 1.0 crawl has 76 range-drift lines + 14 backfill candidates to triage;
+  hono 5 ready to re-assess; 80 newly described dat tables unlabelled in catalog-notes.json.
 
 ## ✅ 2026-12-13 — Hotfix 6/7 build 27353744 EXTRACTED as `1.0.0.7` (NOT yet committed or shipped)
 **Label rule from 1.0 (user decision 2026-12-13): `<major>.<minor>.<patch>.<hotfix>`.** GGG now titles

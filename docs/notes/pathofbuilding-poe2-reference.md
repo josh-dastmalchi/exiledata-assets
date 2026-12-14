@@ -1,7 +1,7 @@
 ---
 description: "Local sibling repo C:\\dev\\PathOfBuilding-PoE2 — PoE2 build-planner (Lua); what to reuse as data source / reference"
 type: reference
-updated: 2026-11-13
+updated: 2026-12-13
 ---
 
 # PathOfBuilding-PoE2 reference
@@ -33,6 +33,14 @@ on others (Hand of Wisdom and Action, Voll's Protector, Seeing Stars, The Surren
 so "Current" picked pre-0.2 values. Also: ROLL-outcome variants (no Current/Pre names: Voices 2/3/4 sockets,
 Split Personality, Guiding Palm, timeless jewels) now merge same-shaped lines into a range / keep every
 word-different alternative instead of picking the last; `Corrupted` is metadata. Range drift 5 -> 0.
+
+**2026-12-13 sweep (clone `master` fast-forwarded 184 commits to release 0.25.0, `9a094f808`):** `pob:uniques`
+output is unchanged apart from its date, even though `git diff` showed 11 uniques files moving: the 2026-11-13 parse
+had been taken from `dev`, which `master` has now absorbed. So diff against the commit that produced
+`data/pob-uniques.json`, not the clone's last HEAD. StatDescriber's only change makes `{0:-d}` render like `+d`
+(`-(a-b)`), the style NOT adopted on 2026-11-13. PoB still has 434 uniques (no 1.0 additions yet). The reconcile now
+runs against the 1.0 crawl: 247 uniques with mod diffs, **76 range-drift lines, 14 backfill candidates: untriaged**
+(could be PoB lagging 1.0 or real crawl bugs).
 
 **USE as a data source — uniques overlay/cross-check (parser + reconcile SHIPPED 2026-07-16, ext `eeb1159`).**
 `dat-export/pob-uniques.ts` (npm `pob:uniques`) parses all `src/Data/Uniques/*.lua` → committed
