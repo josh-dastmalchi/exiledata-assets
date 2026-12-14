@@ -17,6 +17,8 @@ Current (0.5.4c) — all emitted on `flask: { type, life?, mana?, recovery?, dur
 - **Charm duration** ("Lasts N Seconds"): utility flasks have no life/mana window, so their `Flasks.RecoveryTime` IS the buff duration (uniformly 3–4s; Golden Charm 1s) — emitted as `flask.duration = RecoveryTime/10` in the `else` branch at resolve.ts (~line 1082). NOTE: meaning inferred from data shape, **not yet cross-checked in the live game** — verify a charm's shown duration in-game; revisit the mapping if it mismatches. `RecoveryTime2` just duplicates `RecoveryTime` (unused).
 - Charm **trigger** ("Used when you take Fire damage from a Hit") is the base's single implicit mod (`implicitLines`).
 
+- **Unique** flasks/charms (since 2026-12-14) carry the base's `flask` (minus the charm's granted effect) plus a `flaskMods` overlay of local mods folded in; see [uniques-feature](uniques-feature.md).
+
 Still unused/dropped columns on the flask chain: `Flasks.RecoveryTime2`, `UtilityFlaskBuffs.StatValues2`, `BuffDefinitions.{IsRecovery, Maximum_Stat, Current_Stat}` (buff-cap fields; null for the sampled buffs).
 
 Historical (0.5.3, superseded): `LifePerUse`/`ManaPerUse`/`RecoveryTime` were absent/zero — the exporter drops all-zero columns — so recovery was NOT extractable then and flasks shipped charges-only. GGG populated those columns by 0.5.4c. Lesson: a "column empty → not extractable" verdict is patch-specific; re-check after patches. See [exiledata-extraction-tooling](exiledata-extraction-tooling.md), [dont-declare-data-absent](dont-declare-data-absent.md).

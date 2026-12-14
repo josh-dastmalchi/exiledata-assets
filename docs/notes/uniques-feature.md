@@ -1,10 +1,39 @@
 ---
-description: "Unique items feature: Phase 1 (identity/tiers) and Phase 2 (mods from trade listings) both shipped; the crawl and pools have since moved on, see unique-crawl-pipeline and unique-pools-and-cultivation"
+description: "Unique items feature: Phase 1 (identity/tiers) and Phase 2 (mods from trade listings) both shipped; the crawl and pools have since moved on, see unique-crawl-pipeline and unique-pools-and-cultivation. 2026-12-14: legacy base rows (unique moved base) dropped, retune diffs deduped, unique flasks/charms show folded recovery/charges"
 type: project
-updated: 2026-12-11
+updated: 2026-12-14
 ---
 
 # Uniques feature
+
+## 2026-12-14 — four rendering fixes, all PUSHED (ui `c4d94d8`, ext `59c086e`)
+- ⚠️ **A unique that MOVED BASE keeps its old row in the roster** (legacy item) and its old crawl record is
+  carried forward (`observedIn: null`). At 1.0: Pragmatism (Explorer Armour -> Maji Platemail), Midnight Braid,
+  Umbilicus Immortalis, Irongrasp, Zerphi's Serape, Beetlebite, Killjoy. The page printed BOTH mod blocks and took
+  its stat block from whichever row came first (Pragmatism showed Explorer Armour's armour). copy-catalog now
+  drops a name's base rows the current crawl never observed when a sibling base WAS observed
+  (`legacyUniqueBases`, logged per run). Grand Spectrum (3 jewels, all observed) is unaffected. The legacy
+  record's retune history is kept: it is real pre-move history (Pragmatism's 0.4.0 Armour/Evasion buff).
+- **Retune diffs listed lines twice in 91 unique/patch groups**: the same event from both base records, a dat
+  `value` event plus the crawl's removed/added pair for the same mod (the crawl's raw line lacks the leading
+  "+"), and ambiguous dat candidates with the same new text. `retuneGroups` now dedupes each side ignoring a
+  leading "+", keeping the "+" form.
+- **Unique flasks/charms had no Recovers/Lasts/Consumes lines**: uniques never got the base's `flask`. Now they
+  do, plus a `flaskMods` overlay (`parseFlaskMods` in catalog-lib, PoB's Item.lua formulas) so local mods fold
+  in blue like weapons. Unverified in game: integer rounding (floored, as PoB floors charges used), and Cradle
+  of Blood ("Requires no charge to use") shows no Consumes line at all, so its (150–250) max charges is unshown.
+- ⚠️ **Trade's `#` templates are only the POSITIVE wording** of a stat; the game words a negative value
+  differently. The derive filled them with the signed roll: "Recover -2% of maximum Life on Kill" (Aurseize;
+  in game "Lose 2%"), "Minions Revive -42% faster", "Require -4 additional enemies", "Gain -10 Life". Fixed in
+  ext `renderMod` (`negativeBranchLine`): a negative magnitude whose template wording differs from the
+  listing's own `description` takes the listing's wording, ranges put back in the slots. 103 lines in the 1.0
+  bucket changed, most "-N% increased" -> "N% reduced" (copy-catalog's `invertNegativeMagnitudes` used to fix
+  those downstream). Side effects handled: weapon "(Local)" lines now read "20% reduced Attack Speed", so
+  `parseWeaponMods` reads "reduced"; a range touching 0 keeps the template (Zerphi's "(-50–0)% more").
+  `diff` re-derives BOTH buckets with current code, so a render change makes no phantom diff (still
+  +78/-9/~162); retune links rose 583 -> 595 since more crawl lines now equal the dat's text.
+- Seen, NOT fixed: unique mod lines never carry the leading "+" ("17% to Chaos Resistance"); trade's raw lines
+  lack it at every crawl version. Unique ARMOUR doesn't fold local defence mods (only weapons, spirit, flasks).
 
 Adding unique items to the exiledata-ui browser. Plan file: `C:\Users\redta\.claude\plans\let-s-make-a-plan-dynamic-pnueli.md`.
 
