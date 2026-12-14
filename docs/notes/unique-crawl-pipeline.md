@@ -1,10 +1,41 @@
 ---
-description: "Archive-first unique crawl. 2026-12-13: 1.0.0 bucket COMPLETED (491 observed on 1.0, 22 carried; new `--no-cultivated-fallback`); recon pools hand-fixed for 1.0 rewords; owed: archive:cultivated, reveals:retire. 2026-12-12: listed-only partial crawl via `--carry-from`; limiter fixed (no penalties from in-game searches; read limits from headers, GGG changes them). ⭐ 2026-09-05 BUILT AND RUN: the 0.5.5 bucket exists (targeted, 25 crawled + 444 carried, 4 min): per-policy limiters (full crawl 1.9 h → ~45 min), `archive --since --plan` targeted re-crawl (0.5.4d→0.5.5 = 25 uniques not 469), failures now exit 1, search-time mutated:false, Sunsplinter's permutation pools + a shattered-stat guard. ⚠️ AND the big one: `item.mutated` is a CAPABILITY flag, not a history flag — the derive keyed on it for two patches and Hateforge shipped 2 of 5 mods. CRITICAL RULES: reduceItem is a DENYLIST; derives read both trade shapes; staleness is DAT-based; a value retune IS in the dat. `npm run crawl:post` now runs the whole offline tail. Left: /uniques/changes (unbuilt), staleness as a hard gate."
+description: "Archive-first unique crawl. 2026-12-14: 1.0.0 bucket gap-filled (`--version=1.0.0`: archive names its bucket after versionLabel) + 1.0 cultivated sweep DONE; owed: reveals:retire. 2026-12-13: 1.0.0 bucket COMPLETED (491 observed on 1.0, 22 carried; new `--no-cultivated-fallback`); recon pools hand-fixed for 1.0 rewords; owed: archive:cultivated, reveals:retire. 2026-12-12: listed-only partial crawl via `--carry-from`; limiter fixed (no penalties from in-game searches; read limits from headers, GGG changes them). ⭐ 2026-09-05 BUILT AND RUN: the 0.5.5 bucket exists (targeted, 25 crawled + 444 carried, 4 min): per-policy limiters (full crawl 1.9 h → ~45 min), `archive --since --plan` targeted re-crawl (0.5.4d→0.5.5 = 25 uniques not 469), failures now exit 1, search-time mutated:false, Sunsplinter's permutation pools + a shattered-stat guard. ⚠️ AND the big one: `item.mutated` is a CAPABILITY flag, not a history flag — the derive keyed on it for two patches and Hateforge shipped 2 of 5 mods. CRITICAL RULES: reduceItem is a DENYLIST; derives read both trade shapes; staleness is DAT-based; a value retune IS in the dat. `npm run crawl:post` now runs the whole offline tail. Left: /uniques/changes (unbuilt), staleness as a hard gate."
 type: project
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # Unique crawl pipeline
+
+## 2026-12-14 — 1.0.0 bucket gap-filled + 1.0 cultivated sweep DONE (ext `893d353` bucket + `9dbb0dc` cultivated/derived, ui `789d671`; ext commit split because lint-staged's prettier call overflows the Windows command line past ~80 files)
+**Result:** `archive --version=1.0.0 --refetch-carried --refetch-empty --carry-from=0.5.5 --rate-margin=0.3
+--no-cultivated-fallback` (~40 searches, 604 s waiting, no penalties): 16 more uniques observed on 1.0, 24 still
+carried from 0.5.5 (nothing listed), 25 empty. `archive-cultivated --version=1.0.0 --rate-margin=0.3`: 47 searches,
+495 listings across 39 uniques, 14 of 48 not listed. `crawl:post`: 519 uniques with mods, 510 re-observed on 1.0,
+diff 0.5.5->1.0.0 +78/-9/~162; reveals: 3 still shown from the reveal (Aerisvane's Wings, The Dancing Mirage,
+Thunderstep), 113 handed over. PoB reconcile rebuilt: 14 backfill / 76 range-drift / 93 crawl-only.
+- ⚠️ `audit-cultivation --strict` STOPPED crawl:post once: Rathpith Globe's 1.0 pool gained two mods new in the
+  1.0 dat (`UniqueMutatedVaalMinionDamageAndCritPerLife1`, `...DamageOverTimeAndDecayPerLife1`, hybrids carrying
+  "Lose 4% of maximum Life per second"). Added to `vaal-cultivation.source.json` (provenance `sweep` records it).
+  The audit also offered Soul Tether's `LifeDegenerationPercentGracePeriod` for the "lose 4%" line: wrong, it's
+  the hybrids' shared line. Expect the same after every content patch: new `UniqueMutatedVaal*` ids = pool growth.
+- Next: `reveals:retire` (only those 3 left; Aerisvane's/Mirage can't be crawled, PoB has them).
+- ⚠️ **`archive` names its bucket after `config.json` `versionLabel`.** Once the label moved to `1.0.0.7` (a
+  hotfix with NO unique changes), a "targeted" `--refetch-carried --refetch-empty` run opened an EMPTY
+  `unique-crawls/1.0.0.7/` and started a full 536-unique crawl (~2.5 h at `--rate-margin=0.3`). User: no full
+  crawl when nothing changed. **Fix: pass `--version=<bucket>`** (here `1.0.0`) to `archive` and
+  `archive-cultivated`; `crawl:post` follows the crawl manifest, which the aborted run never touched. Open idea
+  (unbuilt): default `archive` to the current bucket when the dat's Uniques delta is empty.
+- The aborted run's useful snapshots were COPIED into 1.0.0 before deleting the folder (user's call): only
+  uniques the gap-fill would search anyway (1.0.0 missing / carried / empty) that came back with listings,
+  `gameVersion` set to the bucket's. 5 of 184: Belmund's Bandolier, Belmund's Bane, Cradle of Blood (missing),
+  Controlled Metamorphosis, Eshtera's Path (were carried from 0.5.5). `archive` rebuilds `_trade-stats.json`
+  from fresh templates over every snapshot in the bucket, so copied ones need no hand-merged templates.
+- ⚠️ **Stopping the background `npm run archive:*` task does NOT stop the crawl on Windows**: npm's `node`
+  child kept crawling ~10 more min. Find it by command line (`Get-CimInstance Win32_Process` for node.exe whose
+  CommandLine has `resolve-unique-mods.ts archive`, run from inside a `node` script) and `process.kill` it, then
+  confirm nothing is still writing to the bucket.
+- `resolve:uniques` roster 838 -> 843. Aerisvane's Wings and The Dancing Mirage are still NOT in trade2's item
+  list (Runeforge upgrade steps), so no crawl can reach them; PoB is their only source.
 
 ## 2026-12-13 — 1.0.0 bucket COMPLETED (one-search re-crawl of the carried/empty/missing)
 
