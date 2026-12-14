@@ -1,5 +1,5 @@
 ---
-description: "THE canonical backlog + do-not-re-propose list + ship history, newest section first. 2026-12-14: 1.0.0 Hotfixes 8 and 9 = notes only (server-side), no extract; check Steam's public build via api.steamcmd.net when the install predates the post. 2026-12-13: upstream sources refreshed, all PUSHED (ui `724357a`, ext `127d424`) (dat-schema caught up to 1.0: 5 overrides retired, 3 kept as renames; /temple bench-currency fix; tree-core 3.5.1, pathofexile-dat 16.1.1). 2026-12-13: Hotfix 6/7 build 27353744 EXTRACTED as `1.0.0.7` (label rule from 1.0: 4th number = GGG hotfix number); no site-visible change; not yet committed; use `extract:tables:patched`. 1.0 unique crawl COMPLETED (491 observed, 22 carried); owed: archive:cultivated, reveals:retire. 2026-12-12: 1.0.0 Hotfixes 1-5 ingested (notes only, exe-only client updates, no data change). 2026-12-11: 1.0.0 game data SHIPPED (assets `f255ff6`, ext `05fc847`, ui `a654d92`); owed: unique re-crawl once the game is live, THEN `reveals:retire`. TODO: investigate Cloudflare's `cf` CLI. 2026-12-10: the 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`); OWED at the 1.0 game update (Dance with Death closed: removed, 301'd): `resolve:tree-additions` + `extract:class-icons` on the 1.0 bundle. Older sections hold the traps and corrections (D1 reclaims on DROP; 7429 = DDL committed; never pass `notes --pages`; diff sitemap vs live)."
+description: "THE canonical backlog + do-not-re-propose list + ship history, newest section first. 2026-12-14: 1.0.0b (restartless client patch) EXTRACTED as `1.0.0b` (GGG went back to a letter; cmpVersion ranks it above 1.0.0.7): Viper's Bite mana cost, Festering Wounds 8s, The Beast unknockbackable, Atsak's Sight's [DNT] skill removed via the new granted-skills overlay. 2026-12-14: 1.0.0 Hotfixes 8 and 9 = notes only (server-side), no extract; check Steam's public build via api.steamcmd.net when the install predates the post. 2026-12-13: upstream sources refreshed, all PUSHED (ui `724357a`, ext `127d424`) (dat-schema caught up to 1.0: 5 overrides retired, 3 kept as renames; /temple bench-currency fix; tree-core 3.5.1, pathofexile-dat 16.1.1). 2026-12-13: Hotfix 6/7 build 27353744 EXTRACTED as `1.0.0.7` (label rule from 1.0: 4th number = GGG hotfix number); no site-visible change; not yet committed; use `extract:tables:patched`. 1.0 unique crawl COMPLETED (491 observed, 22 carried); owed: archive:cultivated, reveals:retire. 2026-12-12: 1.0.0 Hotfixes 1-5 ingested (notes only, exe-only client updates, no data change). 2026-12-11: 1.0.0 game data SHIPPED (assets `f255ff6`, ext `05fc847`, ui `a654d92`); owed: unique re-crawl once the game is live, THEN `reveals:retire`. TODO: investigate Cloudflare's `cf` CLI. 2026-12-10: the 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`); OWED at the 1.0 game update (Dance with Death closed: removed, 301'd): `resolve:tree-additions` + `extract:class-icons` on the 1.0 bundle. Older sections hold the traps and corrections (D1 reclaims on DROP; 7429 = DDL committed; never pass `notes --pages`; diff sitemap vs live)."
 type: project
 updated: 2026-12-14
 ---
@@ -7,6 +7,29 @@ updated: 2026-12-14
 # Pending work
 
 Read this first, then the per-feature memories for detail.
+
+## ✅ 2026-12-14 — 1.0.0b (restartless) EXTRACTED as `1.0.0b`, build 27379638
+Post 8442 (2026-12-14 20:35 UTC), "You will need to update your game". Steam installed manifest
+2069690316359934793 the same day; `patch:status` flagged it. Scratch-extracted first (no layout change,
+clip-to-width clipped nothing), then the normal run: 3 active overrides gained `"1.0.0b"`,
+`extract:tables:patched` (schema:verify clean), catalogs, it-tags, `resolve:offline`, `notes`, snapshot,
+`changelog`, snapshot again, `sync:ui`.
+- **Label (user decision 2026-12-14):** copy GGG's title when it has a letter, so `1.0.0b`, not `1.0.0.10`.
+  `cmpVersion` (crawl-targets.ts) used to read "0b" as 0 and sort 1.0.0b BEFORE 1.0.0.7; a trailing letter
+  is now one more part that outranks any numbered hotfix (tests added). Nothing in the UI compares labels
+  (release order comes from the changelog; `isMajorVersion` treats 1.0.0b as a hotfix).
+- **Changelog `1.0.0.7 → 1.0.0b`: Gems ~1, Affixes ~333.** Viper's Bite gains its Mana cost (9 to 63 at
+  gem levels 1-20; the notes' "no Mana cost" fix). All 333 affixes are Assassin coin mods whose level went
+  to 1 (from 0, or 75-79 on 17 suffixes). Outside the diffed sections: Festering Wounds lasts 8s
+  (KeywordPopups), The Beast Phase 1 `cannotBeKnockedBack` (monsters.json; the "Act 6 boss knocked back"
+  fix), Gemling Mage Lightning Slam retuned (not a resolved field), ActiveSkills `Skewer` -> `skewer`.
+- **Atsak's Sight:** the notes remove an unintended skill; the dat agrees (ModGrantedSkills 162 -> 161),
+  but our edge comes from pre-fix trade listings. Fixed with the FIRST entry in
+  `data/granted-skills.overlay.json` (a `remove` with a `why`), then `derive:grants` +
+  `resolve:granted-skills --allow-shrink` (148 -> 147: only [DNT] Poison Coating left). Drop the entry
+  if a re-crawl stops seeing the skill.
+- No unique crawl needed (staleness: no uniques added/removed). The stonefist "AMBIGUOUS PICK DIVERGED"
+  warning (Aerisvane's Wings, Valako's Vice) is pre-existing: stonefist.json is provenance-only.
 
 ## ✅ 2026-12-14 — 1.0.0 Hotfix 9: notes only, NO data change (no label, no extract; ext `b26b206`, ui `ca883e0`)
 Post 7232 (2026-12-14 09:07 UTC): Blazing Vortex / Tornado Shot returning projectiles deal no damage, a
