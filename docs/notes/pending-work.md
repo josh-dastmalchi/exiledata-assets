@@ -1,5 +1,5 @@
 ---
-description: "THE canonical backlog + do-not-re-propose list + ship history, newest section first. 2026-12-14: 1.0.0 Hotfix 8 = notes only (server-side crash fixes), no extract. 2026-12-13: upstream sources refreshed, all PUSHED (ui `724357a`, ext `127d424`) (dat-schema caught up to 1.0: 5 overrides retired, 3 kept as renames; /temple bench-currency fix; tree-core 3.5.1, pathofexile-dat 16.1.1). 2026-12-13: Hotfix 6/7 build 27353744 EXTRACTED as `1.0.0.7` (label rule from 1.0: 4th number = GGG hotfix number); no site-visible change; not yet committed; use `extract:tables:patched`. 1.0 unique crawl COMPLETED (491 observed, 22 carried); owed: archive:cultivated, reveals:retire. 2026-12-12: 1.0.0 Hotfixes 1-5 ingested (notes only, exe-only client updates, no data change). 2026-12-11: 1.0.0 game data SHIPPED (assets `f255ff6`, ext `05fc847`, ui `a654d92`); owed: unique re-crawl once the game is live, THEN `reveals:retire`. TODO: investigate Cloudflare's `cf` CLI. 2026-12-10: the 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`); OWED at the 1.0 game update (Dance with Death closed: removed, 301'd): `resolve:tree-additions` + `extract:class-icons` on the 1.0 bundle. Older sections hold the traps and corrections (D1 reclaims on DROP; 7429 = DDL committed; never pass `notes --pages`; diff sitemap vs live)."
+description: "THE canonical backlog + do-not-re-propose list + ship history, newest section first. 2026-12-14: 1.0.0 Hotfixes 8 and 9 = notes only (server-side), no extract; check Steam's public build via api.steamcmd.net when the install predates the post. 2026-12-13: upstream sources refreshed, all PUSHED (ui `724357a`, ext `127d424`) (dat-schema caught up to 1.0: 5 overrides retired, 3 kept as renames; /temple bench-currency fix; tree-core 3.5.1, pathofexile-dat 16.1.1). 2026-12-13: Hotfix 6/7 build 27353744 EXTRACTED as `1.0.0.7` (label rule from 1.0: 4th number = GGG hotfix number); no site-visible change; not yet committed; use `extract:tables:patched`. 1.0 unique crawl COMPLETED (491 observed, 22 carried); owed: archive:cultivated, reveals:retire. 2026-12-12: 1.0.0 Hotfixes 1-5 ingested (notes only, exe-only client updates, no data change). 2026-12-11: 1.0.0 game data SHIPPED (assets `f255ff6`, ext `05fc847`, ui `a654d92`); owed: unique re-crawl once the game is live, THEN `reveals:retire`. TODO: investigate Cloudflare's `cf` CLI. 2026-12-10: the 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`); OWED at the 1.0 game update (Dance with Death closed: removed, 301'd): `resolve:tree-additions` + `extract:class-icons` on the 1.0 bundle. Older sections hold the traps and corrections (D1 reclaims on DROP; 7429 = DDL committed; never pass `notes --pages`; diff sitemap vs live)."
 type: project
 updated: 2026-12-14
 ---
@@ -7,6 +7,16 @@ updated: 2026-12-14
 # Pending work
 
 Read this first, then the per-feature memories for detail.
+
+## ✅ 2026-12-14 — 1.0.0 Hotfix 9: notes only, NO data change (no label, no extract; ext `b26b206`, ui `ca883e0`)
+Post 7232 (2026-12-14 09:07 UTC): Blazing Vortex / Tornado Shot returning projectiles deal no damage, a
+Fragmentation Rounds freeze-explosion fix, two instance-crash fixes. The post itself says "a further change in a
+restart patch", i.e. this one was not a restart. Evidence: the local install could not tell (last played 06:23 UTC,
+before the post), so checked Steam's public branch without launching the game:
+`node -e "fetch('https://api.steamcmd.net/v1/info/2694490')…"` (third-party SteamCMD mirror; no auth) → public
+`buildid` still 27353744 (`timeupdated` 2026-12-13 06:07 UTC), depot 2694491 manifest still 7324918523607184716.
+**Use that check first** when the install is older than the post. Done: `npm run notes` + `sync:ui` (ext
+`data/patch-notes.json` + `patch-notes-raw/post-7232.json`, ui `data-src/patch-notes.json`).
 
 ## ✅ 2026-12-14 — 1.0.0 Hotfix 8: notes only, NO data change (no label, no extract)
 Post 6360 (2026-12-13 23:36 UTC): two instance-crash fixes (one on equipping Pale Sovereign's Demand), both
