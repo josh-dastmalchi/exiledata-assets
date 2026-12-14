@@ -1,7 +1,7 @@
 ---
-description: "Where PoE2 flask/charm charges, effects, recovery, and charm duration live in the dat"
+description: "Where PoE2 flask/charm charges, effects, recovery, charm duration and Wildwood Empowerment (Pragmatism) bonuses live in the dat"
 type: reference
-updated: 2026-12-11
+updated: 2026-12-14
 ---
 
 # Flask/charm data model
@@ -18,6 +18,23 @@ Current (0.5.4c) — all emitted on `flask: { type, life?, mana?, recovery?, dur
 - Charm **trigger** ("Used when you take Fire damage from a Hit") is the base's single implicit mod (`implicitLines`).
 
 - **Unique** flasks/charms (since 2026-12-14) carry the base's `flask` (minus the charm's granted effect) plus a `flaskMods` overlay of local mods folded in; see [uniques-feature](uniques-feature.md).
+
+## Wildwood Empowerment (Pragmatism's charm bonuses), extracted 2026-12-14
+
+Pragmatism's "Grants Wildwood Empowerment Bonuses based on your Charms" is fully in the dat; it was just
+never extracted. **`CharmEmpowerments`** (25 rows: the 13 base charms + 12 unique charms) → `#1` (unnamed
+upstream) = the charm base in BaseItemTypes, `Word` = the unique charm's name (null on base rows),
+`BuffTemplate` → **`BuffTemplates`** `{BuffDefinition, Buff_StatValues}` → `BuffDefinitions.Stats`. Each charm
+has its own hidden buff `wildwood_empowerment_<charm>` (Ruby: +20% Fire Resistance and 5% less Fire Damage
+taken; Valako's Roar: a Frenzy Charge every 10 seconds). Every stat has a game description, so all 25 render.
+- Resolver: `resolve-charm-empowerments.ts` → `data/charm-empowerments.json` (in the `resolve` chain, re-proves
+  `#1` is a charm base every run). **Deliberately NOT in resolve.ts**: catalog-reresolve re-runs resolve.ts on
+  every archived snapshot and none of them carry the two tables (the config-growth trap in
+  [patch-diff-feature](patch-diff-feature.md)). `patches/1.0.0.7/` was not re-snapshotted, so it lacks them too.
+- UI: copy-catalog finds the granting items by their mod line, puts every charm's bonus on Pragmatism
+  (`wildwood.charms`) and each charm's own bonus + a link back on the charm pages (`wildwood.lines`,
+  `grantedBy`). Detail-page section "Wildwood Empowerment" in item-detail.html; stripped from the /uniques grid.
+  Cross-view links are predicted before the slice loop and checked after it (same pattern as unique forges).
 
 Still unused/dropped columns on the flask chain: `Flasks.RecoveryTime2`, `UtilityFlaskBuffs.StatValues2`, `BuffDefinitions.{IsRecovery, Maximum_Stat, Current_Stat}` (buff-cap fields; null for the sampled buffs).
 
