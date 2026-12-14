@@ -27,9 +27,9 @@ timestamps are LOCAL (UTC-6 here); the acf's `LastUpdated`/`LastPlayed` are UTC 
 - **tree-core 3.5.1** (ui lockfile) and **pathofexile-dat 16.1.1** (dat-export lockfile) taken; PoB re-parsed (no data
   change); GGG tree export unchanged. Workarounds walked in [app-side-upstream-fixes](app-side-upstream-fixes.md).
 - Shipped by file: ext `127d424` (schema files, config, resolvers, `data/temple.json`, catalogs, lockfile), ui `724357a`
-  (`package-lock.json`, `data-src/temple.json`, `data-src/unique-sources.json`). No assets change. LEFT OUT on purpose:
-  the Cradle of Blood crawl import in both repos, and `data/unique-mods.reconcile.json` (regenerated from the whole tree,
-  so it already lists Cradle of Blood as crawlOnly; commit it with that import).
+  (`package-lock.json`, `data-src/temple.json`, `data-src/unique-sources.json`). No assets change. The Cradle of Blood
+  hand import was left out, then DISCARDED 2026-12-14 (the next crawl picks it up); `unique-mods.reconcile.json`
+  was then rebuilt against the committed 1.0 crawl (`pob:uniques -- reconcile`: same 14 / 76, 87 crawl-only).
 - Open from the sweep: PoB reconcile vs the 1.0 crawl has 76 range-drift lines + 14 backfill candidates to triage;
   hono 5 ready to re-assess; 80 newly described dat tables unlabelled in catalog-notes.json.
 

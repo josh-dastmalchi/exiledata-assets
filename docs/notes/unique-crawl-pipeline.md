@@ -29,6 +29,16 @@ the report's own counts (`exiledata-ui/reveals/retirement-report.md`) are the on
   those mods, so binding it like Grip of Kulemak needs that first. Not done.
 **Still owed:** `archive:cultivated` for 1.0, then `reveals:retire` (now safe: only 4 reveals left).
 
+### 2026-12-13 (later): Cradle of Blood imported BY HAND, then DISCARDED 2026-12-14 (user: "we'll pick it up in the scan")
+New 1.0 unique (Anemic Flask) NOT in our trade roster (`data/unique-items.json`), so `archive` never searched it.
+A hand-written snapshot from a user-pasted 4-listing trade2 fetch worked end to end, but the user dropped it
+uncommitted in favour of the next crawl. ⚠️ **The next crawl only finds it if `resolve:uniques` has added it to
+the roster first**: check `unique-items.json` for Cradle of Blood before archiving. ⭐ **Method, if a user-supplied
+fetch is wanted again:** derive reads every snapshot FILE in the bucket, not the roster, so a snapshot written in
+`archive`'s exact shape (`reduceItem` denylist, `total`/`sampled`, `manualImport: true`) flows through
+`crawl:post`; the only extra need is merging any missing stat templates into the bucket's `_trade-stats.json`
+from live trade2 `data/stats`.
+
 ## 2026-12-12 (later) — listed uniques FINISHED, all PUSHED (ext `a0dd815` code, `854c457` + `96f00b6` data · ui `b66585e` + `928de93` · assets `a6cbd6a`)
 
 Resumed the listed-only crawl with the fixed limiter:
