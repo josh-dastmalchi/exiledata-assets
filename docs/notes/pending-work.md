@@ -8,6 +8,14 @@ updated: 2026-12-14
 
 Read this first, then the per-feature memories for detail.
 
+## ✅ 2026-12-15 — 1.0.0b Hotfix: notes only, NO data change (no label, no extract; ext `d63f5a4`, ui `e882df4`)
+Post 8957 (2026-12-15 01:20 UTC, restart patch): Conquerors battles in maps can be reattempted by respawning,
+The Mutable Star effective-armour bonus fixed, Eviscerate + Conduit of the Stormy Seas client crashes, 3 instance
+crashes. Steam public build 27398086 (01:17 UTC) changed only exe depot 2694492; data depot 2694491 is still
+2069690316359934793 (the extracted 1.0.0b). The Mutable Star fix is therefore server-side/exe; our mods are
+unchanged. GGG also EDITED post 8442 (1.0.0b restartless): the Eviscerate crash line moved into this hotfix,
+picked up by `--refetch-posts`.
+
 ## ✅ 2026-12-14 — Currency views: Conquerors + Atziri's Temple sections (ui `b3b915d`, pushed)
 User asked for a league-mechanic section. 60 of General Currency's 98 items were mechanic currency the game
 stashes in the plain Currency tab. Now grouped by the game's currency EXCHANGE category (`currencyView` in
