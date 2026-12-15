@@ -8,6 +8,16 @@ updated: 2026-12-14
 
 Read this first, then the per-feature memories for detail.
 
+## ✅ 2026-12-14 — Currency views: Conquerors + Atziri's Temple sections (ui `b3b915d`, pushed)
+User asked for a league-mechanic section. 60 of General Currency's 98 items were mechanic currency the game
+stashes in the plain Currency tab. Now grouped by the game's currency EXCHANGE category (`currencyView` in
+`copy-catalog.mjs`; the base's `stashTab` is untouched, so mod-grant sources and vendor recipes are unchanged):
+new `/items/currency-conquerors` (19, the 1.0 league) and `/items/currency-temple` (14, labelled "Atziri's
+Temple"); Thaumaturgic Flux x20, Perfect Flux and the 5 Starlit Ores join Expedition (Flux 1-4 have no exchange
+row and inherit from their id siblings). General: 39. 59 old detail URLs 301'd in `public/_redirects`. Nav
+icons (user's pick): Vaal Cultivation Orb for Temple, Crimson Iron for Conquerors. Future leagues: see
+[league-rollover](league-rollover.md) #6.
+
 ## ✅ 2026-12-14 — 1.0.0b (restartless) EXTRACTED as `1.0.0b`, build 27379638
 Post 8442 (2026-12-14 20:35 UTC), "You will need to update your game". Steam installed manifest
 2069690316359934793 the same day; `patch:status` flagged it. Scratch-extracted first (no layout change,

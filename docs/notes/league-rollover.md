@@ -102,6 +102,14 @@ modes — the feeds (listing/news, self-updating) and the thread-body parse (`np
 the feeds says nothing about the bodies. **Open `/notes/<new version>` and read it** before calling
 notes done; a content update should be hundreds of bullets across ~10 sections, never a handful.
 
+### 6. The new league's currency needs a currency VIEW (found 2026-12-14, 1.0 Conquerors)
+The game puts most mechanic currency in the plain Currency stash tab, so a new league's currency lands
+under **General Currency** with no error. `copy-catalog.mjs` now groups a General-tab base by its currency
+EXCHANGE category (`EXCHANGE_VIEW` -> `currencyView`), and warns `General currency includes exchange
+category(s) with no view` when a category isn't mapped. At a launch: if that warning names the league, add it
+to `EXCHANGE_VIEW` + `CURRENCY_ORDER` + an `itemRoute` in `app.routes.ts`, and 301 the moved
+`/items/currency/<slug>` pages in `public/_redirects` (diff the currency slices before/after for the list).
+
 ### Things that genuinely needed NO work
 No hardcoded league name anywhere in the UI — the league is displayed from the snapshot throughout.
 
