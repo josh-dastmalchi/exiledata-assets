@@ -1,10 +1,146 @@
 ---
-description: "Archive-first unique crawl. 2026-12-14: 1.0.0 bucket gap-filled (`--version=1.0.0`: archive names its bucket after versionLabel) + 1.0 cultivated sweep DONE; owed: reveals:retire. 2026-12-13: 1.0.0 bucket COMPLETED (491 observed on 1.0, 22 carried; new `--no-cultivated-fallback`); recon pools hand-fixed for 1.0 rewords; owed: archive:cultivated, reveals:retire. 2026-12-12: listed-only partial crawl via `--carry-from`; limiter fixed (no penalties from in-game searches; read limits from headers, GGG changes them). ⭐ 2026-09-05 BUILT AND RUN: the 0.5.5 bucket exists (targeted, 25 crawled + 444 carried, 4 min): per-policy limiters (full crawl 1.9 h → ~45 min), `archive --since --plan` targeted re-crawl (0.5.4d→0.5.5 = 25 uniques not 469), failures now exit 1, search-time mutated:false, Sunsplinter's permutation pools + a shattered-stat guard. ⚠️ AND the big one: `item.mutated` is a CAPABILITY flag, not a history flag — the derive keyed on it for two patches and Hateforge shipped 2 of 5 mods. CRITICAL RULES: reduceItem is a DENYLIST; derives read both trade shapes; staleness is DAT-based; a value retune IS in the dat. `npm run crawl:post` now runs the whole offline tail. Left: /uniques/changes (unbuilt), staleness as a hard gate."
+description: "Archive-first unique crawl. 2026-12-16: NEW crawl:post gate `audit-published --strict` (a listed unique with no page or unreviewed varying lines fails the run); Pale Sovereign's Demand bound via the Affinities table; Tabula Rasa published via overlay `noMods`; Byrnabas/The Vertex/The Fallen Formation bound; Serpent's Egg (hatch) + The Watcher in the Dark (veiled desecrated suffix) bound, crawl:post clean; dat swept, no more Demand-style losses; unique tooltips list the base's granted skill (`baseByUnique`, from listings); 1.0.0b bucket crawled (Sash, Atsak's skill); base moves in patch history (`kind: 'base'`); rune tiers verified same mods as base tier, and their Runeforging rung now shows one-of base variants + the unique's own implicits + its mods; implicit/explicit split follows trade's `fixedStats` category (charm slots were explicit); unique relics wired (`/items/relics`, /uniques/relics). 2026-12-14: 1.0.0 bucket gap-filled (`--version=1.0.0`: archive names its bucket after versionLabel) + 1.0 cultivated sweep DONE; owed: reveals:retire. 2026-12-13: 1.0.0 bucket COMPLETED (491 observed on 1.0, 22 carried; new `--no-cultivated-fallback`); recon pools hand-fixed for 1.0 rewords; owed: archive:cultivated, reveals:retire. 2026-12-12: listed-only partial crawl via `--carry-from`; limiter fixed (no penalties from in-game searches; read limits from headers, GGG changes them). ⭐ 2026-09-05 BUILT AND RUN: the 0.5.5 bucket exists (targeted, 25 crawled + 444 carried, 4 min): per-policy limiters (full crawl 1.9 h → ~45 min), `archive --since --plan` targeted re-crawl (0.5.4d→0.5.5 = 25 uniques not 469), failures now exit 1, search-time mutated:false, Sunsplinter's permutation pools + a shattered-stat guard. ⚠️ AND the big one: `item.mutated` is a CAPABILITY flag, not a history flag — the derive keyed on it for two patches and Hateforge shipped 2 of 5 mods. CRITICAL RULES: reduceItem is a DENYLIST; derives read both trade shapes; staleness is DAT-based; a value retune IS in the dat. `npm run crawl:post` now runs the whole offline tail. Left: /uniques/changes (unbuilt), staleness as a hard gate."
 type: project
-updated: 2026-12-14
+updated: 2026-12-16
 ---
 
 # Unique crawl pipeline
+
+## 2026-12-16: what the 1.0.0 bucket still lacks, Pale Sovereign's Demand, and the `audit-published` gate
+- **User, 2026-12-16: the 11 never-listed uniques probably don't exist in the live game; don't crawl them**
+  (Blessed Bonds, Demigod's Virtue, Forbidden Gaze, Forgotten By Time, Merit of Service, The Deepest Tower,
+  The Remembered Tales, The Road Warrior, The Wailing Wall, Wylund's Stake, Thunderstep). `--since --plan`
+  still lists them under "previous crawl found no listings": use `--only=<file>` to leave them out.
+- ⚠️ **Correction: 4 of the "11 legacy base-move rows" were never base moves.** Hand of Wisdom and Action
+  (Furtive Wraps), Seeing Stars (Plated Mace), The Surrender (Stone Tower Shield) and Voll's Protector
+  (Ironclad Vestments) have had 0 listings on that base in EVERY bucket since 0.5.4b, and the changelog
+  never names them: phantom roster rows with no live item. They publish nothing (no crawl record, so
+  copy-catalog skips them as "no mod data"). The 7 real 1.0 moves (Pragmatism, Midnight Braid, Umbilicus
+  Immortalis, Irongrasp, Zerphi's Serape, Beetlebite, Killjoy) were observed on the old base in 0.5.x and are
+  dropped by `legacyUniqueBases`.
+- ⭐ **Base moves are in patch history now (user "yes", 2026-12-16).** The dat has NO unique->base link
+  (the roster's bases come from trade) and there is no per-patch roster, so the dat changelog can't see a
+  move. `resolve-unique-retunes` emits `kind: 'base'` events from the crawl: a key `added` in a crawl
+  diff whose same-name sibling record lingers unobserved (`observedIn` null/older) is a move; a base
+  RENAME leaves no record and is not matched, phantom rows have no record. Exactly the 7 at 0.5.5 -> 1.0.0.
+  copy-catalog `retuneFields(g)` puts it in the same row as that patch's mods ("1.0.0 · BASE Explorer
+  Armour -> Maji Platemail") on detail pages AND /notes. Dated by the first bucket seeing the new base.
+  Also fixed the shared `wordDiff`: a run of changes bridged only by whitespace now reads as one removal
+  + one addition, not interleaved words (it garbled every reworded mod line too: Byrnabas 1.0.0).
+- **Rune tiers (trial searches 2026-12-16): no crawl needed, BUT the pages under-show them.** Trade lists
+  them as their own base type ("Runemastered Tribal Mask", 4-13 listings each). EXPLICIT mods and ranges are
+  identical to the base tier on all 6 probed (Vertex, Hand of Wisdom and Action, Seeing Stars, Voll's
+  Protector, Waistgate, The Knight-errant). What differs is the BASE, implicits included, and that is all in
+  base-items.json:
+  - 30 of 216 Runemastered base groups add an implicit the plain base lacks (The Knight-errant's Runemastered
+    Mail Sabatons: "5% increased Movement Speed", user-flagged).
+  - 10 bases have SEVERAL Runemastered variants with different implicits (Heavy Belt x4: Life Recovery
+    applies to Runic Ward / Runic Ward Regeneration / Ward overflow / Flask charges per second; also Torment
+    Club x6, Crucible Tower Shield x4, ...). Which one a copy gets looks RANDOM: Waistgate's recipe names
+    VerisiumUnique1, its (trade-sourced) roster row VerisiumUnique4, and its listings carry 2 and 3 (user
+    flagged "multiple runemastered versions").
+  - User correction 2026-12-16 of my "only the base differs". ⭐ FIXED same day (user "yes"): the
+    Runeforging rung on a unique page now renders the item at that tier through `app-item-mods`: the tier
+    base's implicits, a "One of: A / B / ..." line when the tier rolls one of several same-named
+    `<root>VerisiumUnique<n>` bases (`implicitVariants`, from catalog-lib `runeVariantImplicits`; plain
+    `Verisium<n>` rows are different bases, not variants), the unique's OWN implicits (`ownImplicits`:
+    Waistgate's charm slot carries up), then the base tier's granted skills + explicits, reused on the page
+    (`rungMods` in item-detail.ts) rather than shipped twice. 8 rungs have variants, 4 carry own implicits.
+    (Implicits did already show on priced rungs before this; I misreported that. The real gaps were the
+    variants, the own implicits and the explicits.) The rung's weapon block also folds the unique's local
+    mods now (`upgradeStats.weaponMods`, parseWeaponMods against the rung's own weapon block; 54 rungs,
+    Mjölner Runemastered 54-91 -> (189–243) to (319–410)). Shipped in ext c4f34a5, ui 56f0bc5.
+  - ⭐ **Implicit vs explicit now follows trade's category (2026-12-16).** Root cause of Waistgate's charm
+    slot rendering as an explicit: copy-catalog `toItemMods` split `fixed[]` by EXACT TEXT against the
+    base's implicit lines, so an implicit the unique itself brings (belt `BeltImplicitCharmSlots*`, mods of
+    generation type unique) fell to explicit. The derive already kept trade's category in `fixedStats[i].id`
+    (`implicit.` / `explicit.` prefix, index-parallel to `fixed` in all 520 records), so `toItemMods` reads
+    that now, text match only as a fallback when the arrays don't line up. Fixed 51 lines on 46 uniques (26
+    belt charm slots, tablet "Adds ... to a Map / N use remaining", weapon and jewellery implicits) and 5 the
+    other way, where an explicit duplicated a base implicit's text and was promoted (Blistering Bond's second
+    Fire Resistance, Bijouborne, Birthright Buckle, Surefooted Sigil, The Burrower).
+  - **Raw `#` on The Knight-errant fixed (2026-12-16).** Its "Alternating every 5 seconds: #% increased
+    Armour / #% increased Evasion Rating" is ONE stat shown twice; `renderMod` filled one `#` per magnitude,
+    so the second shipped as "#%". A single-magnitude mod now fills every `#`. It was the only `#` line in
+    unique-mods.json; the reveals retirement report confirms the shipped line now matches the reveal.
+  The cheapest Runemastered Vertex copies are all cultivated.
+- **1.0.0b bucket (2026-12-16):** two passes, because `--since` + `--only` does not carry targets left out
+  of `--only` (The Hallowed Monarch would have dropped off the site): A `--since=1.0.0 --only=<4 patch-note
+  uniques>`, then B `--carry-from=1.0.0 --only=<Dervish, Sash> --refetch-carried` (crawls those two AND
+  carry-fills the 16 empty targets). Results: The Gnashing Sash has real 1.0 mods (charm slots 1-3 -> 1-2);
+  Atsak's Sight lost its stray granted skill (listings show none); Prism of Belief's pool audited clean on
+  100 listings; The Dancing Dervish still unlisted (keeps 0.5.5 mods).
+Of the 25 non-fresh snapshots, 11 are LEGACY rows for a unique that moved base and is fresh on the new one
+(Beetlebite, Irongrasp, Killjoy, Midnight Braid, Pragmatism -> Maji Platemail, Umbilicus Immortalis, Zerphi's
+Serape, Hand of Wisdom and Action, Seeing Stars, The Surrender, Voll's Protector): not gaps. Real gaps, 14:
+The Dancing Dervish + The Gnashing Sash (0.5.5 mods shown), Thunderstep (reveal mods shown), Guiding Palm (on
+site, no listing), and 10 with no page at all (Blessed Bonds, Demigod's Virtue, Forbidden Gaze, Forgotten By
+Time, Merit of Service, The Deepest Tower, The Remembered Tales, The Road Warrior, The Wailing Wall, Wylund's
+Stake). Plus Aerisvane's Wings + The Dancing Mirage (not on trade). The 278 roster rows with no snapshot are
+all Runemastered/Runeforged tiers, which `archive` skips by design (~L1293). Rerun the scratch classifier idea
+(fresh / carried / empty / same-name-fresh-elsewhere) rather than trusting these names later.
+- ⚠️ **Also check derived mods, not just listings.** Pale Sovereign's Demand (Diamond) was crawled fine (20 of
+  56 listings) but derives `fixed: []`, `pools: []`, so copy-catalog drops it: the ONLY such unique of 519.
+  Every listing is exactly one Lesser + one Moderate "Grants <name> Affinity" (40 lines, 30 distinct). The dat
+  has the pool: `UniqueConquerorJewel{Lesser,Moderate,Greater}Affinity1`, stats
+  `unique_jewel_conquerors_demand_{lesser,medium,greater}_affinity_selection` (1-19 / 1-59 / 1-19) indexing the
+  `Affinities` table (97 rows = 19+59+19, `AffinityTier` -> AffinityTiers Lesser/Medium/Greater, Stat1-7 the
+  bonuses). We extract none of the Affinity* tables, so affixes.json renders the mods as "Grants (1–19)".
+  BUILT same day (uncommitted): `Affinities` + `AffinityTiers` in config.json; `resolve-pool-sources`
+  `lesserAffinities`/`moderateAffinities`/`greaterAffinities` (index = Nth row of the tier, 40/40 listings
+  agree, checked against each mod's 1..N range); overlay Lesser 1 + Moderate 1 + Greater 0..1 (user:
+  Greater is an optional third line). audit-pools: 30/30 observed match. Page verified on ng serve.
+- ⭐ **NEW GATE `audit-published --strict`** (crawl:post step 9, before sync): fails when a LISTED unique
+  derives no mods (NO PAGE) or an un-reviewed one has varying explicit lines (PARTIAL; counted directly,
+  not via `poolHint`, which is 0 when the varying line sits on a minority of listings). Clear a finding
+  by binding it in the overlay `mods`, or, for a unique that genuinely has no mods, overlay
+  `noMods: true`: derive keeps its record and copy-catalog's `toItemMods` returns `{}` (a page with an
+  empty mod block) instead of `undefined` (dropped). Tabula Rasa uses it (user, 2026-12-16: "should get a
+  page with no mods"); verified at /items/body-armour/tabula-rasa. All 7 of its listings carry 6 jewel
+  sockets, which no tooltip of ours renders (sockets are shown for no item).
+  Before this, both losses only showed as a count (`N un-reviewed poolHints`, copy-catalog's
+  `skipped N with no mod data`, which mixes in never-listed uniques) or audit-pools' non-failing
+  "pool candidates" list. First run flagged exactly 6. Tabula Rasa is cleared (noMods). Three are bound
+  (`resolve-pool-sources` affixGroup refs, one line each, audit-pools clean on the 1.0 listings; pages
+  verified): Byrnabas (`UniqueByrnabas{Cold,Lightning}Variation*`, ref `byrnabasVariation`), The Vertex
+  (`UniqueGlobal{Gem,Equipment}AttributeRequirements*`, `vertexNoRequirements`; its fixed "Has no Attribute
+  Requirements" is real, a separate local line) and The Fallen Formation (`UniqueFallenFormation*`, 3 ally
+  bonuses, `fallenFormationAura`). The last 2 are bound too, so **crawl:post runs clean end to end**:
+  - Serpent's Egg HATCHES: an unhatched copy has the trade `incubatedItem` field (`theme: "egg"`, level 35,
+    0 of 1000) and no line; a hatched one gains one of the 5 `UniqueHatchedSerpentsEgg*` "+(1–2) to Level
+    of all <Fire/Cold/Physical/Lightning/Chaos> Spell Skills". Overlay count 0..1, ref
+    `serpentsEggHatched`; audit-pools clean on 35 listings back to 0.5.4b. (Its Vaal cultivation pool is
+    the 3 charge mods, unrelated; the user's other-site paste was an unhatched copy.)
+  - The Watcher in the Dark has a VEILED suffix (`UniqueWatcherVeiledSuffix1`, domain 27) revealing one of
+    11 domain-28 `UniqueWatcherVeiled*` mods (spawn tag `watcher_abyss_suffix`), shown on trade as a
+    `desecrated` line (the other site's "desecrated mod reveal"). Rendered from raw Mods rows like Undying
+    Hate's; ref `watcherDesecrated`, count 1.
+  - When the gate stops crawl:post, run `sync:ui` by hand or the UI keeps the OLD unique-mods (the
+    Byrnabas/Vertex/Fallen pages looked unbound for exactly this reason).
+- **Sweep for more Demand-style losses (2026-12-16): none left.** Swept the raw Mods table for the three
+  shapes: `Unique*Veiled*` slots and their reveal tags (Heart of the Well, Grip of Kulemak, Watcher), unique
+  mods with index/selection/seed/hash stats (Affinities, the vivisection keystone index, timeless seeds,
+  granted-notable hashes) and conditional families (`UniqueHatched*`, etc). Every one is bound in the overlay;
+  the 5 extra timeless seeds (Vaal/Karui/Maraketh/Templar/Eternal) belong to no PoE2 unique (only Heroic
+  Tragedy and Undying Hate exist). Scratch script: rerun the same three queries after a patch.
+- ⭐ **Unique tooltips now list their BASE's granted skill (user, 2026-12-16: "yes").** Before, base
+  `inherentSkills` rendered only on the base page, so The Watcher in the Dark lacked "Grants Skill: Abyssal
+  Pact" (Rotwood Oar; level 18-20 by item level) and Dusk Vigil its Firebolt. `resolve-granted-skills` now
+  emits `baseByUnique` ("<name>|<baseType>" -> base skills that unique's LISTINGS show; 32 on 1.0.0) and
+  copy-catalog `backfillGrants` puts them FIRST in `granted.fixed` (in-game order), only onto an existing
+  record, and never credits the unique on /skills (byUnique still excludes base skills). ⚠️ Evidence,
+  not the dat, on purpose: a unique can grant its own skill IN PLACE of the base's (Grasp of Undeath drops
+  Galvanic Field, Shattered Moon drops Shard of Winter; 0/10 listings) and no stat marks it. Also: one base
+  NAME can be several rows with different skills (Shrine Sceptre 6a/6b/6c/Unique1 = Purity of
+  Fire/Ice/Lightning, Impurity), so key by what the listings show, not by name alone. The desecrated header
+  symbol check now accepts a singular "Desecrated Modifier" pool (the Watcher's).
+- ⭐ **Relics are wired (2026-12-16, user: "add a new relics page to the uniques list").** Before this the
+  5 crawled unique relics were dropped as an "unwired class". copy-catalog now has `TRIAL_ITEM_VIEWS`
+  (`/items/relics`, nav category "Trials"), `CLASS_ITEM_VIEWS` = atlas + trial views drives the
+  classId <-> slug lookups (`UNIQUE_VIEW_SLUG` is derived from it), and a `relics` section in /uniques.
+  item-tooltip shows relics' drop level as "Item Level" like waystones/tablets (unique rows carry only
+  `category`, so it matches that too, which also dropped a stray "Requires: Level 65" from tablet uniques).
+  The Remembered Tales (Coffer) has no listings yet, so 5 of the 6 unique relics show.
 
 ## 2026-12-14 — 1.0.0 bucket gap-filled + 1.0 cultivated sweep DONE (ext `893d353` bucket + `9dbb0dc` cultivated/derived, ui `789d671`; ext commit split because lint-staged's prettier call overflows the Windows command line past ~80 files)
 **Result:** `archive --version=1.0.0 --refetch-carried --refetch-empty --carry-from=0.5.5 --rate-margin=0.3
