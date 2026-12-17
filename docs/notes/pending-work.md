@@ -1,12 +1,43 @@
 ---
-description: "THE canonical backlog + do-not-re-propose list + ship history, newest section first. 2026-12-14: 1.0.0b (restartless client patch) EXTRACTED as `1.0.0b` (GGG went back to a letter; cmpVersion ranks it above 1.0.0.7): Viper's Bite mana cost, Festering Wounds 8s, The Beast unknockbackable, Atsak's Sight's [DNT] skill removed via the new granted-skills overlay. 2026-12-14: 1.0.0 Hotfixes 8 and 9 = notes only (server-side), no extract; check Steam's public build via api.steamcmd.net when the install predates the post. 2026-12-13: upstream sources refreshed, all PUSHED (ui `724357a`, ext `127d424`) (dat-schema caught up to 1.0: 5 overrides retired, 3 kept as renames; /temple bench-currency fix; tree-core 3.5.1, pathofexile-dat 16.1.1). 2026-12-13: Hotfix 6/7 build 27353744 EXTRACTED as `1.0.0.7` (label rule from 1.0: 4th number = GGG hotfix number); no site-visible change; not yet committed; use `extract:tables:patched`. 1.0 unique crawl COMPLETED (491 observed, 22 carried); owed: archive:cultivated, reveals:retire. 2026-12-12: 1.0.0 Hotfixes 1-5 ingested (notes only, exe-only client updates, no data change). 2026-12-11: 1.0.0 game data SHIPPED (assets `f255ff6`, ext `05fc847`, ui `a654d92`); owed: unique re-crawl once the game is live, THEN `reveals:retire`. TODO: investigate Cloudflare's `cf` CLI. 2026-12-10: the 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`); OWED at the 1.0 game update (Dance with Death closed: removed, 301'd): `resolve:tree-additions` + `extract:class-icons` on the 1.0 bundle. Older sections hold the traps and corrections (D1 reclaims on DROP; 7429 = DDL committed; never pass `notes --pages`; diff sitemap vs live)."
+description: "THE canonical backlog + do-not-re-propose list + ship history, newest section first. 2026-12-17: 1.0.0c (build 27434897) EXTRACTED as `1.0.0c` (the 1.0.0c Hotfix is server-side): Sanguar currency renames, 9 placeholder maps replaced (13 URLs 301'd), 46 base icons redrawn; resolve-tree-additions' proof fails on psg group renumbering only until GGG publishes a 1.0.0c tree export (run it with --report); unique re-crawl ON HOLD (user; a new unique mod, UniqueColdDamageOnWeapon1, needs a full crawl or --accept-gaps). 2026-12-14: 1.0.0b (restartless client patch) EXTRACTED as `1.0.0b` (GGG went back to a letter; cmpVersion ranks it above 1.0.0.7): Viper's Bite mana cost, Festering Wounds 8s, The Beast unknockbackable, Atsak's Sight's [DNT] skill removed via the new granted-skills overlay. 2026-12-14: 1.0.0 Hotfixes 8 and 9 = notes only (server-side), no extract; check Steam's public build via api.steamcmd.net when the install predates the post. 2026-12-13: upstream sources refreshed, all PUSHED (ui `724357a`, ext `127d424`) (dat-schema caught up to 1.0: 5 overrides retired, 3 kept as renames; /temple bench-currency fix; tree-core 3.5.1, pathofexile-dat 16.1.1). 2026-12-13: Hotfix 6/7 build 27353744 EXTRACTED as `1.0.0.7` (label rule from 1.0: 4th number = GGG hotfix number); no site-visible change; not yet committed; use `extract:tables:patched`. 1.0 unique crawl COMPLETED (491 observed, 22 carried); owed: archive:cultivated, reveals:retire. 2026-12-12: 1.0.0 Hotfixes 1-5 ingested (notes only, exe-only client updates, no data change). 2026-12-11: 1.0.0 game data SHIPPED (assets `f255ff6`, ext `05fc847`, ui `a654d92`); owed: unique re-crawl once the game is live, THEN `reveals:retire`. TODO: investigate Cloudflare's `cf` CLI. 2026-12-10: the 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`); OWED at the 1.0 game update (Dance with Death closed: removed, 301'd): `resolve:tree-additions` + `extract:class-icons` on the 1.0 bundle. Older sections hold the traps and corrections (D1 reclaims on DROP; 7429 = DDL committed; never pass `notes --pages`; diff sitemap vs live)."
 type: project
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # Pending work
 
 Read this first, then the per-feature memories for detail.
+
+## ✅ 2026-12-17 — 1.0.0c EXTRACTED as `1.0.0c`, build 27434897 (committed: ext `5513e65`, ui `834212f`, assets art + notes; NOT pushed; assets ship first)
+Post 12865 (2026-12-17 00:06 UTC); Steam installed manifest 4620350677933730975 at 01:19 UTC (a 9.3 GB data
+depot download). The 1.0.0c Hotfix (post 13080, 02:00 UTC, "an instance crash") came after the install:
+server-side, no label. Normal run: 3 active overrides gained `"1.0.0c"`, `extract:tables:patched` (no
+clipping, schema:verify clean), catalogs, it-tags, `resolve:offline`, `notes`, snapshot, `changelog`,
+snapshot again, `sync:ui`, `extract:atlas-art` + `extract:assets`.
+- **Changelog `1.0.0b → 1.0.0c`** (all 32 older transitions byte-identical): Crimson Copper/Leather/Silver ->
+  Sanguar Resin/Thread/Oil (new art at new paths), Bloodstone of Sevira removed, Runemastered Studded Boots
+  buffed; Atsak's Sight "Ambushing Hits inflict Poison", Igniferis 0.2 -> 0.5, Blood Marked leech 1% -> 30%,
+  desecrated "reduced Movement Speed Penalty" sign fix, 4 Prospero's Coin lines filled in, Far Shot / Point
+  Blank names swapped; 3 gem tag fixes; 5 ascendancies changed; 1 new unique mod (below).
+- **resolve-tree-additions' proof fails, harmlessly.** The `.psg` renumbered its groups (+1/+2 from ~2001: the
+  Greatsword wheel / Path Seeker fixes) and GGG has not published a 1.0.0c tree export (newest is still
+  "1.0.0 preview"), so all 83 mismatches are group numbers only; positions, orbits, links and arcs match. Its
+  output is empty anyway (no announced classes). Ran it with `--report` (which now lists every mismatch), then
+  `resolve:offline --from=tree-additions --skip=tree-additions`. Re-check poe2-skilltree-export; vendoring
+  the new export clears it.
+- **Art:** `extract:atlas-art` re-encodes its BC-compressed icons differently from the committed copies
+  (91 files with max channel delta 10-34 spread over most pixels: decoder/encoder noise, not new art). Kept
+  only the new `atlasiconcontentcow`; discarded the rest. `extract:assets` (bit-identical on unchanged art):
+  the 3 Sanguar icons + 46 genuinely redrawn bases (1H/2H swords, daggers, Int boots, ...; deltas up to 255).
+- **URLs:** sitemap 1.0.0b vs 1.0.0c build: 13 gone (4 currency, 9 maps GGG swapped for the enabled Act 5
+  maps), 301'd in `public/_redirects` (renames to the new slug, the rest to their list); the old
+  `/items/currency/crimson-*` rules now point straight at the final pages.
+- **Unique re-crawl: ON HOLD (user, 2026-12-17).** Unique pages keep pre-1.0.0c mod text until it runs.
+  `archive --since=1.0.0b --plan`: 24 targets (9 named in the notes:
+  Atsak's Sight, Igniferis, Agnar, Grip of Kulemak, Makoto, Pale Sovereign's Demand, Solerai's Radiance,
+  The Master's Reach, Thunderstep (now drops); the rest are previous empties, incl. the 11 the user said to
+  skip). It refuses without `--accept-gaps`: 1.0.0c ADDED `UniqueColdDamageOnWeapon1` ("(100–140)% increased
+  Cold Damage", a weapon prefix) and nothing offline says which unique gained it.
 
 ## ✅ 2026-12-15 — 1.0.0b Hotfixes 2 and 3: notes only, NO data change (no label, no extract; ext `6315152`, ui `0acf0d3`)
 Posts 9380 (Hotfix 2, restart patch: Conquerors Troops' Vampiric only in the player's army, weapon set III passives,
