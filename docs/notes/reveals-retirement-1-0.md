@@ -6,8 +6,8 @@ updated: 2026-12-24
 
 # 1.0 reveals retirement: workarounds and issues to clear
 
-**✅ Done 2026-12-24.** Everything is in `exiledata-ui/reveals/archive/1.0/` and `sources/` + `scraped/` are gone. Left: delete
-`exiledata-assets/Reveals/1.0/` once that UI is live (step 5 below). `reveals.json` keeps its 1.0 settings: they do nothing, and the
+**✅ Done 2026-12-24.** Everything is in `exiledata-ui/reveals/archive/1.0/` and `sources/` + `scraped/` are gone. The art in
+`exiledata-assets/Reveals/1.0/` was deleted once that UI was live. `reveals.json` keeps its 1.0 settings: they do nothing, and the
 next patch overwrites them. Lessons for next time:
 - **Enter a renamed unique under its NEW name.** Two of 116 were typed under the old one, so no crawl could ever match them and they
   sat as "awaiting a crawl" beside their own crawled pages for 13 days. Any unique still waiting once its patch is fully crawled is

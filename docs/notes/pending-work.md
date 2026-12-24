@@ -25,10 +25,9 @@ Read this first, then the per-feature memories for detail.
   the one trap (a tagged STAT LINE proves nothing): [patch-diff-feature](patch-diff-feature.md).
 - **12 uniques had their plain base's art, and no gold price or runeforge step**, because the dat still has their old name or a
   typo. One table fixes all of it: ext `unique-names.ts`. See [uniques-feature](uniques-feature.md).
-- **Open:** (1) delete `exiledata-assets/Reveals/1.0/` (87 webps nothing names, owner agreed) and deploy assets, only once this UI
-  is live; (2) uniques with no stash row still show base art though the game has theirs: 11 tablets, 6 relics and Goldshaper.
-  File names in [uniques-feature](uniques-feature.md). Not extracted yet, and the numbered Irradiated and Overseer tablets need telling
-  apart.
+- **`exiledata-assets/Reveals/1.0/` deleted** (87 webps) after the new site was live.
+- **Art for the 20 uniques with no stash tab row**, plus Grand Spectrum's Emerald and Sapphire: 22 new webps. How they are matched:
+  [uniques-feature](uniques-feature.md). Only The Dancing Dervish is left on base art (GGG has none for it).
 
 ## ✅ 2026-12-24: accuracy audit DONE, 84 of 90 problems FIXED and PUSHED (ext `f554855`, ui `912ad25`); 6 wait for the owner
 Full list, each entry marked: [accuracy-audit-2026-12-24](accuracy-audit-2026-12-24.md). No assets change. Sitemap 7895 -> 7869:

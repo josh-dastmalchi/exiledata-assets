@@ -16,9 +16,17 @@ the patch notes and the hideout rewards.
   is a rename. Confirm with the notes ("has been renamed to", "(previously") or by base plus art file name.
 - Rebuild the roster's joins without the live trade call by replaying `unique-items.json` as the API answer (`node --import <stub>`
   that replaces `fetch`).
-- Still on base art though the game has theirs, because no stash row names it: 11 tablets, 6 relics, Goldshaper. The files are in
-  `ItemVisualIdentity`: `PrecursorTablet<Mechanic>Unique<n>` / `MasteredDomain` / `VampireUnique1`, `Relics/RelicUnique<w>x<h>` (one per
-  size, plus `CoreRelicUnique` for three sizes) and `OneHandMaces/Uniques/Goldshaper`. None is extracted yet.
+
+## 2026-12-24: art for uniques without a stash tab row (tablets, relics, Goldshaper, The Master's Reach, Demigod's Virtue)
+The stash layout has no row for them, and it keys by name, so Grand Spectrum showed the Ruby picture on all three jewels. The dat does
+not link such a unique to its art, but **`FlavourText` and `ItemVisualIdentity` number a unique the same way** (`FourUniqueTablet8` in
+both, give or take a trailing `_`), and the crawl has the flavour text by name. ext `unique-art.ts` follows that. Checked against the
+stash tab: 491 of 493 agree (the others: a "Coming soon" text hundreds of rows share, and Grand Spectrum).
+- Relic uniques are drawn per SIZE (`RelicUnique3x1`). The `CoreRelicUnique` rows in the table have no file in the bundle.
+- A unique trade never listed has no flavour text: two are named by hand there (Forgotten By Time, Demigod's Virtue).
+- A new tablet gets its art on the first `resolve:uniques` AFTER it is crawled. Then run `extract:assets`.
+- The Dancing Dervish stays on its base art: GGG gives it a generic placeholder sword (a `/Basetypes/` path), which the module skips.
+- The trade listings we keep have no item icon (only granted skills do), so they cannot settle an art question.
 
 ## 2026-12-14 — four rendering fixes, all PUSHED (ui `c4d94d8`, ext `59c086e`)
 - ⚠️ **A unique that MOVED BASE keeps its old row in the roster** (legacy item) and its old crawl record is
