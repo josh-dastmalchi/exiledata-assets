@@ -1,7 +1,7 @@
 ---
 description: "How to run the exiledata-extraction dat tooling on Windows + recurring gotchas (Node 24, EBUSY, schema validFor, PowerShell heredoc)"
 type: reference
-updated: 2026-12-11
+updated: 2026-12-23
 ---
 
 # Exiledata extraction tooling
@@ -9,6 +9,13 @@ updated: 2026-12-11
 Operating the PoE2 dat pipeline in `c:\dev\exiledata-extraction\dat-export` (and the UI build). These cost real time before they were learned.
 
 - **Run `npm`/`node` bare — do NOT prepend a PATH/fnm prefix.** System `node` is v24.18.0 / npm 11.7.0 on PATH (`/c/Program Files/nodejs`), satisfying every repo's `.node-version` = 24. The old `$n24=…; export PATH=…; npm …` dance is obsolete AND harmful: it turns the command into a compound string that no longer matches the `Bash(npm *)`/`Bash(node *)` allowlist, so it prompts every time. Just `npm run build`, `npm run lint`, `node script.ts`.
+- **Fresh clone checklist (2026-12-23).** `npm ci` in `dat-export` and `exiledata-ui` first (ERR_MODULE_NOT_FOUND
+  otherwise). Gitignored and so absent: `.env` files (deploys, trade crawl), `.cache/`, `tables/`, `C:/dev/tools`
+  (DepotDownloader) and the `C:/dev/poe2-skilltree-export` clone the tree vendoring reads. The 1.0.1 run used system
+  node v26.15.0 without trouble, though `.node-version` says 24.
+- **Run `extract:templates` every patch**, before `resolve`: it is not in the skill's step list and went stale 0.5.5 to 1.0.1.
+- **Bundle scripts are slow because `pathofexile-dat` finds files and directories by linear scan** (about 0.16 s per
+  file). A hashed lookup gave a sha256-identical `stat-translations.json`; adding one to `bundle.ts` is a worthwhile follow-up.
 - **`extract:tables` → `EBUSY: rmdir tables/English`** when any shell's cwd is inside `tables/` (it deletes the dir first). The Bash tool's cwd persists across calls and drifts there during inspection — `cd /c/dev` (out of it) before re-extracting.
 - **Commit via the Bash tool with a `<<'EOF'` heredoc.** PowerShell here-strings (`@'…'@`) and `<<'EOF'` are parse errors in the PowerShell tool. Run `npm`/build there, but author commit messages in Bash.
 - **Schema `validFor` 1/2/3 = PoE1/PoE2/both.** pathofexile-dat fetches the community schema (poe-tool-dev/dat-schema); a table can have two layouts with different column names (PoE1 `SkillGems.BaseItemTypesKey` vs PoE2 `BaseItemType`). Use **validFor:2** columns or extract fails. Some schema tables aren't in the PoE2 bundle (e.g. `IndexableSkillGems`) → "File no longer exists".
