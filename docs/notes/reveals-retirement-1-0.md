@@ -1,10 +1,18 @@
 ---
-description: "1.0 reveals retirement (written 2026-12-11, before the 1.0 extraction): ⚠️ revealed uniques must stay per unique until a trade harvest sees them (gate + retire-keeps-uniques BUILT 2026-12-11); every workaround and issue the reveal period produced, what `reveals:retire` does NOT clean up (grantedBy links, revealed gem/unique URLs, revealed keywords, tree-additions), and the order to retire in"
+description: "✅ RETIRED 2026-12-24; kept as the checklist for the next patch's reveals. 1.0 reveals retirement (written 2026-12-11, before the 1.0 extraction): ⚠️ revealed uniques must stay per unique until a trade harvest sees them (gate + retire-keeps-uniques BUILT 2026-12-11); every workaround and issue the reveal period produced, what `reveals:retire` does NOT clean up (grantedBy links, revealed gem/unique URLs, revealed keywords, tree-additions), and the order to retire in"
 type: project
-updated: 2026-12-11
+updated: 2026-12-24
 ---
 
 # 1.0 reveals retirement: workarounds and issues to clear
+
+**✅ Done 2026-12-24.** Everything is in `exiledata-ui/reveals/archive/1.0/` and `sources/` + `scraped/` are gone. Left: delete
+`exiledata-assets/Reveals/1.0/` once that UI is live (step 5 below). `reveals.json` keeps its 1.0 settings: they do nothing, and the
+next patch overwrites them. Lessons for next time:
+- **Enter a renamed unique under its NEW name.** Two of 116 were typed under the old one, so no crawl could ever match them and they
+  sat as "awaiting a crawl" beside their own crawled pages for 13 days. Any unique still waiting once its patch is fully crawled is
+  probably a rename: search the notes for "Has been renamed to" and "(previously".
+- `npm run check` fails on `check-nul` until the moved files are staged (it reads `git ls-files`).
 
 Written on 1.0 launch day while the 1.0 patch was downloading, so nothing reveal-related is lost when
 `npm run reveals:retire` archives `reveals/sources/` and `reveals/scraped/`. The feature itself is

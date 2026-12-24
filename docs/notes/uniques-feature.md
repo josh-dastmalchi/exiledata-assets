@@ -1,10 +1,24 @@
 ---
 description: "Unique items feature: Phase 1 (identity/tiers) and Phase 2 (mods from trade listings) both shipped; the crawl and pools have since moved on, see unique-crawl-pipeline and unique-pools-and-cultivation. 2026-12-14: legacy base rows (unique moved base) dropped, retune diffs deduped, unique flasks/charms show folded recovery/charges"
 type: project
-updated: 2026-12-14
+updated: 2026-12-24
 ---
 
 # Uniques feature
+
+## 2026-12-24: renamed uniques matched nothing in the dat
+`Words` keeps the FIRST name a unique ever had, typos included ("Kingsguard", "Horns of Bynden", "Brynabas"), while trade and the item
+use the current one. Every join by that word then misses without an error: own art, gold price, culture, the runeforge step. Twelve
+were affected, some since 0.1.1. `dat-export/unique-names.ts` maps old to current name and is applied wherever the dat names a unique
+(resolve-uniques, resolve-unique-stash, catalog-diff); the roster carries `formerNames`, from which copy-catalog links old names in
+the patch notes and the hideout rewards.
+- **After a patch, read the "Art coverage" lines of `resolve:uniques`**: a name under "stash tab only" beside a name under "without art"
+  is a rename. Confirm with the notes ("has been renamed to", "(previously") or by base plus art file name.
+- Rebuild the roster's joins without the live trade call by replaying `unique-items.json` as the API answer (`node --import <stub>`
+  that replaces `fetch`).
+- Still on base art though the game has theirs, because no stash row names it: 11 tablets, 6 relics, Goldshaper. The files are in
+  `ItemVisualIdentity`: `PrecursorTablet<Mechanic>Unique<n>` / `MasteredDomain` / `VampireUnique1`, `Relics/RelicUnique<w>x<h>` (one per
+  size, plus `CoreRelicUnique` for three sizes) and `OneHandMaces/Uniques/Goldshaper`. None is extracted yet.
 
 ## 2026-12-14 — four rendering fixes, all PUSHED (ui `c4d94d8`, ext `59c086e`)
 - ⚠️ **A unique that MOVED BASE keeps its old row in the roster** (legacy item) and its old crawl record is

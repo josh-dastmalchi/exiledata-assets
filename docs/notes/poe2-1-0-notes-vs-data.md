@@ -61,4 +61,4 @@ Also don't compare swords/daggers/traps against their pre-1.0 rows: they were un
   the loader's (before 1.0 the cost was on the loader); ammo gems had never shown attack speed (Armour Piercing Rounds 425%,
   Rapid Shot 550%). The rest was FIXED 2026-12-24 with the [accuracy audit](accuracy-audit-2026-12-24.md): Frozen Locus quality, Frozen
   Spite, Mana Flare, Bone Shrapnel, Vine Arrow's -50%, the raw `<<support_context_spell>>` labels, Rampage's Rage cost.
-  Still open: Dreamer's Knell's triggered skill (the support itself waits for an owner answer).
+  Dreamer's Knell's triggered skill is moot: the support is not in the game (owner, 2026-12-24).

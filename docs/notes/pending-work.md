@@ -1,31 +1,49 @@
 ---
-description: "THE canonical backlog + do-not-re-propose list + ship history, newest section first. 2026-12-23: 1.0.1 Hotfix 3 (build 27639729) EXTRACTED as `1.0.1.3`: four skill texts only, no changelog entries, no crawl. 2026-12-23: 1.0.1 (build 27637013) EXTRACTED as `1.0.1`: 34 new bases, 2 new supports, Anoint in Blood, tree +17/-1; 1 URL 301'd; resolve-tree-additions passes again; unique re-crawl DONE (517 fresh on 1.0.1, 23 carried). 2026-12-17: 1.0.0c Hotfixes 2-5 = notes only (exe depot 2694492 moved to build 27491293, data depot 2694491 still 4620350677933730975), no extract; Cradle of Blood 1/s limit is server-side until next restart patch. 2026-12-17: 1.0.0c (build 27434897) EXTRACTED as `1.0.0c` (the 1.0.0c Hotfix is server-side): Sanguar currency renames, 9 placeholder maps replaced (13 URLs 301'd), 46 base icons redrawn; resolve-tree-additions' proof fails on psg group renumbering only until GGG publishes a 1.0.0c tree export (run it with --report); unique re-crawl ON HOLD (user; a new unique mod, UniqueColdDamageOnWeapon1, needs a full crawl or --accept-gaps). 2026-12-14: 1.0.0b (restartless client patch) EXTRACTED as `1.0.0b` (GGG went back to a letter; cmpVersion ranks it above 1.0.0.7): Viper's Bite mana cost, Festering Wounds 8s, The Beast unknockbackable, Atsak's Sight's [DNT] skill removed via the new granted-skills overlay. 2026-12-14: 1.0.0 Hotfixes 8 and 9 = notes only (server-side), no extract; check Steam's public build via api.steamcmd.net when the install predates the post. 2026-12-13: upstream sources refreshed, all PUSHED (ui `724357a`, ext `127d424`) (dat-schema caught up to 1.0: 5 overrides retired, 3 kept as renames; /temple bench-currency fix; tree-core 3.5.1, pathofexile-dat 16.1.1). 2026-12-13: Hotfix 6/7 build 27353744 EXTRACTED as `1.0.0.7` (label rule from 1.0: 4th number = GGG hotfix number); no site-visible change; not yet committed; use `extract:tables:patched`. 1.0 unique crawl COMPLETED (491 observed, 22 carried); owed: archive:cultivated, reveals:retire. 2026-12-12: 1.0.0 Hotfixes 1-5 ingested (notes only, exe-only client updates, no data change). 2026-12-11: 1.0.0 game data SHIPPED (assets `f255ff6`, ext `05fc847`, ui `a654d92`); owed: unique re-crawl once the game is live, THEN `reveals:retire`. TODO: investigate Cloudflare's `cf` CLI. 2026-12-10: the 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`); OWED at the 1.0 game update (Dance with Death closed: removed, 301'd): `resolve:tree-additions` + `extract:class-icons` on the 1.0 bundle. Older sections hold the traps and corrections (D1 reclaims on DROP; 7429 = DDL committed; never pass `notes --pages`; diff sitemap vs live)."
+description: "THE canonical backlog + do-not-re-propose list + ship history, newest section first. 2026-12-24: everything GGG tags DNT / UNUSED is OFF the site (owner rule: not in game), 12 renamed uniques got their own art back, 1.0 reveals RETIRED, 1.0.1 Hotfix 4 notes. 2026-12-23: 1.0.1 Hotfix 3 (build 27639729) EXTRACTED as `1.0.1.3`: four skill texts only, no changelog entries, no crawl. 2026-12-23: 1.0.1 (build 27637013) EXTRACTED as `1.0.1`: 34 new bases, 2 new supports, Anoint in Blood, tree +17/-1; 1 URL 301'd; resolve-tree-additions passes again; unique re-crawl DONE (517 fresh on 1.0.1, 23 carried). 2026-12-17: 1.0.0c Hotfixes 2-5 = notes only (exe depot 2694492 moved to build 27491293, data depot 2694491 still 4620350677933730975), no extract; Cradle of Blood 1/s limit is server-side until next restart patch. 2026-12-17: 1.0.0c (build 27434897) EXTRACTED as `1.0.0c` (the 1.0.0c Hotfix is server-side): Sanguar currency renames, 9 placeholder maps replaced (13 URLs 301'd), 46 base icons redrawn; resolve-tree-additions' proof fails on psg group renumbering only until GGG publishes a 1.0.0c tree export (run it with --report); unique re-crawl ON HOLD (user; a new unique mod, UniqueColdDamageOnWeapon1, needs a full crawl or --accept-gaps). 2026-12-14: 1.0.0b (restartless client patch) EXTRACTED as `1.0.0b` (GGG went back to a letter; cmpVersion ranks it above 1.0.0.7): Viper's Bite mana cost, Festering Wounds 8s, The Beast unknockbackable, Atsak's Sight's [DNT] skill removed via the new granted-skills overlay. 2026-12-14: 1.0.0 Hotfixes 8 and 9 = notes only (server-side), no extract; check Steam's public build via api.steamcmd.net when the install predates the post. 2026-12-13: upstream sources refreshed, all PUSHED (ui `724357a`, ext `127d424`) (dat-schema caught up to 1.0: 5 overrides retired, 3 kept as renames; /temple bench-currency fix; tree-core 3.5.1, pathofexile-dat 16.1.1). 2026-12-13: Hotfix 6/7 build 27353744 EXTRACTED as `1.0.0.7` (label rule from 1.0: 4th number = GGG hotfix number); no site-visible change; not yet committed; use `extract:tables:patched`. 1.0 unique crawl COMPLETED (491 observed, 22 carried). 2026-12-12: 1.0.0 Hotfixes 1-5 ingested (notes only, exe-only client updates, no data change). 2026-12-11: 1.0.0 game data SHIPPED (assets `f255ff6`, ext `05fc847`, ui `a654d92`). TODO: investigate Cloudflare's `cf` CLI. 2026-12-10: the 1.0.0 passive tree SHIPPED a day before the game update (ext `51d4101`, ui `ae3656a`, assets `06a09cb`); OWED at the 1.0 game update (Dance with Death closed: removed, 301'd): `resolve:tree-additions` + `extract:class-icons` on the 1.0 bundle. Older sections hold the traps and corrections (D1 reclaims on DROP; 7429 = DDL committed; never pass `notes --pages`; diff sitemap vs live)."
 type: project
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Pending work
 
 Read this first, then the per-feature memories for detail.
 
+## ✅ 2026-12-24: 1.0 reveals RETIRED, patch history cleaned, 1.0.1 Hotfix 4 notes (ext 1919f93, ui bccb715)
+- **Hotfix 4** (post 25389): notes only. The install moved to build 27643583, but `patch:status` finds the data depot unchanged
+  since 1.0.1.3, so no extract and no label.
+- **Developer text is out of the patch history.** Content GGG tags unused does not exist to the changelog until the tag goes
+  (rule and cases: [patch-diff-feature](patch-diff-feature.md)). Smoke Clone, a rare monster mod tagged the same way, is gone.
+- **Reveals retired in full**, nothing kept back. The two left "awaiting a crawl" were never going to be crawled: GGG RENAMED them at
+  1.0.0 (Aerisvane's Wings -> Pledge of Absolution, The Dancing Mirage -> Vow of Naoma) and the crawl had the new names all along,
+  so each had two pages. Old URLs 301. `FORMER_UNIQUE_NAMES` in copy-catalog.mjs maps old names to pages for the notes linker, the
+  homepage list and the hideout rewards. The loot filter had marked both bases ambiguous because of the duplicates; fixed.
+- ⚠️ **"Not on trade" can mean "renamed": search the patch notes for the name before calling a unique uncrawlable.** GGG's data does
+  not say so: `Words` and the stash layout keep the OLD name, and the notes misspell Naoma as "Noama".
+- **Owner rule: anything tagged DNT or similar is not in the game.** `resolve.ts` drops a base whose name, description, support text
+  or flavour carries the tag (11 at 1.0.1.3), so it reaches neither the site, the loot filter nor the changelog. Gone from the
+  site: Dreamer's Knell, Atziri's Call and Styrn's Anthem (301 to `/supports`) and their text on ~510 skill pages. Details and
+  the one trap (a tagged STAT LINE proves nothing): [patch-diff-feature](patch-diff-feature.md).
+- **12 uniques had their plain base's art, and no gold price or runeforge step**, because the dat still has their old name or a
+  typo. One table fixes all of it: ext `unique-names.ts`. See [uniques-feature](uniques-feature.md).
+- **Open:** (1) delete `exiledata-assets/Reveals/1.0/` (87 webps nothing names, owner agreed) and deploy assets, only once this UI
+  is live; (2) uniques with no stash row still show base art though the game has theirs: 11 tablets, 6 relics and Goldshaper.
+  File names in [uniques-feature](uniques-feature.md). Not extracted yet, and the numbered Irradiated and Overseer tablets need telling
+  apart.
+
 ## ✅ 2026-12-24: accuracy audit DONE, 84 of 90 problems FIXED and PUSHED (ext `f554855`, ui `912ad25`); 6 wait for the owner
 Full list, each entry marked: [accuracy-audit-2026-12-24](accuracy-audit-2026-12-24.md). No assets change. Sitemap 7895 -> 7869:
 3 added, 29 removed and 301'd.
-- **Open, owner decisions:** (1) Dreamer's Knell, Atziri's Call and Styrn's Anthem have developer text (and one line of Mana Burst):
-  hide? (2) the 11 ended Forbidden Rites quests print `{0}`, 3 of them sit in an "Act 7": remove? (3) crit and reload mods in the
+- **Open, owner decisions:** (1) ~~Dreamer's Knell, Atziri's Call and Styrn's Anthem~~ answered: not in game, removed. (2) the 11 ended Forbidden Rites quests print `{0}`, 3 of them sit in an "Act 7": remove? (3) crit and reload mods in the
   unique weapon block; (4) mod links per base or per class (waystones, crossbows, caster weapons); (5) list the 261 rune-unlocked and
   Genesis mods?
 - **Open, facts only the owner may know:** does a lineage support also show "Level 65" in game; Ancestral Cry's "next 0" line (gone
-  now); is Aerisvane's Wings the renamed Pledge of Absolution (same base, same 7 mods, two pages today); where
+  now); where
   `G5_6_7_FishCaught` (+1 passive point) comes from; is the campaign passive total +22; rename the /buffs/immunities heading (8 of
   ~200 are immunities)?
 - **Known gaps, not in the audit:** skill hubs of skills only a base grants have an empty Source list (Chaos Bolt); "Requires Any
   ArmouredShield / ThrownShield" on five shield skills; `base-items.schema.json` lacks 36 older fields (nothing validates it);
-  `/sekhemas/merchant` prints "Restore {0} of your Honour" twice; `/changes` data and one bestiary skill ("Smoke Clone") carry
-  DNT names; the per-level table of 33 gems starts with a "0% increased" row (left on purpose, it keeps level 1);
+  `/sekhemas/merchant` prints "Restore {0} of your Honour" twice; the per-level table of 33 gems starts with a "0% increased" row (left on purpose, it keeps level 1);
   `/atlas/maps/player-hideout` is a real Atlas node with an empty page.
-- **Not ingested:** the 1.0.1 Hotfix 4 notes (Dec 24). Notes only: the install moved to build 27643583, but `patch:status` finds
-  the data depot unchanged since 1.0.1.3, so no extract and no label.
 - ⚠️ The gem and weapon columns added for this exist in `1.0.1.3` only. Archived patches re-resolve through `legacyGemText`
   (`gem-text.ts`), so do not compare gem LINES across patches; the changelog does not.
 
@@ -73,7 +91,7 @@ Notes post 24252; also ingested 1.0.1 Hotfix (24401) and Hotfix 2 (24659). Steam
 - The contact address in every User-Agent (scripts + `CONTACT_EMAIL` in `wrangler.toml`) is the user's GGG account address
   since 2026-12-23. GGG's API rules want a real contact there: change it, never drop it.
 - **Open:** `schema:check` exits 1 because upstream named `QuestStaticRewards` #1 `WeaponPassives`. Harmless while the vendored
-  schema is pinned; a re-pin must update config.json and resolve-quest-bonuses. `reveals:retire` is still owed.
+  schema is pinned; a re-pin must update config.json and resolve-quest-bonuses.
 - `notes` rewrote 15 older raw posts with only `commentCount` churn (restored). Post 12865 has a real GGG text edit (kept).
 
 ## ✅ 2026-12-17 — 1.0.0c Hotfixes 2-5: notes only, NO data change (no label, no extract; ext `6b0e17a`, ui `5c4a99d`)
@@ -221,7 +239,7 @@ diffs come from today's `resolve:uniques`, not the game: item-rules gains Pale S
 limit and stonefist adds a Killjoy base. Neither hotfix's noted data change is in the dat (Gemling Mage, a
 monster, has no Lightning Slam in its skills; Prospero's Coin mods are unchanged).
 - ⚠️ The data label moving past 1.0.0 switched OFF the 1.0 reveals in copy-catalog ("reveals: none active"),
-  as designed. `reveals:retire` still owed to archive them.
+  as designed (archived 2026-12-24).
 - Patch-notes posts keep the title's version (`versionOf("1.0.0 Hotfix 7")` = `1.0.0`), so the Hotfix 6/7
   notes file under 1.0.0, not 1.0.0.7. That only matters to `--plan`'s "uniques named in notes" span.
 

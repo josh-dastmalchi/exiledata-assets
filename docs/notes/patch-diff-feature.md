@@ -1,10 +1,24 @@
 ---
 description: "Patch-diff feature — semantic changelog between two PoE2 patches; SHIPPED. 2026-08-12: the config-growth regression is CLOSED — `backfill:chain --stale` re-extracted all 21 snapshots and `changelog` now reports driftExposed = 0 on all 22 transitions, including 0.5.4e→0.5.4f. Archive is config-independent + topped up (~1.09 GB); snapshots record WHY each table is absent; TWO-SCHEMA extraction recovered 66 tables. 2026-08-04: the flag is SURFACED in the UI as a per-transition caveat — see the last section for how to verify a code path no current data triggers."
 type: project
-updated: 2026-12-11
+updated: 2026-12-24
 ---
 
 # Patch-diff feature
+
+## 2026-12-24: content GGG tags unused is not in the changelog
+A `DNT` / `UNUSED` tag means no player has seen the thing, so `isUnused` in `catalog-diff.ts` leaves it out of that side of the diff:
+the build that DROPS the tag adds it (Shroud, 1.0.0), the build that GAINS one removes it. Before, Shroud read as renamed from
+"DNT-UNUSED Shroud". A tag can sit in four places: the name, a mod's first line (a text over several lines carries it on the first
+only), a mod id ending in `UNUSED` (25 of them, with normal text), and one notable of a real ascendancy (that line alone is dropped).
+`isDevText` in `util.ts` is the shared test. A mod that gains a tag has only developer text today, so copy-catalog shows its label.
+
+**Bases and gems are dropped earlier, in `resolve.ts`** (`isUnfinished`), so the site and the loot filter lose them too. The tag counts
+in the skill name, the skill description, the support text or the flavour text. GGG's own notes agree with the rule: Eonyr's Thunder and
+Helbrym's Hide were tagged in 0.4.0 and are "New Lineage Support" in the 0.5.0 notes, which is where the changelog now adds them.
+⚠️ **A tagged stat line alone means nothing**: released gems have had one (Queen's Procession in 0.5.3, Glaciation in 0.1.0, Amanamu's
+Tithe in 0.3.0). Mana Burst has only that, so it sits in `UNOBTAINABLE_IDS` by hand. The 1.0.0 notes do list a change to Dreamer's
+Knell, but it has been tagged in every build since 0.4.0, so that line does not make it real.
 
 Feature: diff two PoE2 patches and present the changes to users (a data-driven changelog). Started
 2026-07-16 during the 0.5.4c extraction.

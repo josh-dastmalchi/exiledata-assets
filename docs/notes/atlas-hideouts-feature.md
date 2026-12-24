@@ -35,7 +35,9 @@ with our layout byte for byte but leaves `Name`, `MinMaps`, `MaxMaps` unnamed, s
 - Reward groups are rules on the reward ID; uniques are the fallthrough, checked against `Words`
   (wordlist of the stash uniques, NOT UniqueStashLayout alone: unique Tablets have no stash slot).
   Reward display name can differ from Words: `HuskofDreams` shows "Reverie" (live name), typos
-  "Byrnabas", "Splinter of Lorrata"; `alias` carries the Words name. "Vow of Naoma" has no Words row.
+  "Byrnabas", "Splinter of Lorrata"; `alias` carries the Words name. A reward may also use a name GGG has
+  since changed ("Aerisvane's Wings", "Rod of Enervation"): copy-catalog's `FORMER_UNIQUE_NAMES` (built from the roster's `formerNames`) routes those, and a reward with
+  a page is never "Unverified" (2026-12-24). "Vow of Naoma" has no Words row because Words still says The Dancing Mirage.
 - Unnamed bool on 9 reward rows (10,000x Hiveblood, the "of Unmaking" weapons, Fishing Rod): meaning
   unknown, not rendered. Could be "disabled"; unverified.
 - `Mods.*Hardmode` columns (new at 0.5.5) are PoE1 Ruthless residue. Don't re-propose.

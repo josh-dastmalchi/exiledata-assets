@@ -1,5 +1,5 @@
 ---
-description: "Site vs game data audit on 1.0.1.3 (2026-12-24): 90 distinct confirmed problems, each with an example page, count, cause and fix place. 84 FIXED the same day; 6 open, all waiting for an owner answer"
+description: "Site vs game data audit on 1.0.1.3 (2026-12-24): 90 distinct confirmed problems, each with an example page, count, cause and fix place. 85 FIXED the same day; 5 open, all waiting for an owner answer"
 type: project
 updated: 2026-12-24
 ---
@@ -63,7 +63,7 @@ Format: **id** (affected pages, fix size) what is wrong. Example page. Shows / s
 - **gem-ancestral-cry-next-zero** (1, small) **line gone, not confirmed in game** UNCERTAIN. Ancestral Cry says it empowers the next 0 attacks. /skills/ancestral_cry
   Shows: "Empowers the next 0 Melee Strike Attacks you perform" Should: No such line. The skill has no attack count; its effect lasts for the Warcry duration.
   Fix: If wanted: ext dat-export/resolve.ts:845-861, skip a block whose only present stat is skill_empower_limitation_specifier_for_stat_description. One in-game look at Ancestral Cry would settle it.
-- **gem-unreleased-supports-dev-text** (3, needs owner decision) **OPEN (owner)** Unreleased supports with developer text are listed and have pages. /supports/dreamer-s-knell
+- **gem-unreleased-supports-dev-text** (3, needs owner decision) **FIXED** (owner: not in game, removed) Unreleased supports with developer text are listed and have pages. /supports/dreamer-s-knell
   Shows: "DNT-UNUSED Ezomyte Four" and "DNT-UNUSED Supported Skills create a Bell..." on Dreamer's Knell; "DNT-UNUSED Supports Spells you use yourself..." on Atziri's Call; "DNT ... Should: No DNT text. Either leave these three out, or show them without the unfinished description.
   Fix: ui scripts/copy-catalog.mjs:3905: drop support bases whose supportText contains DNT (with a 301 for each removed URL), or keep the page and hide the text at :4277 and :4350. Do not blank supportText in resolve.ts, because gem-detail.ts uses it to know the gem is a support. The owner must decide on Dreamer's Knell.
 - **gem-squire-commands-empty** (3, small) **FIXED** The Knight's three Squire commands have empty pages. /skills/bolstered-bulwark

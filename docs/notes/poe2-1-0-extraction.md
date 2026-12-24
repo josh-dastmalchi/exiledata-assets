@@ -104,7 +104,8 @@ RAD's AVI when ffmpeg cannot open the `.bk2`, and exits 1 when any clip fails, k
   Conquerors routes onto /modifiers pages (a "Conquerors" toggle, like Desecrated; its `default=1` spawn
   weight is ignored because each mod is named for its one class). Reforged rows are hash placeholders and
   AssassinCoin spawns only on `default`, so neither has a page.
-- **Hideout uniques with no `Words` row are probably not real**: flagged `unverified` and shown as
+- **Hideout uniques with no `Words` row are probably not real** (superseded 2026-12-24: all three were renames, see
+  [atlas-hideouts-feature](atlas-hideouts-feature.md)): flagged `unverified` and shown as
   "Unverified" on /atlas/hideouts (1.0: Vow of Naoma, Rod of Enervation, Zalatl's Tempest). Aerisvane's
   Wings is NOT one of them: it has a 1.0 stash-layout slot; it is only missing from the trade list.
 - Local hideout table definitions are kept over upstream's unnamed columns. ExpeditionChance placement is
