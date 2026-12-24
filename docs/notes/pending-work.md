@@ -40,7 +40,8 @@ Notes post 24252; also ingested 1.0.1 Hotfix (24401) and Hotfix 2 (24659). Steam
   517 observed on 1.0.1, 23 carried. New pages: Goldshaper, Gatecrasher, Zalatl's Ire, Anoint in Blood.
 - **Thunderstep no longer says "No longer obtainable"** (user, 2026-12-23): 1.0.0c fixed its drop and the crawl saw 8098
   listings, but Path of Building still lists the restriction, so `LIFTED_SOURCES` in `pob-uniques.ts` skips it.
-  **Open:** The Fallen Formation carries the same label with 1353 listings on 1.0.1; ask the user before lifting it.
+  The Fallen Formation was lifted the same way (1353 listings on 1.0.1, no GGG note). User rule: real listings on the current
+  league mean the label goes. The other 7 labelled roster uniques have 0 listings, so theirs stay.
 - The contact address in every User-Agent (scripts + `CONTACT_EMAIL` in `wrangler.toml`) is the user's GGG account address
   since 2026-12-23. GGG's API rules want a real contact there: change it, never drop it.
 - **Open:** `schema:check` exits 1 because upstream named `QuestStaticRewards` #1 `WeaponPassives`. Harmless while the vendored
