@@ -28,8 +28,11 @@ Notes post 24252; also ingested 1.0.1 Hotfix (24401) and Hotfix 2 (24659). Steam
   `extract:class-icons`.
 - **Unique re-crawl DONE (user lifted the hold, 2026-12-23).** Details in [unique-crawl-pipeline](unique-crawl-pipeline.md):
   515 observed on 1.0.1, 25 carried. New pages: Goldshaper, Gatecrasher, Zalatl's Ire, Anoint in Blood.
-- **Open: Thunderstep says "No longer obtainable"** (`unique-sources.json`, Path of Building, 2026-12-13), but 1.0.0c fixed its
-  drop and the crawl saw 8098 listings. Refresh PoB (`pob:uniques`) or override it.
+- **Thunderstep no longer says "No longer obtainable"** (user, 2026-12-23): 1.0.0c fixed its drop and the crawl saw 8098
+  listings, but Path of Building still lists the restriction, so `LIFTED_SOURCES` in `pob-uniques.ts` skips it.
+  **Open:** The Fallen Formation carries the same label with 1353 listings on 1.0.1; ask the user before lifting it.
+- The contact address in every User-Agent (scripts + `CONTACT_EMAIL` in `wrangler.toml`) is the user's GGG account address
+  since 2026-12-23. GGG's API rules want a real contact there: change it, never drop it.
 - **Open:** `schema:check` exits 1 because upstream named `QuestStaticRewards` #1 `WeaponPassives`. Harmless while the vendored
   schema is pinned; a re-pin must update config.json and resolve-quest-bonuses. `reveals:retire` is still owed.
 - `notes` rewrote 15 older raw posts with only `commentCount` churn (restored). Post 12865 has a real GGG text edit (kept).
