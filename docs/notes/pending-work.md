@@ -26,8 +26,15 @@ Read this first, then the per-feature memories for detail.
 - **12 uniques had their plain base's art, and no gold price or runeforge step**, because the dat still has their old name or a
   typo. One table fixes all of it: ext `unique-names.ts`. See [uniques-feature](uniques-feature.md).
 - **`exiledata-assets/Reveals/1.0/` deleted** (87 webps) after the new site was live.
-- **Art for the 20 uniques with no stash tab row**, plus Grand Spectrum's Emerald and Sapphire: 22 new webps. How they are matched:
+- **Art for the 20 uniques with no stash tab row**, plus Grand Spectrum's Emerald and Sapphire: 22 new webps (assets 454d23c, ext 586c86f, ui 10380c4). How they are matched:
   [uniques-feature](uniques-feature.md). Only The Dancing Dervish is left on base art (GGG has none for it).
+- **Art is complete as far as the game goes (checked over the whole built site at 1.0.1.3), so do not go looking again before a patch.**
+  The only placeholders are 40 entries on `/buffs`, whose BuffVisuals row has no icon file; several are PoE1 leftovers by id
+  (`delve_immunity`, `heist_death_rune_*`, `cerberus_warcry_ally_buff`, `atlas_orion_immunity`), so removing them is the better fix. Skill
+  posters 97 of 97 and tutorial videos 235 of 235; the 73 cuttable skills without a video have none in the install.
+- **Unused art that would need a page first:** ~255 troop portraits of the Conquerors league, by faction
+  (`art/textures/interface/2d/2dart/uiimages/ingame/conquerors/portraits/<faction>/4k`), and NPC portraits per act
+  (`.../npcwindow/portraits/poe2/act <n>`). The site has no Conquerors mechanic page, only its currency section.
 
 ## ✅ 2026-12-24: accuracy audit DONE, 84 of 90 problems FIXED and PUSHED (ext `f554855`, ui `912ad25`); 6 wait for the owner
 Full list, each entry marked: [accuracy-audit-2026-12-24](accuracy-audit-2026-12-24.md). No assets change. Sitemap 7895 -> 7869:
