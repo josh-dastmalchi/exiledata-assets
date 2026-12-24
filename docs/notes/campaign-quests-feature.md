@@ -1,7 +1,7 @@
 ---
 description: "/campaign (289 areas) + /quests fully SHIPPED 2026-07-30 in two batches (base: assets 6422005, ext c6f8807, ui 3f0c9f0; refinements: assets 0222ee3, ext bf2eadb, ui 5de74dd) — per-quest pages, name-based quest slugs, quest rows w/ Act column, Act 5 hidden, Act 6 = Interludes, area art as page background, mechanic areas de-listed. WorldAreas column-subset trap, Act/AreaLevel unmaintained on portal areas, MapPins is the writing, QuestStates.Order runs BACKWARDS, idAliases."
 type: project
-updated: 2026-12-11
+updated: 2026-12-24
 ---
 
 # Campaign & quests feature
@@ -192,6 +192,15 @@ pages); lint + format clean.
 - Two user-directed text removals were applied on 2026-07-30 — do NOT reintroduce the area "What the act
   world map marks in this area…" blurb or the /quests "Every campaign quest, with the areas it touches…"
   subtitle. The user is trimming explanatory prose; prefer bare headings.
+
+## 2026-12-24: placeholder areas and quests
+
+- `isDevAreaId` (util.ts) also drops the world map screens (`G1_WorldMap`, `Conquerors_TownMap*`), the two
+  hideouts, the login scene and `PlayerAtlasHideoutInert`. `PlayerAtlasHideout` stays: it is a real Atlas node.
+- The endgame passive books (`/SkillBooks/AtlasSkillBook*`) no longer exist in 1.0 but quest rewards still name
+  them. `resolve-quests.ts` drops the reward, and a quest that was nothing but books goes with it.
+- Two `Quest` rows with the same content (Blank Runes and its Conquerors copy) are merged before the slugs are
+  given, so neither gets a suffix.
 
 Related: [expedition-runeforging-data](expedition-runeforging-data.md) (its `remnantRewards` now surface on area pages),
 [bestiary-feature](bestiary-feature.md), [dataset-backed-page-recipe](dataset-backed-page-recipe.md), [exiledata-ui-data-tiers](exiledata-ui-data-tiers.md).

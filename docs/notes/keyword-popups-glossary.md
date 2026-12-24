@@ -1,7 +1,7 @@
 ---
 description: "/guide + /buffs glossary from KeywordPopups + BuffDefinitions; per-section keywords/ slices (keywords.json retired 2026-12-11) + keyword-tips.json for the app-wide term tooltips"
 type: project
-updated: 2026-12-11
+updated: 2026-12-24
 ---
 
 # KeywordPopups glossary
@@ -152,3 +152,9 @@ effects (Death Toll, Earned Honour, Spiked Exit, Adrenaline Vial, Fountain of Yo
 Match only "text that is nothing but a `[UNUSED]`/`[DNT]` marker".
 
 See [exiledata-ui-data-tiers](exiledata-ui-data-tiers.md), [exiledata-extraction-tooling](exiledata-extraction-tooling.md), [local-dev-and-deploy](local-dev-and-deploy.md), [nav-restructure](nav-restructure.md), [flask-charm-data-model](flask-charm-data-model.md), [atziris-temple-feature](atziris-temple-feature.md), [sanctum-sekhemas-data](sanctum-sekhemas-data.md).
+
+## 2026-12-24: BuffDefinitions noise
+
+`resolve-keywords.ts` drops buffs whose id ends in `test` or contains `cheat`, and those whose text is only a raw
+stat id. Names can carry link markup too: `stripLinks` runs on the name, but the placeholder test reads the raw name.
+The game files most skill and item buffs under category 18, which /buffs calls Immunities: only 8 of its ~200 are.

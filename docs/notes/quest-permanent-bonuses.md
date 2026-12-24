@@ -1,7 +1,7 @@
 ---
 description: "/quests/bonuses (built 2026-11-13): permanent campaign bonuses from QuestStaticRewards, placed via QuestItems / MapPins.QuestFlags1 / quest links; #1 = passive points, #7 = weapon-set points; pick-one sets from pin QuestFlags3 + NPCTalk #4; user-confirmed retirements."
 type: project
-updated: 2026-12-11
+updated: 2026-12-24
 ---
 
 # Quest permanent bonuses
@@ -25,4 +25,18 @@ Pick-one = flags co-listed in one pin's `QuestFlags3` or one NPCTalk `#4`; match
 IS real ("Eye of Hinekora - Navali's Rest") -> `PIN_OVERRIDES`, proven by that pin's flavour text naming the
 bonus. MedicineWomanConsumableUsed (+5% life) is not real; the 5% life is the Molten Shrine (Molten One's Gift).
 Totals now match PoB: +24 passive, +24 weapon-set, +100 Spirit, +30 life, fire 10 / cold 10 / lightning 20.
+
+## 2026-12-24: 1.0 moved most bonuses into PassiveSkills
+
+Where the text above says QuestStaticRewards, that is the 0.5 shape. In 1.0 it holds only part of the list. The
+rest are `PassiveSkills` rows named `QuestFlagRewardPassive<flag>` whose stats are the bonus: `<flag>` is a
+QuestFlags id, so the item, pin and quest joins work as before (`quest-flag-rewards.ts`). The page had 14 grants
+until these were read; it has 33 now, 7 of them pick-one.
+- A pick-one set can carry a heading passive with no stats of its own; it names the set.
+- Pins of the removed interludes ("act 7") are still in `MapPins` with an act number `Acts` does not have, so
+  such a pin places nothing.
+- 1.0 totals: +22 passive and +22 weapon-set points, +100 Spirit, +30 life, 5% life, 5% mana, +10% fire, cold and
+  lightning. One more book is given by the endgame quest Legacy of the Precursors and is not in the campaign total.
+- `G5_6_7_FishCaught` (+1 passive point) has a reward but no item, pin or quest, so it stays in `excluded`.
+
 Related: [untapped-data-survey-2026-09-23](untapped-data-survey-2026-09-23.md), [pathofbuilding-poe2-reference](pathofbuilding-poe2-reference.md), [campaign-quests-feature](campaign-quests-feature.md).

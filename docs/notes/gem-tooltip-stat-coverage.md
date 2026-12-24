@@ -1,7 +1,7 @@
 ---
 description: "The gem tooltip rebuild — SHIPPED, residuals reviewed and closed. Kept for the CSD architecture findings (subdir statset overrides, table_only shadowing, per-section templates), the two data-source corrections (requirements, crit), and the ng-serve freeze trap. DESIGN SPEC lives in-repo: exiledata-ui/docs/gem-tooltip/GEM-TOOLTIP-DESIGN.md."
 type: project
-updated: 2026-09-05
+updated: 2026-12-24
 ---
 
 # Gem tooltip stat coverage
@@ -10,6 +10,23 @@ Rebuilt over 2026-07-13/14/21 and **shipped**; the tooltip is one self-contained
 matching the in-game gem hover. **The durable design source of truth is in the repo, not here:**
 `exiledata-ui/docs/gem-tooltip/GEM-TOOLTIP-DESIGN.md` (it also holds `current-*.png` renders). Read it
 before touching the visuals.
+
+## ⭐ 2026-12-24: the rules the renderer follows now (after the accuracy audit)
+
+- **The game says which file words a skill:** `ActiveSkills.StatDescription`. Each file `include`s the next:
+  `<skill>.csd` or `<skill>/statset_<N>.csd` -> skill_stat -> active_skill_gem -> general. The support file and the meta file are
+  NOT in that chain. Reading them for active skills gave "Supported Skills have..." on Spark. Only a support's own lines and a Meta
+  gem's socketed half read them. `gem-text.ts` has the chain, and `legacyGemText` the old shape for archived patches.
+- **`display_*` marker stats choose the wording, so they must reach the renderer.** Filtering them out printed the quality wording
+  (Vine Arrow "-50%") and lost real sentences ("Cannot Attack with thrown weapon until recalled"). The one place that still leaves
+  them out is the shell-gem test (`rendersNothing`), or Blink stops being a shell.
+- **`gem_quality` lines** are kept as `qualityLines` and used for quality bonuses only.
+- **A later stat set adds to the skill's first set**, except for the stats in `GrantedEffectStatSets.IgnoredStats`.
+- **Attack or Spell, and whether there is a cast time,** come from `ActiveSkillTypes`, never from the weapon requirement.
+- **Costs:** a type counts only when some level charges more than 0. Per-minute types are stored x60. Before 1.0 a crossbow skill's
+  cost was on loading the ammo.
+- **Supports ask for +5 of their attribute per gem and no level** (GGG's popup: "Support Requirements: +5 Dex"). A 40/60 split as
+  2 and 3 is inferred. A skill gem's split attributes use `1.7 * level * (percent/100)^0.9 + 4`: 86 and 86 at level 90 for 50/50.
 
 ## ⭐ CSD architecture — the findings that made stats render at all
 
@@ -34,7 +51,7 @@ before touching the visuals.
   tooltip title.
 - **ImplicitStats render as effect lines** (value 1), surfacing things the game hides —
   `global_always_hit` → "Hits can't be Evaded", `never_shock` → "Cannot Shock". The user WANTS these.
-  Display-control markers (`display_*`, `quality_display_*_is_gem`) are filtered out as noise.
+  Display-control markers (`display_*`, `quality_display_*_is_gem`) were filtered out as noise until 2026-12-24: wrong, see above.
 
 ## ⚠️ Two data-source corrections, both instances of [dont-declare-data-absent](dont-declare-data-absent.md)
 
@@ -50,16 +67,10 @@ before touching the visuals.
 
 ## Parked deliberately — do not "fix" these
 
-- **Explosion raw-vs-computed values are DATA-FAITHFUL, not a bug.** The Explosion tab shows "Converts 40%"
-  / "0.8m" where the game shows "100%" / "1.6m" — those ARE the correct per-statset dat values (the Impact
-  set separately carries 60% / 0.8m). The game AGGREGATES via a display formula that is not in the dat.
-  Faking it would mean inventing unverifiable numbers.
-- ⚠️ **The display-CONTEXT template layer was never built, and the naive fix is a trap.** `table_only` and
-  `gem_quality` are context markers ("show in the stat table / quality display, not in mod text"); we strip
-  them globally, which is why Arctic's quality renders "Gains a Stage every 0 seconds" (the frequency
-  partner of a 2-stat block is absent). **I tried skipping partial multi-stat lines and it removed
-  THOUSANDS of legitimate lines** ("Guard duration is 4 seconds", Presence/per-level lines) — multi-stat
-  zero-default rendering is entangled with real output. Reverted. Only a proper context layer fixes it.
+- ~~Explosion raw-vs-computed values are data-faithful~~ **WRONG, fixed 2026-12-24.** The game shows "100%" / "1.6m" because it adds
+  the first set (60% / 0.8m) to the Explosion set (40% / 0.8m). The rule was in the dat all along (`IgnoredStats`).
+- ~~The display-CONTEXT template layer was never built~~ BUILT 2026-12-24 for `gem_quality`. ⚠️ Still true: skipping partial
+  multi-stat lines everywhere removes THOUSANDS of legitimate lines ("Guard duration is 4 seconds").
 - **Unwired chrome art** (`hoverframegem`, `gemhoverbuttonvideo` ▶, alt dividers) — vendored but
   unreferenced, cosmetic, and `hoverframegem` was superseded on purpose by the teal→gold CSS gradient.
 

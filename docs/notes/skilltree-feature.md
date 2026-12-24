@@ -1,7 +1,7 @@
 ---
 description: "Passive skill tree — /passives list, /passives/changes, and the /passives/tree WebGL planner, ALL SHIPPED. 2026-08-05: node art + frames now come from the game bundle instead of GGG's half-resolution web export. Every 'uncommitted' note below is from July and long since shipped."
 type: project
-updated: 2026-12-14
+updated: 2026-12-24
 ---
 
 # Skill tree feature
@@ -217,3 +217,9 @@ vendoring a new patch (Track A resolver + Track B vendor read different repos).
 kinds (small/mastery/attribute/…) live on the visual tree (assets-CDN tree-data.json), not this file.
 `index.json` keeps the full per-kind counts. ALSO: the pathing shim is GONE — tree-core bumped to 0.4.3
 (buildTreeGraph `activeStart`); see (resolved).
+
+## 2026-12-24: blank names in the tree diff
+
+GGG places nodes with no name or stats and fills them in a version later (51 in 1.0.0, 19 in 1.0.1). A node that is
+blank on one side is not a rename: `skilltree-diff.ts` lists it as added or removed. Names lose their link markup
+there ("[Jewel] Socket"); `skilltree.json` keeps the raw name, which no page shows.

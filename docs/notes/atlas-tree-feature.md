@@ -1,7 +1,7 @@
 ---
 description: "/atlas/tree — the 573-node atlas PASSIVE tree through the same tree-core + Pixi view as /passives/tree. SHIPPED 2026-08-02 (assets fdbc2a2+af7030e, ext 4cd9de7, ui 2aaf0fc). Sub-trees are framing buttons, not separate data. Reusing the renderer needed only 2 changes; the work was the .psg geometry. Also holds the hard-won sprite lessons: draw-size-derived caps, content-hashed sheets, per-tree bundle frames, and THREE separate causes of header seams."
 type: project
-updated: 2026-12-11
+updated: 2026-12-24
 ---
 
 # Atlas tree feature
@@ -398,6 +398,14 @@ and both were 200 moments later. **Retry with a cache-buster before diagnosing**
 InGame/…FrameNormal`), while node icons arrive as `….png` and some Mask columns already say `.dds`. The
 extractor's `candidates()` only rewrote `.png`, so every frame reported "missing from the bundle". It now
 strips any `.png`/`.dds` and appends `.dds`.
+
+## 2026-12-24: 1.0 choice nodes
+
+30 of the 48 choice nodes showed no options after 1.0. The trunk was renamed (`White*`/`Yellow*`/`Red*`), so the
+old `Atlas` id filter skipped its options, and an option can now end in a capital letter, or in a word ("The Chosen
+Path: Shrines"). `passive-choices.ts` reads all three forms and there is no id filter any more: an option only
+counts when its parent is placed in this graph. The resolver warns when a placed `Multichoice` node has no
+options: read that line after a patch.
 
 Related: [psg-tree-graphs](psg-tree-graphs.md), [atlas-feature](atlas-feature.md), [skilltree-feature](skilltree-feature.md), [breach-skill-tree](breach-skill-tree.md),
 [endgame-page-consistency](endgame-page-consistency.md), [flat-feature-routes](flat-feature-routes.md).

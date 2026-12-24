@@ -1,7 +1,7 @@
 ---
 description: "Bestiary (monster browser) feature: data model and constraints. Read the 2026-12-11 header first: PoB was removed from monsters in July (all summon data is now derived from the dat), and the old version skew is gone."
 type: project
-updated: 2026-12-11
+updated: 2026-12-24
 ---
 
 # Bestiary feature
@@ -47,3 +47,11 @@ Non-obvious facts worth keeping:
 - **VERSION SKEW:** running `npm run extract:tables` re-extracted ALL tables at the installed build (**0.5.4b**), but only `resolve:monsters` was re-run — so `data/monsters.json` is 0.5.4b while the committed item catalog (`base-items.json` etc.) is still **0.5.2**. Independent datasets, but if you refresh one, consider refreshing both. See [exiledata-ui-data-tiers](exiledata-ui-data-tiers.md).
 - List-page weight was a stated concern: category slices are lean (card-only fields), and the browse grid renders a **300-card cap** with a "Show all" button. Bosses page ≈627 KB HTML (~100 KB gzipped). If it needs to go lower: virtualize the grid or `skipTransfer` the category slice.
 - Data pipeline: `resolve-monsters.ts` → `data/monsters.json` → `copy-catalog.mjs` stages `bestiary/{index,<category>,monster/<slug>}.json` → prerendered per category + per monster (see [exiledata-ui-dev-server](exiledata-ui-dev-server.md) for the real-build verification discipline).
+
+## 2026-12-24: names
+
+- `isDev` also drops a monster whose name is one CamelCase word ("WhirlingBlade") and ids ending in TEST or
+  UNUSED. Tables of old patches were checked: no such monster later got a real name.
+- Variant labels (`variant-labels.ts`) are what differs between the ids, cut at word boundaries. They used to be cut
+  at the first differing letter ("inter", "ummoned").
+- A skill name that ends in `: {0}` takes its value at runtime, so the ending is removed.

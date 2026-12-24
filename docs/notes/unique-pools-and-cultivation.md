@@ -1,10 +1,30 @@
 ---
 description: "Unique random-mod pools BUILT (overlay-authoritative + DAT member sets). Vaal Cultivation SHIPPED 2026-08-26 (48 uniques, 191 pool members, no crawl needed) - the dat DOES carry the mutation rule via Incursion2MutatedUniqueModsClient. 2026-11-16: every pool complete (Against the Darkness = UniqueJewelRadius), cultivated sweep + lossless pool + audits built, `npm run crawl:post` after any crawl; all pushed."
 type: project
-updated: 2026-12-11
+updated: 2026-12-24
 ---
 
 # Unique pools & Vaal cultivation
+
+## 2026-12-24: unique lines, requirements and history after the accuracy audit
+
+- **A unique's text is the game's, not trade's.** A trade template has one fixed wording and a scope tag ("(Local)"); the game
+  words a line by its value. `unique-lines.ts` takes the listings' text and writes the ranges back in, using a copy that did not roll 1
+  (plural). It falls back to the template when the listings cannot settle it.
+- **Requirements are the unique's own**, read from the listings (`requirementsOf`: lowest level seen, then the attributes most
+  uncorrupted copies agree on). The base's drop level was wrong on 97 pages. The game prints no level below 5 and no attribute
+  below 8, and a "% increased Attribute Requirements" mod rounds down.
+- **Several hidden-at-zero mods** are promoted together when EVERY loose mod can roll 0 (Erian's Cobble), and a common range wins
+  over a wider second one of the same stat (Loreweave with a Ventor's Gamble).
+- **History drops our own sampling:** `comparableLines` ignores a line half of the other bucket's copies carry, and pool rolls. A dat
+  retune is dropped when the 0.5.x crawl already had the "after" range. "Added" and "changed" in one patch = only "Added".
+- **Two bases can share a name** (Thunderstep, Calgyra's Arc, Sorrowshroud): `unique-base.ts` picks the row by
+  `Expedition2VerisiumCrafts.OriginalBaseType`.
+- **Weapons can hide elemental damage** in an implicit without text (Cultist Bow, Fury of the King): `weapon.elements` in
+  base-items.json; `damageMin/Max` is physical only.
+- **Keystone pool = ids starting `passive_keystone_`** (38). The table also holds Atlas and Genesis Tree keystones.
+- **Spawn weights are an ordered list, first match decides**, and a 0 can block. `affixes.json` keeps the list as `spawnOrder`
+  where that matters; the site tests per base (`canRoll`). Bow went from 172 to 144 mods.
 
 ## 2026-11-16 (final): every unique pool is complete; PUSHED (ext `01d331c`, ui `b41f9b4`, deploys live)
 
@@ -17,7 +37,7 @@ updated: 2026-12-11
   Cooldown 2–3/10–18, Skill Effect Duration 3–8/10–15; Lich Spirit 35–50/40–60). HotW 70 → 72, Lich 25.
   `audit-pools` now checks trade-enumerated pools by exact id+range (falls back to the exact line because
   trade RE-HASHES stat ids between patches).
-- ⭐ **Against the Darkness = dat `UniqueJewelRadius*` (23).** affixes.json renders radius mods WITHOUT the
+- ⭐ **Against the Darkness = dat `UniqueJewelRadius*` (23).** (Since 2026-12-24 affixes.json has the prefix, plus `radius`.) It rendered radius mods WITHOUT the
   "Small/Notable Passive Skills in Radius also grant" prefix, which is why every text search said "not in
   the dat" ([dont-declare-data-absent](dont-declare-data-absent.md) again). Small vs Notable = **`Mods.RadiusJewelType`** (1 Small,
   2 Notable, 3 other). FOLLOW-UP DONE (same day, uncommitted at time of writing): the column is now in
@@ -133,7 +153,7 @@ now **BUILT & committed** (extraction `d90fce2`, exiledata-ui `fe15fe0`; both on
   (was authoritative `random[]`); `assemble()` sets `pools` ONLY from the overlay, deletes `random`,
   clears `poolHint` on reviewed (overlay) uniques. Its heuristic was wrong >1/2 the time.
 - **Member sets refreshed from the DAT via `ref`.** New `resolve-pool-sources.ts` → `data/pool-sources.json`,
-  keyed by the overlay's `ref` (`passives:notable`=1800, `passives:keystone`=86, `skills:curse`=15,
+  keyed by the overlay's `ref` (`passives:notable`=1800, `passives:keystone`=86 (38 since 2026-12-24), `skills:curse`=15,
   `skills:activeSpirit`=734, `magesLegacy`=14, `biomes`=13, `azmeriSpirits`=9). Refreshes member TEXT per
   patch, never the binding. Added `PassiveSkills`/`UniqueMagesLegacy`/`EndgameMapBiomes` to config;
   `resolve:pool-sources` npm script; added to `sync-ui-data.ts` FILES.
@@ -334,7 +354,7 @@ Greed's Embrace, Flesh Crucible (template), The Adorned (10 mods), Rathpith Glob
 1. **Raw dump markers must never reach `templates`** — the UI prints them verbatim, and Rathpith
    Globe's `rathpith surge [1]` is an internal effect marker, not player text. Split into authored
    `templates` (rendered) vs `templatesRaw` (provenance). Flesh Crucible's keystone token became
-   "Random Keystone Passive Skill (1 of 33)"; it appeared TWICE in the dump, probably two slots, but
+   "Random Keystone Passive Skill (1 of 33)" (38 since 1.0); it appeared TWICE in the dump, probably two slots, but
    that count is unconfirmed so the line does not claim one.
 2. **One `<li>` per MOD, not per line.** A mod with a hard break (The Adorned's "…Jewel Socket Passive
    Skills / containing Corrupted Rare Jewels") renders as two list items otherwise, reading as two mods.

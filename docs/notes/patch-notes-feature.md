@@ -1,7 +1,7 @@
 ---
 description: "/notes official GGG patch notes ingest + entity-linking + coverage QA. ⚠️ 2026-09-04: GGG uses TWO post layouts — a CONTENT UPDATE is a newsPost row, and parsing only content-container read the first REPLY, so every league launch shipped as \\\"nice!\\\"/\\\"Bald5\\\". Fixed + regression-tested."
 type: project
-updated: 2026-12-11
+updated: 2026-12-24
 ---
 
 # Patch-notes feature
@@ -133,3 +133,11 @@ See [unique-retunes-feature](unique-retunes-feature.md) for the mod-retune half 
 - GGG's post images are mirrored by `patchnotes.ts` to assets `patchnotes/<version>/*.webp` (1920 wide)
   and link to GGG's original. `--refetch-posts` re-reads edited community posts.
 - Cost: /notes/1.0.0 prerender 100 → 125 KB brotli (live vs new).
+
+## 2026-12-24: one-word map names
+
+Many maps have plain words for names (Forge, Swarm, Rupture, Hive), and the capital-letter gate linked GGG's other
+uses of those words to them ("Heat of the Forge"). In `entity-linker.mjs` a one-word /atlas/maps name now links only when
+"Map" follows, when it is the whole bullet, or when its sentence mentions a map and it is not the tail of a longer
+name ("Breach Stronghold"). Campaign places (Kingsmarch, Utzaal) are invented words and need no test.
+"Act N" links to /campaign/act/N through records added to the dictionary in copy-catalog.

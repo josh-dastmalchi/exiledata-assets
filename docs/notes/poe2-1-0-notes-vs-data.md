@@ -1,7 +1,7 @@
 ---
 description: "2026-12-11 reconcile of GGG's 1.0.0 patch notes against the 1.0 data (build 27312575): where the notes and the game disagree, big silent changes, and two gaps that are OURS (inherent skills lost, gem renderer gaps). Hotfixes 1-5 were exe-only (server-side balance, e.g. Igniferis, Shroud)"
 type: project
-updated: 2026-12-13
+updated: 2026-12-24
 ---
 
 # 1.0.0 patch notes vs our data
@@ -58,7 +58,7 @@ Also don't compare swords/daggers/traps against their pre-1.0 rows: they were un
   a stat-less display implicit on each base. How we read them: [granted-skills-followup](granted-skills-followup.md).
 - **Gem renderer:** ~~crossbow ammo skills show no cost~~ FIXED 2026-12-13 (resolve.ts `_ammo` branch): a
   Load-X gem's cost, cost type AND attack speed live on the FIRED skill's GrantedEffectsPerLevel row, not
-  the loader's; ammo gems had never shown attack speed (Armour Piercing Rounds 425%, Rapid Shot 550%); missing lines on Frozen
-  Locus (quality), Frozen Spite, Mana Flare, Bone Shrapnel; Dreamer's Knell's triggered skill not rendered;
-  Vine Arrow shows -50%/-33% for 50%->67%; unresolved `<<support_context_spell>>` / `[Matching|S]` labels;
-  Rampage's rage cost not shown.
+  the loader's (before 1.0 the cost was on the loader); ammo gems had never shown attack speed (Armour Piercing Rounds 425%,
+  Rapid Shot 550%). The rest was FIXED 2026-12-24 with the [accuracy audit](accuracy-audit-2026-12-24.md): Frozen Locus quality, Frozen
+  Spite, Mana Flare, Bone Shrapnel, Vine Arrow's -50%, the raw `<<support_context_spell>>` labels, Rampage's Rage cost.
+  Still open: Dreamer's Knell's triggered skill (the support itself waits for an owner answer).

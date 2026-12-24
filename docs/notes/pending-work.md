@@ -8,6 +8,27 @@ updated: 2026-12-23
 
 Read this first, then the per-feature memories for detail.
 
+## ✅ 2026-12-24: accuracy audit DONE, 84 of 90 problems FIXED and PUSHED (ext `f554855`, ui `912ad25`); 6 wait for the owner
+Full list, each entry marked: [accuracy-audit-2026-12-24](accuracy-audit-2026-12-24.md). No assets change. Sitemap 7895 -> 7869:
+3 added, 29 removed and 301'd.
+- **Open, owner decisions:** (1) Dreamer's Knell, Atziri's Call and Styrn's Anthem have developer text (and one line of Mana Burst):
+  hide? (2) the 11 ended Forbidden Rites quests print `{0}`, 3 of them sit in an "Act 7": remove? (3) crit and reload mods in the
+  unique weapon block; (4) mod links per base or per class (waystones, crossbows, caster weapons); (5) list the 261 rune-unlocked and
+  Genesis mods?
+- **Open, facts only the owner may know:** does a lineage support also show "Level 65" in game; Ancestral Cry's "next 0" line (gone
+  now); is Aerisvane's Wings the renamed Pledge of Absolution (same base, same 7 mods, two pages today); where
+  `G5_6_7_FishCaught` (+1 passive point) comes from; is the campaign passive total +22; rename the /buffs/immunities heading (8 of
+  ~200 are immunities)?
+- **Known gaps, not in the audit:** skill hubs of skills only a base grants have an empty Source list (Chaos Bolt); "Requires Any
+  ArmouredShield / ThrownShield" on five shield skills; `base-items.schema.json` lacks 36 older fields (nothing validates it);
+  `/sekhemas/merchant` prints "Restore {0} of your Honour" twice; `/changes` data and one bestiary skill ("Smoke Clone") carry
+  DNT names; the per-level table of 33 gems starts with a "0% increased" row (left on purpose, it keeps level 1);
+  `/atlas/maps/player-hideout` is a real Atlas node with an empty page.
+- **Not ingested:** the 1.0.1 Hotfix 4 notes (Dec 24). Notes only: the install moved to build 27643583, but `patch:status` finds
+  the data depot unchanged since 1.0.1.3, so no extract and no label.
+- ⚠️ The gem and weapon columns added for this exist in `1.0.1.3` only. Archived patches re-resolve through `legacyGemText`
+  (`gem-text.ts`), so do not compare gem LINES across patches; the changelog does not.
+
 ## ✅ 2026-12-24: base-granted skills restored (Raise Shield, Parry, ...), PUSHED (ext `200fed0`, ui `fb8be2d`)
 The live gap since 1.0: no shield showed Raise Shield or Parry. 290 bases gain their skill line (shields, bucklers, and,
 new to the site, spears, one hand swords, traps, 2 longswords, 1 dagger); 40 unique tooltips gain theirs; 7 skill pages
@@ -147,7 +168,7 @@ clip-to-width clipped nothing), then the normal run: 3 active overrides gained `
   `resolve:granted-skills --allow-shrink` (148 -> 147: only [DNT] Poison Coating left). Drop the entry
   if a re-crawl stops seeing the skill.
 - No unique crawl needed (staleness: no uniques added/removed). The stonefist "AMBIGUOUS PICK DIVERGED"
-  warning (Aerisvane's Wings, Valako's Vice) is pre-existing: stonefist.json is provenance-only.
+  warning (Aerisvane's Wings, Valako's Vice) was fixed 2026-12-24 (rebound; the resolver now checks each line).
 
 ## ✅ 2026-12-14 — 1.0.0 Hotfix 9: notes only, NO data change (no label, no extract; ext `b26b206`, ui `ca883e0`)
 Post 7232 (2026-12-14 09:07 UTC): Blazing Vortex / Tornado Shot returning projectiles deal no damage, a
