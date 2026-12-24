@@ -1,10 +1,38 @@
 ---
-description: "Granted Skills — SHIPPED: base-inherent from dat ItemInherentSkills (fixed 21 of 70 bogus grants), and 2026-07-27 mod-granted from dat ModGrantedSkills (49→56 skills, every one dat-confirmed). The standalone /granted-skills page was retired 2026-07-13; sources show on /skills/:skillId hubs"
+description: "Granted Skills. Since 1.0 base skills come from TWO places: ItemInherentSkills (casters, amulets) and class defaults shown by a display implicit (shields, bucklers, spears, swords, traps; `display-skills.ts`, proved against CharacterMeleeSkills). Mod-granted from dat ModGrantedSkills. The standalone /granted-skills page was retired 2026-07-13; sources show on /skills/:skillId hubs"
 type: project
-updated: 2026-12-11
+updated: 2026-12-24
 ---
 
 # Granted skills follow-up
+
+## 2026-12-24: base skills since 1.0 come from TWO places (Raise Shield / Parry restored, ext `200fed0`, ui `fb8be2d`)
+
+1.0 cut `ItemInherentSkills` from 253 rows to 58: every shield and buckler row went (149 + 52). Caster weapons and
+amulets still use it. The rest are now **class defaults**:
+- **`CharacterMeleeSkills`** (44 rows: main-hand class, off-hand class, SkillGems) is the real edge: any + Tower/Crest
+  Shield = Raise Shield, any + Buckler/Targe = Parry, trap = Shrapnel Trap, spear = Spear Throw, sword in both hands = Parry.
+- Each base also carries a **stat-less display implicit** that names it (`ShieldImplicitDisplayRaiseShield1`,
+  `BucklerImplicitDisplayParry1`, `SpearImplicitDisplaySpearThrow1`, ...). It renders no text and has no link to the
+  skill anywhere (Mods columns, ModGrantedSkills, `.it` templates all checked).
+- The implicit is per BASE, so it catches what the class table can't: one Runemastered tower shield Parries, and one
+  Runemastered Targe has Raise Shield.
+
+So `dat-export/display-skills.ts` maps implicit id to skill by hand (7 entries) and `resolve.ts` reads that map.
+**`resolve-granted-skills.ts` proves the map against `CharacterMeleeSkills` on every live run and exits 1** on an unknown
+display implicit, a changed class skill, or a class skill no base shows. If it fails after a patch, fix the map.
+- ⚠️ The check is NOT in `resolve.ts` on purpose: the changelog re-resolves every archived patch with `resolve.ts`, the
+  old snapshots lack `CharacterMeleeSkills`, and this machine has no depot archive to top them up from.
+- Checked against 1.0.1 trade listings: all Tower/Crest Shields show Raise Shield, all Targes/Bucklers Parry, spears
+  Spear Throw. Trade shows nothing for a one hand sword, because its Parry is off-hand only (`offHand: true`, the game's
+  "Grants Skill if in off hand"). No trap uniques in the crawl, so traps rest on the class table + implicit alone.
+- 1.0 really did change Targes from Raise Shield to Parry (patch notes agree); the changelog shows those 45 now instead
+  of 200 false losses.
+- Four skills are named Parry (`parry`, `parry_sword`, `parry_sword_twohand`, `parry_dagger`), each with its own
+  `/skills/<id>` page; site search adds the item class to tell them apart.
+- The changelog's re-resolve can be run 4 patches at a time (`catalog-reresolve.ts <v>` per patch; all 36 took 72s).
+  Not built into `catalog-changelog.ts`, which still runs them one by one.
+- Known gap: a skill granted only by bases has an EMPTY "Source" list on its hub page (Chaos Bolt too, since July).
 
 ## 2026-08-13 — the "Grants Skill: X" lines were never LINKED on item pages. Fixed.
 

@@ -8,6 +8,13 @@ updated: 2026-12-23
 
 Read this first, then the per-feature memories for detail.
 
+## ✅ 2026-12-24: base-granted skills restored (Raise Shield, Parry, ...), PUSHED (ext `200fed0`, ui `fb8be2d`)
+The live gap since 1.0: no shield showed Raise Shield or Parry. 290 bases gain their skill line (shields, bucklers, and,
+new to the site, spears, one hand swords, traps, 2 longswords, 1 dagger); 40 unique tooltips gain theirs; 7 skill pages
+return or are new, plus `/mechanics/bucklers` and `/mechanics/targes`; the 1.0 rules 301ing `/skills/parry`,
+`/skills/shield_block` and `/mechanics/bucklers` are removed. Built sitemap = live +9, 0 lost. The 0.5.5h → 1.0.0
+changelog loses ~200 false losses. No assets change. Method and traps: [granted-skills-followup](granted-skills-followup.md).
+
 ## ✅ 2026-12-23: 1.0.1 Hotfix 3 EXTRACTED as `1.0.1.3`, build 27639729
 Post 25208. The data depot moved (manifest 929911663210155425), so it gets a label: no letter in GGG's title, so the hotfix
 number is the 4th part. 3 of 194 tables differ: Tornado Shot, Blazing Vortex and Tempest of the Snowy Peaks may copy
@@ -221,14 +228,8 @@ snapshot or manifests.json entry. ⚠️ Method for the next hotfix: `patch:stat
 manifest, so also list install files newer than the last extraction (skip `logs/`); a Bundles2 change there
 means re-extract. Balance bullets are server-side, see [poe2-1-0-notes-vs-data](poe2-1-0-notes-vs-data.md).
 
-## 📋 TODO (added 2026-12-11) — 1.0 inherent skills are missing from our data (LIVE site gap)
-1.0's `ItemInherentSkills` has 58 rows (0.5.5h: 253) and parses cleanly against the schema, so GGG moved
-most inherent skills somewhere we don't read yet. Result: 208 bases lost their "Grants Skill" lines in
-`base-items.json` (catalog-changes 0.5.5h -> 1.0.0 `inherentSkills`), including Raise Shield / Parry on every
-shield (0 of 202 shield bases carry one). Find where they live now (start from `table-catalog.json`: tables
-that grew at 1.0, ItemClasses / WieldableClasses / BaseItemTypes columns; one remaining row lists 7 skills on a
-single weapon base), then fix `granted-skills` / resolve. Don't declare it absent after one search
-([dont-declare-data-absent](dont-declare-data-absent.md)). Context: [poe2-1-0-notes-vs-data](poe2-1-0-notes-vs-data.md).
+## ✅ (TODO of 2026-12-11) 1.0 inherent skills missing from our data: FOUND and FIXED 2026-12-24
+See the 2026-12-24 section at the top and [granted-skills-followup](granted-skills-followup.md).
 
 ## 📋 TODO (added 2026-12-11) — investigate `cf`, Cloudflare's new CLI
 wrangler 4.173's banner (seen on the assets deploy) says `cf` 1.0 is now Cloudflare's recommended default

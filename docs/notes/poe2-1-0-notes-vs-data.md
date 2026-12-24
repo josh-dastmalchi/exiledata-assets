@@ -53,9 +53,9 @@ listed Sorcery Ward (Witch Hunter section), the concoctions (Pathfinder) and Exs
 Also don't compare swords/daggers/traps against their pre-1.0 rows: they were unreleased, so "changed" is noise.
 
 ## Gaps that are OURS, not the game's
-- **Inherent skills:** 1.0's ItemInherentSkills has 58 rows (was 253) and parses cleanly, so GGG moved most
-  of them elsewhere; 208 bases lost their "Grants Skill" lines in our data, incl. Raise Shield/Parry on every
-  shield. Where they moved is uninvestigated.
+- **Inherent skills:** ~~208 bases lost their "Grants Skill" lines~~ FIXED 2026-12-24: 1.0 dropped the shield and
+  buckler rows from ItemInherentSkills because those skills are class defaults now (`CharacterMeleeSkills`), shown by
+  a stat-less display implicit on each base. How we read them: [granted-skills-followup](granted-skills-followup.md).
 - **Gem renderer:** ~~crossbow ammo skills show no cost~~ FIXED 2026-12-13 (resolve.ts `_ammo` branch): a
   Load-X gem's cost, cost type AND attack speed live on the FIRED skill's GrantedEffectsPerLevel row, not
   the loader's; ammo gems had never shown attack speed (Armour Piercing Rounds 425%, Rapid Shot 550%); missing lines on Frozen
