@@ -20,6 +20,9 @@ Notes post 24252; also ingested 1.0.1 Hotfix (24401) and Hotfix 2 (24659). Steam
   `extract:templates`, so 1.0 monsters had no spectre/defence data. Regenerated. Upstream had also named the column
   the script read as `_col8` (`BaseDamageIgnoresAttackSpeed`), which silently gave 0 flags; it now accepts either name (82).
 - **URLs:** live sitemap 7827, new build 7881: 55 added, 1 gone (Runemastered Torment Jacket, renamed), 301'd.
+- ⚠️ **A returning page stays blocked by its old 301** (Cloudflare applies the rule before the page). 1.0.1 brought back 9
+  monsters that 1.0.0 had removed; 10 older pages (9 mechanics, Mezzanine) were blocked the same way. All 19 rules removed
+  after the first deploy. The sitemap diff cannot see this: also check that no sitemap URL has its own 301 rule.
 - **Art:** 11 item webps, 4 buff icons, new skill tree + passives-tree sheets. The old hashed sheets are deleted by the
   vendoring scripts. Skill videos: none new. Not run: `extract:atlas-art` (noisy, see 1.0.0c), `extract:hover`,
   `extract:class-icons`.
