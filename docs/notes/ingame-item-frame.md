@@ -1,7 +1,7 @@
 ---
 description: "In-game PoE2 tooltip styling for item/gem/augment detail pages — ItemFrame component + header art"
 type: project
-updated: 2026-12-11
+updated: 2026-12-24
 ---
 
 # In-game item frame
@@ -33,5 +33,14 @@ Scope: detail pages only (item cards left as compact list tiles). Built green (3
 **Modified-stat colouring + negative-language inversion (2026-07-02, built+verified, not yet committed/deployed):**
 - Negative "increased/more" mod lines are inverted to "reduced/less" at build time — `invertNegativeMagnitudes()` in copy-catalog.mjs, applied in `toItemMods` to all unique mod-line arrays. Only touches `-N% increased|reduced|more|less` (single or fully-negative range); leaves `% to …` / `-N to …` (resistances, `-1 to maximum …`) alone. affixes.json was already clean (game stat-descriptions); the negatives only came from the trade-crawled unique text.
 - Unique weapons fold LOCAL mods into the base stat block: `parseWeaponMods(rawFixedLines, baseWeapon)` in copy-catalog emits a `weaponMods` overlay (pre-computed ranges) on the unique entry — `{physical{min,max}, fire/cold/lightning/chaos{min,max}, aps[lo,hi], crit[lo,hi]}`. Physical = (base+local flat)×(1+local increased%); elemental = flat added rows; aps/crit likewise. Parse runs on RAW lines (before inversion) so signed `-20% increased Attack Speed` reads as −20.
-- Shared `features/items/weapon-stats.ts`: `StatRow{label,value,tone}`, `weaponStatRows(weapon, mods, labels)` (in-game order Physical→elemental→Crit→APS→Reload; `[x,x]`→single; modified damage = `(minLo–minHi) to (maxLo–maxHi)`), `DETAIL_/CARD_WEAPON_LABELS`, `TONE_CLASS`. Both item-detail + item-card call it. Reload never folds (stays a mod line). tone→colour: modified=`text-modtext`, elements=`text-dmg-{fire,cold,lightning,chaos}` (new @theme tokens), default=modrequirement (detail) / sky-300 (card).
+- Shared `features/items/weapon-stats.ts`: `StatRow{label,value,tone}`, `weaponStatRows(weapon, mods, labels)` (in-game order Physical→elemental→Crit→APS→Reload; `[x,x]`→single; modified damage = `(minLo–minHi) to (maxLo–maxHi)`), `DETAIL_/CARD_WEAPON_LABELS`, `TONE_CLASS`. Both item-detail + item-card call it. ~~Reload never folds~~ (it does since 2026-12-24, see below). tone→colour: modified=`text-modtext`, elements=`text-dmg-{fire,cold,lightning,chaos}` (new @theme tokens), default=modrequirement (detail) / sky-300 (card).
 - Verified: Rampart Raptor → `weaponMods{physical{min:[11,13],max:[21,24]},aps:[2.08,2.24]}`, prerendered blue; crit/reload white. `30% reduced Reload Speed`. Zero `-N% increased/more` in public/data/items.
+
+**Crit and reload mods fold in too (2026-12-24, reverses the rule above).** Checked against the trade listings we hold:
+- **Reload = base / (1 + reload speed + attack speed)**, the two added together. 90 of 90 listings; every other formula fails.
+  Rounding: cut to whole ms, then two decimals in single precision (`reloadTime` in `catalog-lib.mjs`, 126 of 126). Plain
+  rounding misses 21 of them.
+- **Crit = (base + flat) x (1 + increased)**, or the value of "This Weapon's Critical Hit Chance is N%". 1,526 of 1,526. The game
+  prints two decimals ("100.00%").
+- ⚠️ A global crit mod has nearly the same wording as the local one; two tests in `catalog-lib.test.mjs` guard it.
+- Affects Double Vision, Gatecrasher, Penance, Rampart Raptor, The Last Lament, Nebuloch and Quecholli.

@@ -8,6 +8,16 @@ updated: 2026-12-24
 
 Read this first, then the per-feature memories for detail.
 
+## ✅ 2026-12-25: the audit's last 5 entries SHIPPED (ext 11b2d9b, ui 1098dad)
+All 90 audit entries are now fixed. No art change. Sitemap 7863 -> 7852.
+- **Ended Ritual quests** (11 pages, and the phantom "Act 7") removed and 301'd to `/quests`.
+- **Weapon stat block** counts crit and reload mods (7 uniques). Formulas: [ingame-item-frame](ingame-item-frame.md).
+- **Modifier pages:** waystone tier bands, honest links from bases, and the mods unlocked by six runes and the Genesis Tree:
+  [modifier-page-pools](modifier-page-pools.md).
+- **Open, for the user:** drop the 5 evasion mods from the Tower Shields page? Only Golden Shield and Golden Flame can roll them.
+- **Offered, not asked for:** a Conquerors section; combination supports (44); Prospero's Coin mods (337); Trial of Chaos, which
+  needs two facts from the user (are the 21 currency stacks rewards or stakes; can a level 75+ run go past room 10).
+
 ## ✅ 2026-12-24: support rule, map monsters, lineage flavour text SHIPPED (ext 69a7230, ui 2c15b3f)
 Picked by the user from [untapped-data-survey-2026-12-24](untapped-data-survey-2026-12-24.md). No assets change, no URL added or removed.
 - **Skill pages:** "Other applicable supports" follows the game's own rule (ext `support-rules.ts`) instead of shared tags.
@@ -59,9 +69,7 @@ Also fixes nine texts: five were PoE1's wording, four came from a hidden row of 
 ## ✅ 2026-12-24: accuracy audit DONE, 84 of 90 problems FIXED and PUSHED (ext `f554855`, ui `912ad25`); 6 wait for the owner
 Full list, each entry marked: [accuracy-audit-2026-12-24](accuracy-audit-2026-12-24.md). No assets change. Sitemap 7895 -> 7869:
 3 added, 29 removed and 301'd.
-- **Open, owner decisions:** (1) ~~Dreamer's Knell, Atziri's Call and Styrn's Anthem~~ answered: not in game, removed. (2) the 11 ended Forbidden Rites quests print `{0}`, 3 of them sit in an "Act 7": remove? (3) crit and reload mods in the
-  unique weapon block; (4) mod links per base or per class (waystones, crossbows, caster weapons); (5) list the 261 rune-unlocked and
-  Genesis mods?
+- **Open, owner decisions:** (1) ~~Dreamer's Knell, Atziri's Call and Styrn's Anthem~~ answered: not in game, removed. (2) to (5), the Ritual quests, the weapon block, the mod links and the unlocked mods: approved and shipped, see the top section.
 - **Open, facts only the owner may know:** does a lineage support also show "Level 65" in game; Ancestral Cry's "next 0" line (gone
   now); where
   `G5_6_7_FishCaught` (+1 passive point) comes from; is the campaign passive total +22; rename the /buffs/immunities heading (8 of

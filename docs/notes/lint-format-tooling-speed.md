@@ -65,6 +65,9 @@ literal's expansion whenever the source has a newline after `{`, so ~40 object l
 forever. It turned a 20-line change into a 323-line diff. `npm --prefix … run <script>` sets cwd to the
 prefix, so the repo scripts (`format`, `format:check`) are always safe; a bare `npx prettier` is not.
 (`--prefix` on `npx` picks the binary, NOT the cwd.)
+Hit again 2026-12-24 through `npm --prefix <ui> exec -- prettier <abs path>`: `exec` keeps the caller's cwd as well. It turned 484
+added lines into 5,157. Way back: format, take HEAD's lines wherever a hunk differs only in whitespace or trailing commas, then prove
+the code is unchanged by printing both versions with `objectWrap: 'collapse'` and comparing. Look at `git diff --stat` after formatting.
 
 Other experimental-CLI deltas: caching is **on by default**, `--cache-strategy` was deleted (passing it
 errors), `--config` renamed `--config-path`, parallel by default. Its cache reader treats a torn file as

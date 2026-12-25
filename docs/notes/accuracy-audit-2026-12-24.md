@@ -1,5 +1,5 @@
 ---
-description: "Site vs game data audit on 1.0.1.3 (2026-12-24): 90 distinct confirmed problems, each with an example page, count, cause and fix place. 85 FIXED the same day; 5 open, all waiting for an owner answer"
+description: "Site vs game data audit on 1.0.1.3 (2026-12-24): 90 distinct confirmed problems, each with an example page, count, cause and fix place. all 90 FIXED the same day, the last 5 after the owner approved them"
 type: project
 updated: 2026-12-24
 ---
@@ -17,6 +17,9 @@ Line numbers are from ext `200fed0` / ui `fb8be2d`, before the fixes.
 - Unique lines are built from the listings' own text with the ranges put back (`unique-lines.ts`); requirements come from the
   listings too. Details in [unique-pools-and-cultivation](unique-pools-and-cultivation.md).
 - gem-ancestral-cry-next-zero stays UNCERTAIN: the line is gone as a side effect of dropping zero values, not confirmed in game.
+- The last five (marked FIXED (owner approved)) went in a second round (ext `11b2d9b`, ui `1098dad`). Ritual quests: the 11 rows are dropped and 301'd to
+  `/quests`, which settles act-7-quests. Weapon block: formulas in [ingame-item-frame](ingame-item-frame.md). Mod links, waystone
+  tiers and unlocked pools: [modifier-page-pools](modifier-page-pools.md).
 - While fixing: pre-1.0 crossbow costs sat on loading the ammo, not the shot, and a zero cost counted as "Mana". The changelog
   loses about 65 false cost changes.
 
@@ -193,7 +196,7 @@ Not covered: - Levels 2 to 19 and 21 to 40 were not compared line by line; stat 
 - **reduced-spirit-not-applied** (6, small) **FIXED** Two sceptres show full base Spirit despite a reduced Spirit modifier. /items/sceptre/sacred-flame
   Shows: Spirit: 100 on both, above "50% reduced Spirit" and "70% reduced Spirit" Should: Sacred Flame Spirit: 50. The Sands of Time Spirit: 30.
   Fix: ui scripts/copy-catalog.mjs:383: accept 'increased|reduced', negate for reduced, and return undefined when the result is 0 (Palm of the Dreamer shows no Spirit line in game).
-- **weapon-block-ignores-crit-and-reload-mods** (7, needs owner decision) **OPEN (owner)** Weapon stat block leaves out local crit chance and reload speed modifiers. /items/two-hand-mace/quecholli
+- **weapon-block-ignores-crit-and-reload-mods** (7) **FIXED (owner approved)** Weapon stat block leaves out local crit chance and reload speed modifiers. /items/two-hand-mace/quecholli
   Shows: Quecholli "Critical Hit Chance: 8.00%" above "This Weapon's Critical Hit Chance is 100%". Nebuloch 5.00%. Reload Time is the base value on The Last Lament (1.00s), Penance (0.70s), ... Should: Quecholli 100%. Nebuloch (7.00-8.75)%. Reload times as listed: The Last Lament about 1.6s, Penance about 0.9-1.0s, Double Vision about 0.65-0.70s.
   Fix: Crit (2 pages, small): ui scripts/catalog-lib.mjs:484 and 535: add rules for 'N% increased Critical Hit Chance' as the local weapon stat and 'This Weapon's Critical Hit Chance is N%'. Take the local flag from the stat id, since the global mod has the same wording. Reload (5 pages): reverse the recorded rule at ui src/app/features/items/weapon-stats.ts:98-101 and compute from both attack speed and reload speed mods; ...
 - **cradle-of-blood-charge-use** (1, small) **FIXED** Cradle of Blood says it consumes 10 charges although it needs none. /items/manaflask/cradle-of-blood
@@ -222,7 +225,7 @@ Not covered: - Rune-tier (Runeforged, Runemastered) uniques against listings: no
 - **weight-zero-mods-listed** (39, medium) **FIXED** /modifiers pages list mods the class cannot roll, because weight-0 blocker tags are dropped. /modifiers/bow
   Shows: /modifiers/bow lists "+5 to Level of all Melee Skills" and "(26–28)% increased Attack Speed" (172 mods shown). /modifiers/one-hand-mace lists the two-hand tier "Adds (2–4) to (5–7) ... Should: Only mods whose FIRST matching spawn tag has a weight above 0. For bow that is 144 mods, without the melee level mods, the two-hand-only corrupted mods or the attack speed tiers ...
   Fix: ext dat-export/resolve.ts:2047-2056: keep the ordered weight-0 entries (in spawnTags or a separate ordered field). Then in ui scripts/copy-catalog.mjs:1037-1053 (modsForClass), 1149-1179 (modsForArmour) and 1913-1921 (sourceAffixesFor), keep a mod only if some base in the pool has a first matching tag with weight > 0. Test per base, not on the tag union. resolve.ts:2061 (abyss tag find) and the copy-catalog readers ...
-- **base-links-to-mods-it-cannot-roll** (160, needs owner decision) **OPEN (owner)** "Modifiers that can roll on this item" opens a class-wide pool with mods that base can never roll (waystone tiers, elemental wands and staves, crossbows). /items/waystones/waystone-tier-1
+- **base-links-to-mods-it-cannot-roll** (160) **FIXED (owner approved)** "Modifiers that can roll on this item" opens a class-wide pool with mods that base can never roll (waystone tiers, elemental wands and staves, crossbows). /items/waystones/waystone-tier-1
   Shows: The Waystone (Tier 1) page links "Modifiers that can roll on this item →" to /modifiers/waystones, which lists 108 mods as "T4 (10–14)% more Monster Life ... T1 (26–30)% more ... Should: The pool of that base, or a note on the restricted rows. Tier 1 waystones roll 31 of the 108 mods; each map mod tier belongs to one waystone band (tiers 1-5, 6-10, 11-15, 16). Bone ...
   Fix: ui scripts/copy-catalog.mjs:1073-1080 plus the emit at 4865-4915: publish the waystone band (tiers 1-5, 6-10, 11-15, 16) on each waystone mod and show it. For the rest, either flag mods gated by a tag only some bases carry, or reword the link in ui src/app/features/items/item-detail.html:81-87 to say it opens the class pool. The owner should choose between a per-base filter and a label.
 - **essences-without-their-modifier** (60, small) **FIXED** Nine essences promise "a guaranteed modifier" and never say which one. /items/currency-essence/essence-of-the-abyss
@@ -241,7 +244,7 @@ Not covered: - Rune-tier (Runeforged, Runemastered) uniques against listings: no
 - **augment-level-requirement-missing** (257, small) **FIXED** Rune, soul core and idol pages never show the level requirement. /augments/desert-rune
   Shows: Desert Rune, Greater Desert Rune and Perfect Desert Rune show type, effects and bonded effects, with no level Should: Requires Level 15 (Desert Rune), 30 (Greater), 50 (Perfect), 65 (Legacy of Bramblejack and the other level 65 rows)
   Fix: ext dat-export/resolve.ts:1952-1978: emit coreRow.RequiredLevel on out.augment. Carry it through the augments slice in copy-catalog and show it in ui src/app/features/items/augment-detail.html (and optionally the /augments cards).
-- **rune-unlocked-mod-pools-not-listed** (7, needs owner decision) **OPEN (owner)** Mods unlocked by the "Can roll ... modifiers" runes and by the Genesis Tree are on no page. /augments/katla-s-gloom
+- **rune-unlocked-mod-pools-not-listed** (7) **FIXED (owner approved)** Mods unlocked by the "Can roll ... modifiers" runes and by the Genesis Tree are on no page. /augments/katla-s-gloom
   Shows: Katla's Gloom: "Gloves: Can roll Decay modifiers"; Vorana's Carnage: "Helmet: Can roll Berserking modifiers"; Genesis Tree: "Birthed Items can roll additional Minion-related ... Should: The pool behind each: Berserking 30 mods, Marksman 28, Decay 23, Soul 21, Chronomancy 17, Destruction 7, plus 68 minion and 67 caster ring mods for the Genesis Tree
   Fix: ui scripts/copy-catalog.mjs:4880-4886: add these pools as extra toggled sources on the matching /modifiers pages, using the rune's slot plus Expedition2WarpingRuneStatToTag for the tag, and genesis_tree_* for birthed items. Then link to them from the six rune pages. The owner decides whether and where to list them.
 - **zero-value-stat-lines** (24, small) **FIXED** Stats with value 0 are printed as lines ("0% increased", "+0 ... allowed", "Adds 0 to 0"). /modifiers/breach-tablet
@@ -279,10 +282,10 @@ Not covered: Spawn weights are not shown on the site, so the \"appears more/less
 - **quests-bonuses-act-7** (3, small) **FIXED** Permanent bonuses list a removed 'Act 7' boss and undercount the skill books. /quests/bonuses
   Shows: 'Act 7 - Book of Specialisation from Akthi and Anundr'; totals '+20 Passive Skill Points, +20 Weapon Set Passive Skill Points'. The Act 5 book has no quest link, and the quests ... Should: The book under Act 5, linked to Pleasure and Pain, and the other Act 5 book linked to Dear Veronica. The campaign total should be at least +22 / +22. It is +24 / +24 if the second ...
   Fix: ext dat-export/resolve-quest-bonuses.ts:213: do not take an act from a pin whose act is not in Acts; prefer the quest's act or the item folder. Lines 119-149 (questFor): also match the item's QuestFlagUsed, not only the QuestStaticRewards flag. itemFor already returns the Act5 item. Whether the last book counts toward the campaign total (line 339) is a small owner choice.
-- **act-7-quests** (4, small) **OPEN, waits for ritual-quests-placeholder (same quests)** Three quests of the removed Interludes shown as 'Act 7', linking to a page that does not exist. /quests/shadow-over-ogham
+- **act-7-quests** (4, small) **FIXED (with ritual-quests-placeholder)** Three quests of the removed Interludes shown as 'Act 7', linking to a page that does not exist. /quests/shadow-over-ogham
   Shows: Shadow Over Ogham, Sands of Ruin and Death in the Ranges with the label 'Act 7' and a link to /campaign/act/7 (404). They are also listed on /quests. Should: Not listed: the Interludes were removed in 1.0.0 and the game has no Act 7.
   Fix: ui scripts/copy-catalog.mjs:5039: also hide a quest whose act is missing from areaFile.acts, at the filters on lines 5995 and 6063. Dropping the RitualGroupLeague rows in resolve-quests.ts (see ritual-quests-placeholder) would remove these three as well.
-- **ritual-quests-placeholder** (11, needs owner decision) **OPEN (owner)** Ritual quests print {0} instead of the area names. /quests/grim-portents
+- **ritual-quests-placeholder** (11) **FIXED (owner approved)** Ritual quests print {0} instead of the area names. /quests/grim-portents
   Shows: 'Complete Rituals in these areas:{0}.' and 'Complete Rituals in {0}' Should: The areas of each quest, e.g. for Grim Portents the areas G1_2, G1_3, G1_4 and G1_6.
   Fix: ext dat-export/resolve-quests.ts:48 (live filter): drop ids /^RitualGroupLeague/, which also settles act-7-quests. Alternative: fill {0} at lines 112 and 119 from the order-0 FlagsPresent area names. Owner decides whether ended-league quests stay listed.
 - **skill-book-quests** (7, small) **FIXED** Internal quest rows for removed Books of Knowledge shown as Endgame quests. /quests/breach-atlas-skill-books
