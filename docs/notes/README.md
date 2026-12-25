@@ -64,6 +64,7 @@ index lines go stale.
 
 ## Infra / tooling
 - [Untapped data survey 2026-09-23](untapped-data-survey-2026-09-23.md) — ⭐ unused tables/.csd/.ot at 0.5.5c with a ranked list; most of it since SHIPPED, plus the reproducible re-extraction method
+- [Untapped data survey 2026-12-24](untapped-data-survey-2026-12-24.md): ⭐ the 1.0 re-survey (new tables + all 695 unread columns). BUILT from it: the game's real support rule on skill pages, map monster rosters, lineage flavour text. Unbuilt: Conquerors, Prospero's Coin, combination supports
 - [Link survey 2026-12-09](link-survey-2026-12-09.md) — unparsed tables/.csd that point at shipped data: 3 fixed (tree choice text, sceptre Spirit, Undying Hate pools), 5 open; a variant `.csd` is FALLBACK wording only
 - [Extraction code audit](extraction-code-audit.md) — 2026-09-05 review AND refactor of dat-export, all pushed; provenance recorded at extraction, `read()` ENOENT gate, `loadConfig()`/`ROOT` everywhere
 - [copy-catalog review](copy-catalog-review.md) — ✅ ALL 13 findings BUILT, don't re-propose. Survives: **hash public/data before/after every change**, the only test this script has

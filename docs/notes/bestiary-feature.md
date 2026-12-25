@@ -55,3 +55,14 @@ Non-obvious facts worth keeping:
 - Variant labels (`variant-labels.ts`) are what differs between the ids, cut at word boundaries. They used to be cut
   at the first differing letter ("inter", "ummoned").
 - A skill name that ends in `: {0}` takes its value at runtime, so the ending is removed.
+
+## 2026-12-24: map rosters
+
+- An Atlas map names its own monster packs in `EndgameMaps.MonsterPacks`. Those packs' own `WorldAreas` point at the endgame
+  town, so the pack walk could not place them and map pages listed only the boss. 135 map pages gained monsters.
+- ⚠️ These maps are joined AFTER the representative variety and the typical level are picked. Both feed the changelog, and
+  older snapshots have no such column, so counting maps there would show re-picked monsters as game changes.
+- `resolve-monsters.ts` reads `EndgameMaps` only if the file is there: the five 0.4.0 snapshots cannot read that table, and a
+  plain `read()` would stop their re-resolve. A live run without it still stops, in `resolve-areas.ts`.
+- The page shows the SELECTED variant's areas, so about 1 in 8 map rows appears only after switching variant. That is the
+  old design for campaign areas too, and every row is reachable. Three hideout maps have rosters but no page.

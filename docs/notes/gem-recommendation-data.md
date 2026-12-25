@@ -14,7 +14,8 @@ and the tier-grouping lesson.
 
 - **`SkillGemSupports`** (410 rows) — an ORDERED list of recommended supports per skill, the game's own
   "supports for this skill". Extracted via `resolve-skills.ts`, synced, and rendered as the tiered
-  "Recommended supports" table on `/skills/:skillId` (plus a tag-matched "Other applicable supports").
+  "Recommended supports" table on `/skills/:skillId` (plus "Other applicable supports", which since 2026-12-24 follows
+  the game's own type rule instead of tags: [untapped-data-survey-2026-12-24](untapped-data-survey-2026-12-24.md) item 1).
 - **`GrantedEffectsPerLevel.CostMultiplier`** (120 = +20% more cost) → support `gem.costMultiplier`.
 - **`SupportGems.Family`** → the `/supports` family FILTER (134 families).
 

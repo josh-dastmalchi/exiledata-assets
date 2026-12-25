@@ -8,6 +8,18 @@ updated: 2026-12-24
 
 Read this first, then the per-feature memories for detail.
 
+## ✅ 2026-12-24: support rule, map monsters, lineage flavour text SHIPPED (ext 69a7230, ui 2c15b3f)
+Picked by the user from [untapped-data-survey-2026-12-24](untapped-data-survey-2026-12-24.md). No assets change, no URL added or removed.
+- **Skill pages:** "Other applicable supports" follows the game's own rule (ext `support-rules.ts`) instead of shared tags.
+- **Map pages** list their regular monsters and monster pages list those maps: [bestiary-feature](bestiary-feature.md), last section.
+- **Lineage supports** show their flavour text.
+- Four extracted tables gained columns (`GrantedEffects`, `ActiveSkills`, `SupportGems`, `EndgameMaps`). They were extracted from the live
+  install to scratch, and the other 191 tables came out byte-identical, so only these four were replaced and the build stamp
+  stays 27639729. Archived patches lack the columns; no changelog section reads them.
+- **Open, needs evidence (asked 2026-12-24, the user does not know either, so do not ask again):** can Karui Warrior or Count's
+  Guard be raised as spectres (the game flags 123 of our spectres as not); which unique sword "Can be Tempered in Soulflames".
+  Nothing on the site changes until an in-game check or another source settles it.
+
 ## ✅ 2026-12-24: 1.0 reveals RETIRED, patch history cleaned, 1.0.1 Hotfix 4 notes (ext 1919f93, ui bccb715)
 - **Hotfix 4** (post 25389): notes only. The install moved to build 27643583, but `patch:status` finds the data depot unchanged
   since 1.0.1.3, so no extract and no label.
