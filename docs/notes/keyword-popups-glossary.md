@@ -111,7 +111,7 @@ Earlier Phase-2 alt (not taken): `KeywordPopupItemReference` example-item embeds
 - **Nav → dropdown groups** (`browse-shell.html/.ts`): the flat top-row became 5 menus — Items (Uniques&Bases, Modifiers), Skills (Skills, Passives), Bestiary (link), Guide (Glossary, Buffs & Ailments), Tools (Market, Filter, Changes). `navMenus` model + `openMenu`/`entryActive`/`menuActive`; removed the old flat `#sectionNav` template + `RouterLinkActive`/`NgTemplateOutlet` imports. The old "Guide" link is relabeled **"Glossary"**.
 - **Buff status-icon art** (added same session): `BuffDefinitions.BuffVisual → BuffVisuals.BuffDDSFile` (icons under `Art/2DArt/{BuffIcons,SkillIcons}/*.dds`). Added `BuffVisual` + the `BuffVisuals` table (Id, BuffDDSFile) to config; resolver emits `art` = `normalizeArtPath(BuffDDSFile,{lowercase})`. **~91% coverage (773/846 shipped buffs); ALL icon-bearing buffs' webp were ALREADY vendored in exiledata-assets (630 bufficons + 900 skillicons) — ZERO extraction needed.** `/buffs` renders each term with `ArtThumb` (◆ fallback for the ~9% without). Schema + `keyword.models.ts` gained optional `art`.
 - Icons render at **native 64px** (h-16 w-16). **`BuffVisual` gotcha:** it's a NULL-DEFAULT — ~40% of BuffDefinitions rows store `0`, which collides with `BuffVisuals` row 0 = the `invisible` (empty-icon) visual, so `0` does NOT mean icon-less. Fix: when a buff's BuffVisual icon is empty, fall back to the **same-named ActiveSkill's `Icon_DDSFile`** (DisplayedName match; e.g. "Into the Breach" → `into_the_breach` → `monkbreachwalk`). Recovered +31 icons → **804/842 buffs have art (95.5%)**; all 804 paths verified against vendored webp (0 broken). Remaining ~38 art-less are genuine engine/aura states (Players Increased, Grace Period, Cutscene in Progress). Buff filter drops HIGH-CONFIDENCE dev junk only: `isPlaceholderName` + any leading-`[` name + `[DNT|UNUSED` marker in NAME or DESCRIPTION (a real `[TargetId|Label]` link never starts DNT/UNUSED) + rename/describe/drop-test + raw CamelCase-Id names. Applied to keyword source too.
-- **PoE1-pollution policy (user directive):** `BuffDefinitions` is a shared PoE1/PoE2 table riddled with PoE1 leftovers (e.g. all "* Flask" utility-flask buffs — Stibnite/Granite/etc. — which PoE2 doesn't have; PoE1 uniques/skills scattered across Buffs/Stances/League). There is **NO high-confidence programmatic PoE1-vs-PoE2 signal** (art + structure identical to live content; category doesn't separate them). Per user: **only filter what we can determine is not-in-PoE2 with HIGH confidence (i.e. dev markers) — otherwise leave it.** Do NOT build speculative PoE1 filters; a curated denylist (user as domain expert) or a live-content reference-gate are the only reliable routes, deferred. Final counts: **762 keyword + 842 buff.**
+- **PoE1-pollution policy (user directive; SUPERSEDED 2026-12-24, there IS a signal, see the last section):** `BuffDefinitions` is a shared PoE1/PoE2 table riddled with PoE1 leftovers (e.g. all "* Flask" utility-flask buffs — Stibnite/Granite/etc. — which PoE2 doesn't have; PoE1 uniques/skills scattered across Buffs/Stances/League). There is **NO high-confidence programmatic PoE1-vs-PoE2 signal** (art + structure identical to live content; category doesn't separate them). Per user: **only filter what we can determine is not-in-PoE2 with HIGH confidence (i.e. dev markers) — otherwise leave it.** Do NOT build speculative PoE1 filters; a curated denylist (user as domain expert) or a live-content reference-gate are the only reliable routes, deferred. Final counts: **762 keyword + 842 buff.**
 - **SHIPPED 2026-07-21** — exiledata-ui `97407af` (pushed to main → CF Workers Builds deploy) + exiledata-extraction `4230ddd`. Build exit 0, /buffs prerenders with real content + native buff icons, 0 DNT/placeholder junk. (Was not eyeballed in a browser before ship, per user "ship it".)
 - Update 2026-12-11: the nav is no longer in `browse-shell`; it is `NAV_MENUS` in `ui/site-nav.ts`, and the
   groups are now Items / Skills / Character / Content / Reference / Tools (Glossary and Buffs & Ailments
@@ -157,4 +157,25 @@ See [exiledata-ui-data-tiers](exiledata-ui-data-tiers.md), [exiledata-extraction
 
 `resolve-keywords.ts` drops buffs whose id ends in `test` or contains `cheat`, and those whose text is only a raw
 stat id. Names can carry link markup too: `stripLinks` runs on the name, but the placeholder test reads the raw name.
-The game files most skill and item buffs under category 18, which /buffs calls Immunities: only 8 of its ~200 are.
+The game files most skill and item buffs under category 18, which /buffs calls Immunities: only 8 of its ~120 are.
+
+## 2026-12-24: PoE1 leftovers are off /buffs (938 -> 593 entries)
+
+The owner asked for the clean-up. ext `poe1-buffs.ts` holds the named list and the reasoning; `resolve-keywords.ts` applies it.
+
+- **The signal the 2026-07 note said did not exist: row order.** `BuffDefinitions` is in the order GGG added rows. PoE1's come
+  first, up to `ancestral_trial_destroy_totem` (3.22); PoE2's own follow. A row after that one is never a leftover. A row before it
+  MAY be: PoE2 reuses many (Ignited, charges, Grace Period), so each name was checked against all resolved data and the notes.
+- **Second signal: missing effect files.** `BuffVisuals.EPKFiles*` names files; for 45 entries the client has none of them. 42 were
+  leftovers, but Berserk and Cold Thorns are live, so it supports a removal and never decides one.
+- **`Invisible` plus no icon = the game never shows the buff.** Those are dropped by rule. `Invisible` alone proves nothing.
+- **Same-name buffs showed the wrong text.** The page kept the shortest id, which is PoE1's row: Freezing Shrine said "Ice Novas happen
+  around you", Arctic Armour "Consumes Mana". Shrines now use PoE2's rows only (exactly the set in GGG's `Shrines` table), and a
+  buff the game shows beats a hidden one of the same name (the three Covenants).
+- **Traps while checking:** a PoE1-sounding name can be live (Viper Strike is a gem, the Goddess of Justice is an Act 4 place,
+  `LeagueHellscape` monsters are in PoE2). `affixes.json`, `base-items.json` and the gem tutorial texts in `skills.json` hold PoE1
+  leftovers themselves, so a mention there is no proof of life.
+- **Left on purpose:** about 140 copied rows nothing in our data mentions but that could be a PoE2 monster or ground effect (Tarred
+  Ground, Proximity Shield, Covered in Spiders). Add a name to the list only when its PoE1 source is known.
+- `poe1-buffs.test.ts` fails when a listed name turns up as a gem or unique, i.e. when GGG brings it back.
+- `/buffs/links` is gone (all five were PoE1's) and 301s to `/buffs`. copy-catalog warns if a buff category has no section.

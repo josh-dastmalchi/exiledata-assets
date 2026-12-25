@@ -115,7 +115,7 @@ index lines go stale.
 - [Currency arbitrage feature](currency-arbitrage-feature.md) — /market Cross-Currency Flips from GGG's CX feed (was poe2scout SnapshotPairs)
 - [Filter generator feature](filter-generator-feature.md) — /filter: Density knob + AreaLevel-adaptive gear/gold
 - [Hover tooltips](hover-tooltips-feature.md) — per-entity `tips/` tier; ONE delegated listener
-- [KeywordPopups glossary](keyword-popups-glossary.md) — /guide + /buffs; per-section `keywords/` slices (keywords.json RETIRED 2026-12-11), keyword-tips.json for app-wide tooltips
+- [KeywordPopups glossary](keyword-popups-glossary.md) — /guide + /buffs; how to tell a PoE1 leftover buff (row order); per-section `keywords/` slices (keywords.json RETIRED 2026-12-11), keyword-tips.json for app-wide tooltips
 - [Skills page revamp](skills-page-revamp.md) — /skills + /spirit + /supports dense tables + hub
 - [Equipment page revamp](equipment-page-revamp.md) — 2026-07-13 revamp, mostly superseded; keeps the named-Tailwind-breakpoint finding + UniqueRow model
 - [Quest permanent bonuses](quest-permanent-bonuses.md) — /quests/bonuses from QuestStaticRewards; #1/#7 = passive/weapon-set points; placement routes + user-confirmed retirements

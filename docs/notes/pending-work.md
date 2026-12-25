@@ -29,12 +29,15 @@ Read this first, then the per-feature memories for detail.
 - **Art for the 20 uniques with no stash tab row**, plus Grand Spectrum's Emerald and Sapphire: 22 new webps (assets 454d23c, ext 586c86f, ui 10380c4). How they are matched:
   [uniques-feature](uniques-feature.md). Only The Dancing Dervish is left on base art (GGG has none for it).
 - **Art is complete as far as the game goes (checked over the whole built site at 1.0.1.3), so do not go looking again before a patch.**
-  The only placeholders are 40 entries on `/buffs`, whose BuffVisuals row has no icon file; several are PoE1 leftovers by id
-  (`delve_immunity`, `heist_death_rune_*`, `cerberus_warcry_ally_buff`, `atlas_orion_immunity`), so removing them is the better fix. Skill
+  The 40 placeholders that were left, all on `/buffs`, are gone with the clean-up below. Skill
   posters 97 of 97 and tutorial videos 235 of 235; the 73 cuttable skills without a video have none in the install.
 - **Unused art that would need a page first:** ~255 troop portraits of the Conquerors league, by faction
   (`art/textures/interface/2d/2dart/uiimages/ingame/conquerors/portraits/<faction>/4k`), and NPC portraits per act
   (`.../npcwindow/portraits/poe2/act <n>`). The site has no Conquerors mechanic page, only its currency section.
+
+## ✅ 2026-12-24: /buffs cleaned of PoE1 leftovers, 938 -> 593 entries
+Named list in ext `poe1-buffs.ts`, and how to tell a leftover: [keyword-popups-glossary](keyword-popups-glossary.md), last section.
+Also fixes nine texts: five were PoE1's wording, four came from a hidden row of the same name. `/buffs/links` 301s to `/buffs`. No assets change.
 
 ## ✅ 2026-12-24: accuracy audit DONE, 84 of 90 problems FIXED and PUSHED (ext `f554855`, ui `912ad25`); 6 wait for the owner
 Full list, each entry marked: [accuracy-audit-2026-12-24](accuracy-audit-2026-12-24.md). No assets change. Sitemap 7895 -> 7869:
@@ -45,7 +48,7 @@ Full list, each entry marked: [accuracy-audit-2026-12-24](accuracy-audit-2026-12
 - **Open, facts only the owner may know:** does a lineage support also show "Level 65" in game; Ancestral Cry's "next 0" line (gone
   now); where
   `G5_6_7_FishCaught` (+1 passive point) comes from; is the campaign passive total +22; rename the /buffs/immunities heading (8 of
-  ~200 are immunities)?
+  ~120 are immunities)?
 - **Known gaps, not in the audit:** skill hubs of skills only a base grants have an empty Source list (Chaos Bolt); "Requires Any
   ArmouredShield / ThrownShield" on five shield skills; `base-items.schema.json` lacks 36 older fields (nothing validates it);
   `/sekhemas/merchant` prints "Restore {0} of your Honour" twice; the per-level table of 33 gems starts with a "0% increased" row (left on purpose, it keeps level 1);
