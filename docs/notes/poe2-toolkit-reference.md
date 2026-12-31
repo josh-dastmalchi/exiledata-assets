@@ -81,9 +81,9 @@ from `raw.edges`, no ascendancy flavour on `AscendancyDef`.
 **2026-12-31 sweep (origin/main `ffb4635f`, unified 6.0.0):** tree-core **6.0.0** + tree-scene **6.0.0** TAKEN in
 the UI (geometry moved to `@poe2-toolkit/tree-scene`; fixes 19 `hideConnection` lines, `migrateVariantChoices` wired
 in `share-link.ts`). In `packages/poe2-ggpk/src/image`, `bc7.ts` is unchanged; `dds.ts` added `straightAlpha()` to
-un-premultiply alpha (not yet ported to our vendored `dat-export/dds.ts`, needs a visual check before taking). Still
-NOT fixed upstream: `overridePairs` targets dropped, arcs read only from `raw.edges`, no ascendancy flavour on
-`AscendancyDef`.
+un-premultiply alpha (verified on 9 live 1.0.1.3 textures: `rgb > a` = 0.0% across both `2DItems` RGBA8 and BC7 UI
+art; ported into `dat-export/dds.ts` for both `decodeDds` and `readRgba`). Still NOT fixed upstream: `overridePairs`
+targets dropped, arcs read only from `raw.edges`, no ascendancy flavour on `AscendancyDef`.
 
 **BC decoder porting verdict (2026-07): DONE — vendored, ImageMagick dropped entirely.** Supersedes
 the earlier "keep ImageMagick" call. We vendored the toolkit's `image/bc7.ts` + `decodeDds` verbatim
