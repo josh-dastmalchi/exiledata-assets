@@ -39,7 +39,7 @@ index lines go stale.
 
 ## Working rules / prefs
 - [Hold pushes until asked](hold-pushes-until-asked.md) — don't commit/push each change while iterating; a push to ui main deploys live. Once pushed, don't watch the deploy
-- [App-side upstream fixes](app-side-upstream-fixes.md) — ⭐ fix upstream gaps (GGG export, tree-core) in OUR code, list each one, re-check at every update; the live list. 2026-12-14 walk at tree-core 3.6.0: all four tree workarounds still needed
+- [App-side upstream fixes](app-side-upstream-fixes.md) — ⭐ fix upstream gaps (GGG export, tree-core) in OUR code, list each one, re-check at every update; the live list. 2026-12-31 walk at tree-core 3.8.1: all four tree workarounds still needed
 - [Stage by file, not wholesale](stage-by-file-not-wholesale.md) — one file can hold two unrelated changes; re-verify after commit hooks reformat
 - [Bash permission friction](bash-permission-friction.md) — Read/Glob/Grep not cat/ls/grep; keep Bash bare to hit the allowlist
 - [Grep is blind to NUL files](grep-blind-to-nul-files.md) — ripgrep SILENTLY skips a file containing a NUL byte, so "no matches" is NOT proof of absence
@@ -70,7 +70,7 @@ index lines go stale.
 - [copy-catalog review](copy-catalog-review.md) — ✅ ALL 13 findings BUILT, don't re-propose. Survives: **hash public/data before/after every change**, the only test this script has
 - [Worker review](worker-review.md) — 2026-09-05, 13 findings: most BUILT; still open: #8 (no route/SQL/Workflow tests), #9 (no cron status surface)
 - [UI layout measurement](ui-layout-measurement.md) — playwright-core IS installed; drive the dev server to MEASURE rather than estimate. Never `waitUntil: networkidle`
-- [Dependency upgrade policy](dependency-upgrade-policy.md) — what's HELD and why; `npm update` only; pixi is the one shipped lib no test covers; tarball-diff load-bearing libs (2026-12-13: tree-core 3.5.1, pathofexile-dat 16.1.1)
+- [Dependency upgrade policy](dependency-upgrade-policy.md) — what's HELD and why; `npm update` only; pixi is the one shipped lib no test covers; tarball-diff load-bearing libs (2026-12-31: tree-core 3.8.1, pathofexile-dat 16.1.1)
 - [Lint/format tooling speed](lint-format-tooling-speed.md) — ⛔ oxc/oxlint/oxfmt REJECTED; ⚠️ never `npx prettier <abs path>` from another repo's cwd
 - [Build heap OOM](local-build-heap-oom.md) — ⚠️ 2026-12-08 prod deploys failed (OOM): reveals.json inlined into 2763 pages. Fixed via reveals-meta.json; verify-build now gates prerender size. 2026-12-11: uniques + skill-hub supports sliced; the page-weight audit's open items + "Inter is already subset" live here
 - [CI gaps & deploy gates](ci-gaps-and-deploy-gates.md) — no hosted CI; `.husky/pre-push` runs the full `npm run check`; Workers Builds runs only `npm run build` + the postbuild guard
@@ -88,7 +88,7 @@ index lines go stale.
 - [Exiledata extraction tooling](exiledata-extraction-tooling.md) — run npm/node bare (node v24), EBUSY tables/ lock, schema validFor:2
 - [Exiledata UI data tiers](exiledata-ui-data-tiers.md) — index + per-route slices (full tier removed; `search.json` is the cross-cutting one); `loadOnce`/TransferState; hand-maintained routes
 - [Dataset-backed page recipe](dataset-backed-page-recipe.md) — 5-touchpoint recipe for a new self-contained page; bestiary is the template
-- [poe2-toolkit reference](poe2-toolkit-reference.md) — sibling repo; BC7/DDS decoder now VENDORED; UI on tree-core 3.1.1
+- [poe2-toolkit reference](poe2-toolkit-reference.md) — sibling repo; BC7/DDS decoder now VENDORED; UI on tree-core 3.8.1
 - [PathOfBuilding-PoE2 reference](pathofbuilding-poe2-reference.md) — parseable unique→mods source; don't copy their text-first model
 - [exile2exile reference](exile2exile-reference.md) — competitor by the same author; build planner is the feature we lack. 2026-12-14: how they use tree-core (extractor-only source, per-patch trees + build migration, attribute picks)
 - [UI texture padding](ui-texture-padding.md) — ⚠️ since 0.5.5f UI textures carry +8px padding; crop to `art/uiimages1.txt` rects (extractors do now)

@@ -1,7 +1,7 @@
 ---
 description: "User rule 2026-12-11: fix gaps in upstream sources (GGG's tree export, tree-core) in OUR code, record each workaround here, and look for the real fix at every update. Lists the live workarounds."
 type: feedback
-updated: 2026-12-14
+updated: 2026-12-31
 ---
 
 # Fix upstream gaps in our code; re-check them at each update
@@ -91,6 +91,15 @@ Probed by normalizing the vendored 1.0 `tree-data.json` with 3.6.0 (a throwaway 
   Swapping sources (sprites, CDN layout, the stale-preview question) is its own decision; not taken.
 - Opportunity, not built: 3.6.0's `statsMarkup` (4580 nodes) keeps `[Spell]`-style keyword links, so tree tooltips
   could open KeywordPopups.
+
+## Walk of 2026-12-31 (GGG export `1a72b08` 1.0.1; tree-core 3.8.1 TAKEN, poe2-toolkit origin `ffb4635f` / 6.0.0)
+
+- edges rebuild, `replaces` synthesis, `withOverrideNodes`, `ascendancyFlavour`: ALL STILL NEEDED (checked through
+  `origin/main` 6.0.0 as well; `normalizeGggTree` still reads arcs from `raw.edges` and only keeps attribute/variant
+  entries from `skillOverrides`).
+- `variant-choices.ts`: unchanged; `3.7.0`'s `migrateVariantChoices` is now wired in `share-link.ts` for pre-1.0.1
+  Path Seeker links.
+- Fixed upstream in 3.8.0: `TreeNode.hideConnection` drops 19 stray connection lines in `buildScene`.
 
 Related: [poe2-toolkit-reference](poe2-toolkit-reference.md), [tree-core-upstream](tree-core-upstream.md),
 [poe2-1-0-launch-prep](poe2-1-0-launch-prep.md).

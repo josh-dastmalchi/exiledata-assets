@@ -1,7 +1,7 @@
 ---
 description: "What's deliberately HELD back in the three repos and why (typescript ~6.0 blocked by Angular's peer range; @types/node ^24 in dat-export), the npm-audit finding that must NOT be 'fixed', and the tarball-diff method that catches a minor bump silently moving behaviour."
 type: reference
-updated: 2026-12-14
+updated: 2026-12-31
 ---
 
 # Dependency upgrade policy
@@ -151,6 +151,14 @@ per its CHANGELOG (`nameMarkup`/`statsMarkup`, variant-pick `flavourText`, expor
 type (`classifyNode` takes `NodeKindFlags`), so no geometry moved and no screenshot was needed. Visible effect:
 jewel sockets lose their raw `[Jewel]` brackets. UI `check` green. Workaround walk in
 [app-side-upstream-fixes](app-side-upstream-fixes.md).
+
+**tree-core 3.6.0 -> 3.8.1 TAKEN (2026-12-31, lockfile only, `npm update @poe2-toolkit/tree-core`):** additive
+per its CHANGELOG (`migrateVariantChoices` in 3.7.0, `TreeNode.hideConnection` + `statIds` + `equipmentOptions` in
+3.8.0, README in 3.8.1). Visible effect: `buildScene` drops 19 stray connection lines to `hideConnection` nodes
+(Smith of Kitava notables, Duelist weapon masteries), verified on our 1.0.1 `tree-data.json`. UI `check` green
+(146 UI + 147 worker + script tests); `/passives/tree` and `/atlas/tree` visually verified in Chrome (0 errors).
+Majors `4.0.0 -> 6.0.0` (splits geometry into `@poe2-toolkit/tree-scene`, plus `tree-extractor`-backed features)
+deferred for now. Workaround walk in [app-side-upstream-fixes](app-side-upstream-fixes.md).
 
 ⚠️ **Don't verify a WebGL canvas with `gl.readPixels`.** Pixi renders without `preserveDrawingBuffer`,
 so reading the default framebuffer after the frame is presented returns a blank buffer — my probe
