@@ -152,13 +152,13 @@ type (`classifyNode` takes `NodeKindFlags`), so no geometry moved and no screens
 jewel sockets lose their raw `[Jewel]` brackets. UI `check` green. Workaround walk in
 [app-side-upstream-fixes](app-side-upstream-fixes.md).
 
-**tree-core 3.6.0 -> 3.8.1 TAKEN (2026-12-31, lockfile only, `npm update @poe2-toolkit/tree-core`):** additive
-per its CHANGELOG (`migrateVariantChoices` in 3.7.0, `TreeNode.hideConnection` + `statIds` + `equipmentOptions` in
-3.8.0, README in 3.8.1). Visible effect: `buildScene` drops 19 stray connection lines to `hideConnection` nodes
-(Smith of Kitava notables, Duelist weapon masteries), verified on our 1.0.1 `tree-data.json`. UI `check` green
-(146 UI + 147 worker + script tests); `/passives/tree` and `/atlas/tree` visually verified in Chrome (0 errors).
-Majors `4.0.0 -> 6.0.0` (splits geometry into `@poe2-toolkit/tree-scene`, plus `tree-extractor`-backed features)
-deferred for now. Workaround walk in [app-side-upstream-fixes](app-side-upstream-fixes.md).
+**tree-core 3.6.0 -> 3.8.1 -> 6.0.0 + tree-scene 6.0.0 TAKEN (2026-12-31):** first stepped to `3.8.1` (lockfile
+only; `hideConnection` drops 19 stray lines, `migrateVariantChoices` wired in `share-link.ts`), then moved to
+`6.0.0` + `@poe2-toolkit/tree-scene@6.0.0`. `4.0.0` split geometry (`buildScene`, `Scene`, `SpriteManifest`,
+`Viewport`, `WorldRect`, `nodeAt`, `screenToWorld`) into `tree-scene` (6 UI files updated); `5.x` and `6.0.0`
+had no breaking surface for us (`JewelInfo.baseType` and `grantedSkill` are unused). UI `check` green (147 UI +
+147 worker + script tests); `/passives/tree` and `/atlas/tree` visually verified in Chrome (0 errors). Workaround
+walk in [app-side-upstream-fixes](app-side-upstream-fixes.md).
 
 ⚠️ **Don't verify a WebGL canvas with `gl.readPixels`.** Pixi renders without `preserveDrawingBuffer`,
 so reading the default framebuffer after the frame is presented returns a blank buffer — my probe

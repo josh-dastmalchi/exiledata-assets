@@ -92,7 +92,7 @@ Probed by normalizing the vendored 1.0 `tree-data.json` with 3.6.0 (a throwaway 
 - Opportunity, not built: 3.6.0's `statsMarkup` (4580 nodes) keeps `[Spell]`-style keyword links, so tree tooltips
   could open KeywordPopups.
 
-## Walk of 2026-12-31 (GGG export `1a72b08` 1.0.1; tree-core 3.8.1 TAKEN, poe2-toolkit origin `ffb4635f` / 6.0.0)
+## Walk of 2026-12-31 (GGG export `1a72b08` 1.0.1; tree-core 6.0.0 + tree-scene 6.0.0 TAKEN, poe2-toolkit origin `ffb4635f`)
 
 - edges rebuild, `replaces` synthesis, `withOverrideNodes`, `ascendancyFlavour`: ALL STILL NEEDED (checked through
   `origin/main` 6.0.0 as well; `normalizeGggTree` still reads arcs from `raw.edges` and only keeps attribute/variant

@@ -78,12 +78,12 @@ dropped, arcs read only from `raw.edges`. ⚠️ The local clone had sat 176 com
 new tooltip-core/-extractor/-react family. Still NOT fixed upstream: `overridePairs` targets dropped, arcs read only
 from `raw.edges`, no ascendancy flavour on `AscendancyDef`.
 
-**2026-12-31 sweep (origin/main `ffb4635f`, unified 6.0.0):** tree-core **3.8.1** TAKEN in the UI (lockfile only;
-fixes 19 `hideConnection` lines, adds `migrateVariantChoices`). Deferred `4.0.0 -> 6.0.0` (splits geometry out into
-`@poe2-toolkit/tree-scene`, and 5.x/6.x features target `tree-extractor` data). In `packages/poe2-ggpk/src/image`,
-`bc7.ts` is unchanged; `dds.ts` added `straightAlpha()` to un-premultiply alpha (not yet ported to our vendored
-`dat-export/dds.ts`, needs a visual check before taking). Still NOT fixed upstream: `overridePairs` targets dropped,
-arcs read only from `raw.edges`, no ascendancy flavour on `AscendancyDef`.
+**2026-12-31 sweep (origin/main `ffb4635f`, unified 6.0.0):** tree-core **6.0.0** + tree-scene **6.0.0** TAKEN in
+the UI (geometry moved to `@poe2-toolkit/tree-scene`; fixes 19 `hideConnection` lines, `migrateVariantChoices` wired
+in `share-link.ts`). In `packages/poe2-ggpk/src/image`, `bc7.ts` is unchanged; `dds.ts` added `straightAlpha()` to
+un-premultiply alpha (not yet ported to our vendored `dat-export/dds.ts`, needs a visual check before taking). Still
+NOT fixed upstream: `overridePairs` targets dropped, arcs read only from `raw.edges`, no ascendancy flavour on
+`AscendancyDef`.
 
 **BC decoder porting verdict (2026-07): DONE — vendored, ImageMagick dropped entirely.** Supersedes
 the earlier "keep ImageMagick" call. We vendored the toolkit's `image/bc7.ts` + `decodeDds` verbatim
