@@ -1,7 +1,7 @@
 ---
 description: "PoE2 `.ot` object templates are a SECOND game-data source outside the dat tables — per-entity properties (corpse_usable, Stats immunities) with extends-inheritance, UTF-16LE, lowercase in the bundle path index"
 type: reference
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # .ot object templates
@@ -37,10 +37,9 @@ that appear in NO table — this is why five successive table/tag/enum sweeps fo
 second source for intrinsic immunities that nearly doubled defence coverage (44 → 94 monsters). Extracted
 by `dat-export/extract-monster-templates.ts` → `data/monster-templates.json`, run as
 `npm run extract:templates`. **It is NOT covered by the table catalog and must be re-run per patch**
-alongside `extract:tables`; the resolver warns and degrades to PoB if the file is missing.
-Update 2026-12-11: PoB is gone from resolve-monsters. A missing `monster-templates.json` now only warns
-(spectre membership, template defences and `ignoresAS` will be wrong) and stamps "TEMPLATES MISSING" in the
-summary line (`resolve-monsters.ts` ~L92-101, ~L927).
+alongside `extract:tables`. If `monster-templates.json` is missing, `resolve-monsters.ts` only warns and
+stamps "TEMPLATES MISSING" in its summary line: spectre membership, template defences and `ignoresAS` will
+be wrong, and there is no PoB fallback any more.
 
 **FULL TREE SURVEY DONE 2026-07-28 — the monster tree was the jackpot and the rest is mostly exhausted.**
 8,040 `.ot` files total, bucketed by tree with sampled section/key frequencies:

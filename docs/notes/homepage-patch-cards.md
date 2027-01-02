@@ -1,7 +1,7 @@
 ---
 description: "Homepage patch-panel summary cards + grouped lists with icons SHIPPED 2026-12-10 (vaal.tools-inspired); the user's wording decisions and the data sources. Nothing else from the homepage pass is recorded as open."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Homepage patch cards
@@ -37,13 +37,10 @@ the source breakdown the user vetoed. Rule: group only if >=12 entries and group
 Cost: homepage 203 -> 437 KB raw, 37 -> 49 KB gz (598 icon tags).
 
 **Why:** the panel was a wall of amber text links; cards show the patch's shape at a glance.
-**How to apply:** next session = "the rest of the homepage updates". Remaining from the vaal comparison:
-group the long lists by category (vaal groups skills by weapon family) and put icons on each link
-(wait for the 1.0 extraction: only 10/44 new skills and 2/7 new supports have art today). Known cost:
-homepage HTML 112 KB -> 203 KB (23 -> 37 KB gz), almost all the ~530 names in the collapsed Updated
-lists; capping them is the lever if size matters.
-Update 2026-12-11: both remaining items SHIPPED 2026-12-10 (ui `72d67f0`, the "Lists" paragraph above). Icons show only
-where art exists, so the missing ones arrive with the 1.0 extraction; the 0.5.5 roll-up's cards likewise wait for 1.0.0
-to be extracted. No other homepage item is recorded as open.
+**Follow-ups from the vaal comparison, both SHIPPED 2026-12-10** (ui `72d67f0`, the "Lists" paragraph
+above): the long lists grouped by category (vaal groups skills by weapon family) and icons on each link,
+shown only where art exists. No other homepage item is recorded as open. Known cost: homepage HTML
+112 KB -> 203 KB (23 -> 37 KB gz), almost all the ~530 names in the collapsed Updated lists; capping them
+is the lever if size matters.
 
 Related: [home-since-major-rollup](home-since-major-rollup.md), [reveals-feature](reveals-feature.md), [patch-notes-feature](patch-notes-feature.md), [no-site-disclaimers](no-site-disclaimers.md).

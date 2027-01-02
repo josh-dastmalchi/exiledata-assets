@@ -1,7 +1,7 @@
 ---
 description: "/atlas SHIPPED 2026-07-31 (assets e5936f2, ext 6d6a837, ui 23029b9): overview + 66 map-content types + the 181 endgame areas moved out of /campaign. ⭐ ATLAS v2 = /atlas/masters SHIPPED 2026-08-02 (ui c801f9e, ext 7f5427d, assets 9fe93be): 3 masters x 12 keystones with the game's own panel art (85 textures, 0 missing). The 4-rows-of-3 layout is DERIVED and triple-corroborated. Atlas* tables are saturated with PoE1 leftovers sitting in the SAME tables as live content. The dat files every map under a synthetic act 10."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Atlas feature
@@ -167,16 +167,14 @@ existing ones."* So **all back-compat redirects were deleted** — the five `/en
 `/crafting`, `/currency`, `granted-skills*`, the four legacy `items/*-gems`, and `campaign/act/10`. Only
 SECTION-LANDING redirects remain (`items`→`items/bow`, `campaign`→`campaign/act/1`, `uniques`,
 `passives`, `modifiers`) because the app itself navigates to those. Verified no in-app links to any
-removed path first. `public/_redirects` was untouched — everything in it is a functional CSR rewrite,
-not a legacy redirect. **Don't re-add redirects for moved URLs until the site has traffic worth keeping.**
-Update 2026-12-11: RETIRED by the user (*"we can do redirects, the site is live. before, it was just me."*). Moved
-URLs now get a 301 in `public/_redirects`; the ones deleted above are not being restored.
+removed path first. `public/_redirects` was untouched then: everything in it was a functional CSR rewrite.
 
-Update 2026-12-11: that point has since been reached for some URLs. `public/_redirects` now carries real
-301s: the four section-landing roots (ui `bc8097e`, 2026-12-10; Angular's meta-refresh stubs are deleted at
-postbuild), renamed notables (0.5.4/0.5.5 tree), the 74 notables the 1.0.0 tree removed or repurposed (to
-`/passives`), and the 8 unused map areas ([world-area-league-chances](world-area-league-chances.md)). The rule
-in practice: a URL that was live and indexed gets a 301 when it moves.
+**That no-redirects rule is retired** (user, 2026-12: *"we can do redirects, the site is live. before, it was
+just me."*). **A URL that was live and indexed gets a 301 in `public/_redirects` when it moves**; the ones
+deleted above are not being restored. The file now carries the four section-landing roots (ui `bc8097e`,
+2026-12-10; Angular's meta-refresh stubs are deleted at postbuild), renamed notables (0.5.4/0.5.5 tree), the
+74 notables the 1.0.0 tree removed or repurposed (to `/passives`), and the 8 unused map areas
+([world-area-league-chances](world-area-league-chances.md)).
 
 ## Files
 

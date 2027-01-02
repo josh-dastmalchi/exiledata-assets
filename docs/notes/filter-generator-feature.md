@@ -1,7 +1,7 @@
 ---
 description: "/filter loot-filter generator — single Density knob + price-free AreaLevel-adaptive gear/gold; client-side compile, filter-catalog.json artifact, collapsible level-aware previews"
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Filter generator feature
@@ -14,10 +14,9 @@ design in `docs/COMPOSITION.md` + `docs/DOMAIN.md` + `docs/USEFULNESS-PRIOR-ART.
 `densityThreshold`; Density = MarketValue ÷ footprint = `value ÷ size.cells`). Compiles the live
 valuation snapshot (`/api/valuation/snapshot`, currency + unique prices in exalted) into a downloadable
 `.filter`. **Client-side compile** (both catalog + snapshot are already in the browser) → text Blob
-download; no backend. Route is **CSR-only** (`RenderMode.Client` in `app.routes.server.ts`, like
-`/valuation`) since it needs the runtime snapshot. (Update 2026-12-11: no longer CSR-only. Since ui `19e2e5c`
-(2026-08-04) /filter prerenders its frame and skips the snapshot fetch on the server via `isPlatformBrowser`;
-see [nav-seo-crawlability](nav-seo-crawlability.md). Its nav entry now lives in `NAV_MENUS`, `ui/site-nav.ts`.)
+download; no backend. The route **prerenders its frame** and skips the snapshot fetch
+on the server via `isPlatformBrowser` (since ui `19e2e5c`, 2026-08-04; it was CSR-only before, see
+[nav-seo-crawlability](nav-seo-crawlability.md)). Its nav entry is in `NAV_MENUS`, `ui/site-nav.ts`.
 
 Files: `filter.model.ts` (Block/Style types + `.filter` serializer), `filter-compiler.ts` (pure
 `compileFilter(config, snapshot, catalog)` — framework-free, unit-tested in `filter-compiler.spec.ts`),
@@ -109,13 +108,13 @@ Four new categories, because a white/blue item can be worth keeping for reasons 
   `Show Rarity Rare, ItemLevel >= 82, UnidentifiedItemTier >= 3`; plain endgame Normal/Magic accessories → Hide.
 - **Model gained** `quality` / `sockets` / `corrupted` (True/False) / `itemLevelMin` (ItemLevel >=) /
   `areaLevelMin` (AreaLevel >=) conditions. Gear entries gained `cls`. Pure preview exports:
-  `chancePreview()` (always), `topCraftPreviewAt(gear, lvl)` (gated ≥ CRAFT_ILVL 82), `jewelleryPreviewAt(jewellery, lvl)`.
+  `topCraftPreviewAt(gear, lvl)` (gated ≥ CRAFT_ILVL 82), `jewelleryPreviewAt(jewellery, lvl)`; the chance preview is a
+  computed on `filter-page.ts` reading `result.preview.chance`.
   Previews render as sub-groups inside the Gear `<details>`. Grounded in NeverSink's Chancing/Exceptional/
   EconomyCraft/Jewellery sections (docs/filter-examples/). 19 vitest tests pass; build + lint clean.
-- Update 2026-12-11: chance bases changed the next day (ui `3aa58aa`). `CHANCE_BASES` is now `{ base, unique }`
-  pairs (membership still curated, ratified with the user) and each is surfaced only when its target unique's
-  live price clears the bar (`chanceBasesAt`). `chancePreview` is no longer a compiler export; it is a computed
-  on `filter-page.ts` reading `result.preview.chance`.
+- **Chance bases** (ui `3aa58aa`, the next day): `CHANCE_BASES` is `{ base, unique }` pairs (membership still
+  curated, ratified with the user), and each is surfaced only when its target unique's live price clears the bar
+  (`chanceBasesAt`).
 
 **DONE (2026-07-08): Runeforged/Runemastered modelled as linked crafts.** They are pre-baked BaseItemTypes
 that are CRAFTS of a droppable base (shared ItemVisualIdentity, rune effect baked as implicits), not

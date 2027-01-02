@@ -1,7 +1,7 @@
 ---
 description: "Historical unique-item mod retunes, derived by joining the trade crawl's unique->mod link to the archived dat's mod-value history. SHIPPED 2026-08-04. The core idea: the LINK is current-state only but the VALUES are historical, so the join gives 21 transitions of retune history with no crawl. Tier 3 (structural gains/losses, notes-sourced) deliberately skipped."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Unique retunes feature
@@ -29,12 +29,11 @@ So: read the retune out of the dat's own history, attribute it via today's link.
 
 ⚠️ **Trade history is UNRECOVERABLE.** Listings are live and league-scoped; there is no historical
 endpoint. The opposite of the dat, whose 21 transitions exist only because the patch CDN let us backfill
-~570 bundles. **Every patch not crawled is lost forever** — treat `archive:unique-mods` as a standing
-per-patch obligation, gated by the dat-based staleness check. Aligning crawls to patch boundaries would
-also kill the `modSpan` ambiguity below.
-Update 2026-12-11: NOT a per-patch obligation. User, 2026-08-26: *"we only need to crawl uniques when a
-patch lands that contains changes to uniques."* Run `staleness:unique-mods` and let it decide; after a
-crawl, `npm run crawl:post` regenerates the retunes (see [unique-crawl-pipeline](unique-crawl-pipeline.md)).
+~570 bundles. **A patch that changes uniques and is not crawled is lost forever.** It is not
+a per-patch obligation (user, 2026-08-26: *"we only need to crawl uniques when a patch lands that contains
+changes to uniques."*): run `staleness:unique-mods` and let it decide; after a crawl, `npm run crawl:post`
+regenerates the retunes (see [unique-crawl-pipeline](unique-crawl-pipeline.md)). Aligning crawls to patch
+boundaries would also kill the `modSpan` ambiguity below.
 
 ⚠️ **PoB cannot backfill it and would lie.** `PathOfBuilding-PoE2/src/Data/Uniques/*.lua` has 71 commits
 since 2025, so it looks like a history — but the log is dominated by PoB's own transcription fixes ("Fix

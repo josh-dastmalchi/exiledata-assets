@@ -1,7 +1,7 @@
 ---
 description: "Data-derived ascendancy patch history — geometry-free diff from Ascendancy/PassiveSkills dat; Ascendancies section of the /notes/:version data diff (was /changes) + per-ascendancy history + homepage"
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Ascendancy diff feature
@@ -11,12 +11,10 @@ straight from the client dat, NO passive-tree export needed. SHIPPED 2026-07-23 
 UI `d44e922` pushed to main → Cloudflare deploy; no assets change). Spans exiledata-extraction +
 exiledata-ui. See [patch-diff-feature](patch-diff-feature.md), [classes-guide-section](classes-guide-section.md), [home-since-major-rollup](home-since-major-rollup.md).
 
-**Recurring-run note:** `resolve:ascendancies-diff` is NOT yet in the `resolve` aggregate npm script;
-run it alongside `resolve:ascendancies` (before `snapshot`) each patch so future snapshots capture
-ascendancies.json. If the resolver logic changes, re-run the scratchpad `backfill-ascendancies.mjs`
-recipe (DAT_TABLES=<snap> DAT_OUT=<snap>/resolved per patches/<v>/) then `changelog` + `sync:ui`.
-Update 2026-12-11: no longer a manual step. `npm run resolve` is now `resolve-all.ts`, which includes
-`ascendancies-diff`. And `/changes` was retired 2026-08-04: the Ascendancies section now renders in the
+**Recurring-run note:** nothing manual. `npm run resolve` is `resolve-all.ts`, which includes
+`ascendancies-diff`, so every snapshot captures ascendancies.json. If the resolver logic changes,
+re-resolve each archived snapshot (DAT_TABLES=<snap> DAT_OUT=<snap>/resolved per patches/<v>/) then
+`changelog` + `sync:ui`. `/changes` was retired 2026-08-04: the Ascendancies section renders in the
 data-diff half of `/notes/:version`.
 
 FOLLOW-UP — DONE 2026-07-23 (tree-data slice; assets `cff2687` + Pages deploy, UI `030d016`): the

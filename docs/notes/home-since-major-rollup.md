@@ -1,7 +1,7 @@
 ---
 description: "Homepage league roll-up widget — how it aggregates the catalog diff, and the league-launch anchor. ⚠️ The X.Y.0 'major' rule was REPLACED 2026-09-04: a league is not a major version (0.5.5 Forbidden Rites)."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Home since-major roll-up
@@ -19,14 +19,13 @@ league (new mechanic, fresh economy, Expedition moved to core) shipped as a POIN
 rule would have kept the homepage advertising the PREVIOUS league and rolled up none of the new content.
 
 The anchor is now a curated **`LEAGUE_LAUNCHES`** map in copy-catalog (`0.5.0` Runes of Aldur, `0.5.5`
-Forbidden Rites), which supplies BOTH the anchor version and the league name — the old
+Forbidden Rites, `1.0.0` Conquerors of Wraeclast), which supplies BOTH the anchor version and the league name — the old
 `SINCE_MAJOR_OVERLAY` is now that same map. It falls back to the X.Y.0 heuristic with a console warning
-when the chain reaches no curated launch. **Adding an entry each league is the one manual step here.**
-Update 2026-12-11: forgetting it is no longer silent. Since ui `1ecc4e6` copy-catalog FAILS the build when the
-chain reaches a major (`X.Y` or `X.Y.0`) newer than every curated launch. As of today the map still holds
-only `0.5.0` and `0.5.5`, so 1.0 needs its entry (step in `exiledata-extraction/LEAGUE-LAUNCH.md`). The
-per-entry `sections` arrays are gone (ui `a1e4640`), and `since-major.json` is now written by the
-patch-cards block, see [homepage-patch-cards](homepage-patch-cards.md).
+when the chain reaches no curated launch. **Adding an entry each league is the one manual step here** (a step in
+`exiledata-extraction/LEAGUE-LAUNCH.md`), and forgetting it is not silent: since ui `1ecc4e6` copy-catalog
+FAILS the build when the chain reaches a major (`X.Y` or `X.Y.0`) newer than every curated launch. The
+per-entry `sections` arrays are gone (ui `a1e4640`), and `since-major.json` is written by the patch-cards
+block, see [homepage-patch-cards](homepage-patch-cards.md).
 Note the 0.5.0 name was also corrected: "Return of the Ancients" is the CONTENT-UPDATE name; the LEAGUE
 was **Runes of Aldur**, which is what this widget is about.
 

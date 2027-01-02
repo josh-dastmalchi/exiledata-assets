@@ -1,7 +1,7 @@
 ---
 description: "BREACH is SHIPPED (2026-08-02: assets fdbc2a2+af7030e, ext 4cd9de7, ui 2aaf0fc): /breach + breachstones/encounter/grafting + /breach/tree, the 248-node Genesis Tree (dat codename `Brequel`). The 365-vs-248 passive discrepancy is RESOLVED — 97 are CHOICE VARIANTS of template notables, not missing nodes. The Breachstone Womb is UNFINISHED (0 allocatable passives)."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Breach / Genesis tree
@@ -16,17 +16,16 @@ overlap with our 4,901-node `skilltree.json`).
 
 ## What shipped
 
-- **`/breach`** — MechanicShell + `BREACH_NAV` (Overview · Breachstones · Chayula Encounter · Grafting ·
+- **`/breach`** — `SectionShell` (`src/app/ui/`, ui `d4a4475`; first `MechanicShell`) + `BREACH_NAV` in
+  `ui/section-nav.ts` (Overview · Breachstones · Chayula Encounter · Grafting ·
   Genesis Tree↗). Overview = the 5 Wombs, **where the points come from**, and Breach's Atlas content.
 - **`/breach/breachstones`** — the 26 stones as a **lord × grade grid** (5 lords × 5 grades + 1 plain).
 - **`/breach/encounter`** — the 16 Chayula radial options, **split by `mapAdded`**.
 - **`/breach/grafting`** — the 7 crafting bases + the Graftblood curve (inline SVG + a milestone table),
   with an explicit "partly unreleased" note.
 - **`/breach/tree`** — the Genesis Tree through the same renderer as `/atlas/tree`. See
-  [atlas-tree-feature](atlas-tree-feature.md); the two pages are now thin wrappers over a shared `PsgTreePage`
-  (renamed `TreeShell`, `features/skill-tree/tree-shell.ts`, ui `2d88a0e`).
-  Update 2026-12-11: `MechanicShell` above is now `SectionShell` in `src/app/ui/` (ui `d4a4475`), with
-  `BREACH_NAV` in `ui/section-nav.ts`.
+  [atlas-tree-feature](atlas-tree-feature.md); the two pages are thin wrappers over the shared `TreeShell`
+  (`features/skill-tree/tree-shell.ts`; first `PsgTreePage`, renamed in ui `2d88a0e`).
 
 ## ⚠️ "Chayula Encounter" IS OUR PAGE TITLE AND IT IS AN INTERNAL CODENAME (found 2026-08-06, NOT FIXED)
 

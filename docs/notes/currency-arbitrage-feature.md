@@ -1,23 +1,23 @@
 ---
 description: "shipped currency best-value/arbitrage, now the Cross-Currency Flips board on /market (GGG CX feed since 2026-07-22); backbone-only due to data noise"
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Currency arbitrage feature
 
-> Update 2026-12-11, what this history no longer describes: the route is **`/market`** (renamed from
-> `/valuation` 2026-07-14) and the panel is `features/valuation/flips-board.ts` (`arbitrage-panel.ts` went in
-> ui `bd15379`; `features/exchange/` folded into `features/valuation/`). Since 0013 D1 stores **every public
-> league**, labelled, and `idx_cx_realm_time` (0008) was dropped in favour of the league-first PK, see
-> [currency-analytics-rollup](currency-analytics-rollup.md). Only `flips` is still precomputed into
-> `board_cache`; `pairs` builds live (ui `aa57caf`) and the UI does not call it. Every `/currency/*` route is
-> edge-cached via `serveCachedJson`.
+**Where it lives now:** the Cross-Currency Flips board on **`/market`**
+(`features/valuation/flips-board.ts`). D1 stores **every public league**, labelled, under a league-first PK
+(0013, which dropped `idx_cx_realm_time` from 0008; see
+[currency-analytics-rollup](currency-analytics-rollup.md)). Only `flips` is precomputed into `board_cache`;
+`pairs` builds live (ui `aa57caf`) and the UI does not call it. Every `/currency/*` route is edge-cached via
+`serveCachedJson`. The rest of this note is the build history, oldest first.
 
-Shipped (2026-07-05): currency arbitrage / best-value on the **valuation index** page (`/valuation`), NOT a
-separate page. The index now has the category sidebar (like the section pages) + an `<app-arbitrage-panel>`
-(exiledata-ui `features/exchange/arbitrage-panel.ts`) + the top-valuations table. The old `/exchange` route,
-nav link, and `arbitrage-overview.ts` were removed.
+First shipped 2026-07-05 on the **valuation index** page (then `/valuation`, renamed `/market` 2026-07-14),
+NOT as a separate page: the category sidebar (like the section pages) + an `<app-arbitrage-panel>`
+(`features/exchange/arbitrage-panel.ts`; replaced by `flips-board.ts` in ui `bd15379`, when
+`features/exchange/` folded into `features/valuation/`) + the top-valuations table. The old `/exchange`
+route, nav link, and `arbitrage-overview.ts` were removed.
 
 **Data source (SHIPPED 2026-07-22, commit ccb5431, deployed to prod):** GGG's **public** Currency Exchange CDN feed
 `https://web.poecdn.com/api/currency-exchange/poe2[/<hourId>]` (made public in PoE 3.29.0 — no OAuth),
@@ -43,7 +43,7 @@ COMPLETE archive (any past league's economy → analyzable later from R2), `Curr
 (`worker/src/currencyBackfillWorkflow.ts` + `backfillBatch` in currencyExchange.ts) walks the stream from
 genesis `CX_GENESIS=1733515200` (2024-12-06 EA launch; genesis hour empty, data begins ~Jan 2025) to now —
 **~14,239 hourly digests** across 4 successive challenge leagues (Dawn of the Hunt→Rise of the Abyssal→Fate of
-the Vaal→Runes of Aldur) + Standard/HC. **R2-archive only, no D1** (history lives in R2; D1 stays current-league).
+the Vaal→Runes of Aldur) + Standard/HC. **R2-archive only, no D1** (history lived in R2 and D1 stayed current-league until 0013).
 Durable + self-pacing: 60-hour batches as steps, `step.sleep('2s')` between (2-min cooldown on a persistent
 429; fetchHour honors Retry-After), resumes from `poller_state` id `cxapi-backfill` (stores next hour to
 fetch), every put skip-if-exists so re-runnable. Wrangler binding `CURRENCY_BACKFILL_WORKFLOW` (workflow name

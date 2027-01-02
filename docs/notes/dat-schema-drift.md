@@ -1,7 +1,7 @@
 ---
 description: "The community dat-schema is a MOVING TARGET that npm cannot track — the package ships only a URL + SCHEMA_VERSION, and the schema sits behind a mutable `latest` GitHub release. Use `npm run schema:check` / `schema:pull` (added 2026-07-29, ext ef382a0). ⚠️ 2026-09-05: overrides now REQUIRE `expectRowWidth` — the anchor check could not detect upstream catching up and silently double-inserted a column; and 'these values look like garbage' once cost us two real, populated columns."
 type: reference
-updated: 2026-12-13
+updated: 2027-01-01
 ---
 
 # Dat schema drift
@@ -70,12 +70,9 @@ schema row width before its ops — which is the one invariant that MUST move wh
 table; schema-patch throws when it mismatches, and throws when the field is absent so nobody can add an
 override without one.
 Full derivation method + the worked 0.5.5 example live in `schema-overrides.json`; short version in the
-catalog-extraction skill. Note this path is **steam-source only** (extract-tables-clip is), which also
-unlocks `resolve:it-tags` — run `archive:build` before flipping off `patch` mode so the CDN bundles still
-get mirrored to `DEPOT_ARCHIVE`.
-Update 2026-12-11: no longer steam-only. Since ext `42f7615` (2026-09-05) `extract-tables-clip` reads Steam
-OR the patch CDN through `bundle.ts` `openBundle`, and `npm run extract:tables` IS extract-tables-clip
-(then `archive:build`), so there is one extraction path.
+catalog-extraction skill. This path works from Steam OR the patch CDN: since ext
+`42f7615` (2026-09-05) `extract-tables-clip` reads either through `bundle.ts` `openBundle`, and
+`npm run extract:tables` IS extract-tables-clip (then `archive:build`), so there is one extraction path.
 
 **⚠️ THE TRAP THAT MAKES THIS DANGEROUS:** a misplaced-but-correctly-SIZED column still tiles the row
 exactly, so every width assert stays silent and the data is quietly wrong. Only `schema:verify`'s
@@ -126,19 +123,17 @@ ones rather than printing a raw stat id).
 
 ### Two schemas, and which one matters when
 
-- **NETWORK** (fetched from `SCHEMA_URL` at run time) — what `npm run extract:tables` uses by default, and
-  what `extract-tables-clip.ts` falls back to. **This is the one that must match the build.**
-- **VENDORED** `dat-export/_schema.min.json` — a pinned copy for reproducibility, used via `--schema=<path>`
-  or `DAT_SCHEMA_FILE`. `table-catalog.json`, `DATA-TABLES.md` and the era-schema recovery path are generated
-  from it, so when it drifts **those docs carry wrong column names while extraction stays correct.**
-- **`era-schemas/schema-0.1|0.2.min.json`** — pinned for historical builds; today's schema cannot read a 2024
-  build (rows were narrower, so current offsets walk off the end → hence clip-to-width).
+- **VENDORED** `dat-export/_schema.min.json` — the default since ext `04ded34` (2026-09-24, "Make
+  re-extraction reproducible"): `extract-tables-clip.ts` reads it unless given `--schema=<path>` or
+  `DAT_SCHEMA_FILE`, and the extract report records the schema path + sha256. **This is the one that must
+  match the build**; refresh it with `schema:pull`. `table-catalog.json`, `DATA-TABLES.md` and the
+  era-schema recovery path are generated from it too.
+- **NETWORK** (upstream `latest`, fetched from `SCHEMA_URL`) — an explicit `--schema-network` opt-in. It
+  was the default before that commit, which is how drift used to arrive unannounced.
+- **`era-schemas/schema-<0.1|0.2|0.3|0.4|0.5.5>.min.json`** — pinned for historical builds; today's schema
+  cannot read a 2024 build (rows were narrower, so current offsets walk off the end → hence clip-to-width).
 
-Update 2026-12-11: the default is now the VENDORED copy, not the network (ext `04ded34`, 2026-09-24,
-"Make re-extraction reproducible"). `extract-tables-clip.ts` reads `_schema.min.json` unless given
-`--schema=`/`DAT_SCHEMA_FILE`; the network `latest` is an explicit `--schema-network` opt-in, and the
-extract report records the schema path + sha256. Refresh with `schema:pull`. `era-schemas/` now also
-holds `schema-0.3`, `schema-0.4` and `schema-0.5.5`. `schema-overrides.json` `overrides` is still empty.
+`schema-overrides.json` `overrides` was empty as of 2026-12-11.
 
 ### Tooling (added 2026-07-29, ext `ef382a0`)
 

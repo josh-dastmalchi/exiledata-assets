@@ -1,7 +1,7 @@
 ---
 description: "The exiledata-ui shared layer after the 2026-08-05 consistency pass — ui/ components (PageHeader, FilterBar, StateNote, sort-state) and the renamed @utility set (panel absorbed mech-card; card-grid, icon-plate, chip, field, page-title, page-col). Reach for these before writing a new page."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # UI shared primitives
@@ -25,7 +25,7 @@ at the `features/endgame/` border: 29 pages in, ~30 out, each re-picking its own
   use it.
 - Also moved here: `browse-shell.{ts,html}` (was in `features/items/`, imported by 27 pages across 12
   features while `ui/section-shell` imported *upward* into it). `view-state.service` → `services/`.
-- Update 2026-12-11, also in `ui/` now: `section-shell` / `section-rail` / `section-nav` (the mechanic,
+- Also in `ui/`: `section-shell` / `section-rail` / `section-nav` (the mechanic,
   Skills and Passives rail models in one file), `site-nav.ts` (`NAV_MENUS`, header + footer), `mechanic-overview.ts`, `hover-overlay.ts`,
   `toggle-group.ts`, and `disclosure.ts` (`createDisclosure()`: a filter group open on `lg`, collapsed below,
   CSS-driven so the prerender is right at both widths; ui `47c502a`).

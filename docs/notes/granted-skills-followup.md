@@ -1,7 +1,7 @@
 ---
 description: "Granted Skills. Since 1.0 base skills come from TWO places: ItemInherentSkills (casters, amulets) and class defaults shown by a display implicit (shields, bucklers, spears, swords, traps; `display-skills.ts`, proved against CharacterMeleeSkills). Mod-granted from dat ModGrantedSkills. The standalone /granted-skills page was retired 2026-07-13; sources show on /skills/:skillId hubs"
 type: project
-updated: 2026-12-24
+updated: 2027-01-01
 ---
 
 # Granted skills follow-up
@@ -60,12 +60,12 @@ first, not the dataset.**
 
 ---
 
-**Granted Skills** = a Skills-section sub-area (sidebar group "Granted Skills" with pages **Items** +
-**Ascendancies**) listing skills you get from gear/ascendancies rather than gem sockets.
-Update 2026-12-11: that PAGE was RETIRED 2026-07-13 (ui `19a6ecd`): `features/granted-skills/*` deleted,
-`/granted-skills[/*]` redirected to `/skills`. Item and ascendancy sources now show on each skill's hub
-(`/skills/:skillId`). The extraction inputs (`granted-skills.json`, `ascendancy-skills.json`) stay, read by
-copy-catalog for the hub sources and the item-detail "Grants Skill" backfill. Read the page sections below as history.
+**Granted Skills** was a Skills-section sub-area (sidebar group "Granted Skills" with pages **Items** +
+**Ascendancies**) listing skills you get from gear/ascendancies rather than gem sockets. **The page was
+RETIRED 2026-07-13** (ui `19a6ecd`): `features/granted-skills/*` deleted, `/granted-skills[/*]` redirected
+to `/skills`. Item and ascendancy sources show on each skill's hub (`/skills/:skillId`). The extraction
+inputs (`granted-skills.json`, `ascendancy-skills.json`) stay, read by copy-catalog for the hub sources and
+the item-detail "Grants Skill" backfill. The page sections below are history.
 
 **Items page — BUILT (2026-07-11).** Skill-centric: one card per granted skill (name, art,
 description, `exclusive` badge = "Item only" vs "Also a gem", source item(s), link to its gem page
@@ -165,12 +165,10 @@ description starts with a DNT/UNUSED marker** (His Dark Horizon, Kinetic Bash �
 liveness, a dat row alone doesn't; they return automatically when GGG clears the marker). The shrink
 guard fires on these intentional reductions → `resolve:granted-skills -- --allow-shrink`.
 
-**Open follow-ups:** (1) spears/talismans base skills are in the table but the UI doesn't surface
-inherent skills on base item pages yet (data is shipped, rendering deferred). Update 2026-12-11: DONE,
-ui `4a71001` (2026-07-26) renders a "Grants skill" section from `inherentSkills` in `item-detail.html`. (2) ascendancy stat/buff-only nodes (no GrantedSkill, e.g. Deadeye "Gathering Winds") are
-not shown — only skill-granting nodes. (3) NOTE: extraction repo also has unpushed unique-pools commits
-(d90fce2/e301cda — separate feature); extraction isn't CI-deployed so pushing it just publishes to git.
-Update 2026-12-11: extraction `main` is level with origin/main, so (3) is moot.
+**Follow-ups:** (1) ✅ DONE: inherent skills on base item pages (spears/talismans). ui `4a71001`
+(2026-07-26) renders a "Grants skill" section from `inherentSkills` in `item-detail.html`. (2) OPEN:
+ascendancy stat/buff-only nodes (no GrantedSkill, e.g. Deadeye "Gathering Winds") are not shown, only
+skill-granting nodes.
 
 Ref (game data is source of truth; these corroborated): `C:\dev\PathOfBuilding-PoE2\src\TreeData\0_5\
 tree.json`, `C:\dev\poe2-toolkit`.

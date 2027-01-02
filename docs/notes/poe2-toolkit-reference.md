@@ -1,7 +1,7 @@
 ---
 description: "Local sibling repo C:\\dev\\poe2-toolkit — PoE2 extraction reference; what to reuse and what NOT to copy"
 type: reference
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # poe2-toolkit reference
@@ -34,14 +34,14 @@ vendored `image/bc7.ts` + `image/dds.ts` are **byte-identical to upstream** (`gi
 **2026-11-12 sweep (origin/main `6a76992`):** vendored image files differ ONLY by trimmed comments —
 nothing to pull. tree-core is at **1.2.0** (we run 1.0.0 via `^1.0.0`; source lives at
 `packages/poe2-tree-core/`): choice/free/socket-holder node flags, replacing-ascendancy disc, ~700
-lines refactored. Not taken; needs a visual check of /passives/tree + /atlas/tree if bumped. API is purely ADDITIVE
+lines refactored. Not taken at the time (taken 2026-12-07, below). API is purely ADDITIVE
 (new exports `ascendancyNodeOwner`/`findAscendancy`, optional `classOverrideNode(…, ascendId)`).
 ⭐ Real reason to take it: on 1.0.0 our planner lets you allocate EVERY option of a pick-one set
 (Deadeye Far Shot+Point Blank, Pathfinder Brew Concoction ×5 / Path Seeker, Invoker Lucid Dreaming,
 Gemling Implanted Gems); 1.2.0's `toggleAscendancyAllocation` drops siblings. Our UI has no guard.
 Also needed for 1.0: `replaces` (Abyssal Lich on the Lich disc) is absent from the 0.5.5 export, and
-1.0.0 would DROP a replacing ascendancy entirely. (Update 2026-12-11: synthesized at vendor time, see
-[app-side-upstream-fixes](app-side-upstream-fixes.md); the user's call is to keep such fixes app-side.)
+1.0.0 would DROP a replacing ascendancy entirely. It is synthesized at vendor time instead (see
+[app-side-upstream-fixes](app-side-upstream-fixes.md); the user's call is to keep such fixes app-side).
 ⭐ UPSTREAM GAP (found 2026-11-13, worked around locally, NOT reported yet): tree-core 1.2.0's
 `normalizeGggTree` keeps only `generic_attribute*` from `skillOverrides`, but ALL 74 `overridePairs`
 targets live there (class start-area swaps for Witch/Huntress/Druid + Abyssal Lich's own nodes). So
@@ -50,9 +50,9 @@ targets live there (class start-area swaps for Witch/Huntress/Druid + Abyssal Li
 entries with tree-core itself and merges them position-free. PR-shaped for poe2-toolkit; becomes a no-op
 once fixed there. See [tree-core-upstream](tree-core-upstream.md).
 Their ggpk now also does "stat described twice → later block" (= our [csd-duplicate-stat-blocks](csd-duplicate-stat-blocks.md)).
-Update 2026-12-11: TAKEN, past 1.2.0. exiledata-ui now runs **tree-core 2.0.0** (`^2.0.0`, ui `cd746bb`,
-2026-12-07): PoB-style allocation, so picking a choice drops its allocated sibling (the pick-one guard
-above is no longer missing). The `withOverrideNodes` workaround (`override-nodes.ts`) is still in place.
+**TAKEN 2026-12-07, past 1.2.0:** exiledata-ui moved to **tree-core 2.0.0** (ui `cd746bb`): PoB-style
+allocation, so picking a choice drops its allocated sibling, which closes the pick-one gap above. The
+`withOverrideNodes` workaround (`override-nodes.ts`) stayed in place.
 
 **2026-12-11 sweep (origin/main `5fde1a0`):** 37 commits, all 1.0. **tree-core 3.1.1** (3.1.0 never reached npm).
 3.0 is BREAKING: `WeaponSet = 1|2|3` (Master at Arms' Manifold Master grants set III) and weapon-set paths detour

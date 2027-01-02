@@ -1,18 +1,17 @@
 ---
 description: "⚠️ The 8-pill nav this described is SUPERSEDED — the header is now SIX grouped dropdowns (Items · Skills · Character · Content · Reference · Tools) in ui/site-nav.ts. What survives: the flat-URL convention, the data-driven section mechanisms, and the /valuation→/market + /mods→/modifiers renames."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Nav restructure
 
 Nav restructure shipped 2026-07-14 (`beb3a08`). ⚠️ **Its headline is now HISTORY:** the flat 8-pill row
 (`Items · Modifiers · Skills · Passives · Bestiary · Guide · Market · Filter`) grew crowded and was replaced
-by **six grouped dropdowns** — Items, Skills, Character, Mechanics, Reference, Tools — defined in
+by **six grouped dropdowns** — Items, Skills, Character, Content, Reference, Tools — defined in
 `ui/site-nav.ts`, with the footer rendering the same groups as plain columns. **Read `site-nav.ts` for the
-current nav; do not trust any pill list written down here or elsewhere.** (Update 2026-12-11: the
-"Mechanics" group is now **Content**, renamed 2026-12-09 in ui `d3448cb` so "Mechanics" could name the keyword
-index under Reference.)
+current nav; do not trust any pill list written down here or elsewhere.** ("Content" was "Mechanics" until
+2026-12-09, ui `d3448cb`: renamed so "Mechanics" could name the keyword index under Reference.)
 
 What still holds from the original restructure:
 

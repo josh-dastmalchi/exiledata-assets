@@ -1,7 +1,7 @@
 ---
 description: "What a NEW LEAGUE breaks that an ordinary patch doesn't — the pricing poller's league pick, the empty-economy window, the homepage anchor, and POE_LEAGUE. First done 2026-09-04 for 0.5.5 Forbidden Rites. ⭐ Includes why the cx league filter RELAXES when poe2scout is down (an outage and a launch are correlated) — don't tighten it back."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # League rollover
@@ -73,11 +73,11 @@ and the filter generator's price tiers simultaneously. Two fixes:
 The homepage "New Since" widget anchored on the last clean `X.Y.0`. Forbidden Rites is a full event
 league shipped as **0.5.5**, a point release — so the widget would have kept advertising the PREVIOUS
 league and rolled up none of the new content. `copy-catalog.mjs` now anchors on a curated
-`LEAGUE_LAUNCHES` map (`0.5.0` Runes of Aldur, `0.5.5` Forbidden Rites), falling back to the old
-heuristic with a warning. **Adding the new league there is the one manual step each launch.**
-Update 2026-12-11: a missing entry for a MAJOR version (`1.0`, `1.0.0`) now FAILS the build instead of
-warning (ui `1ecc4e6`); a major is always treated as a launch. The ordered launch checklist is now
-`exiledata-extraction/LEAGUE-LAUNCH.md` (ext `1cf02d1`), whose step 6 covers this entry.
+`LEAGUE_LAUNCHES` map (`0.5.0` Runes of Aldur, `0.5.5` Forbidden Rites, `1.0.0` Conquerors of Wraeclast),
+falling back to the old heuristic with a warning. **Adding the new league there is the one manual step
+each launch**, and it is a step of the ordered launch checklist, `exiledata-extraction/LEAGUE-LAUNCH.md`
+(ext `1cf02d1`). A missing entry for a MAJOR version (`1.0`, `1.0.0`) FAILS the build rather than warning
+(ui `1ecc4e6`): a major is always treated as a launch.
 Two follow-ons that were only visible after fixing it:
 - The title said "Patch 0.5" for a 0.5.5 anchor; it now keeps the full version unless it ends in `.0`.
 - Forbidden Rites added **no gems, uniques or ascendancies at all**, so the roll-up rendered an EMPTY

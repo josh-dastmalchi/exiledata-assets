@@ -1,7 +1,7 @@
 ---
 description: "/temple (Atziri's Temple, the Incursion2* tables) SHIPPED 2026-07-31 (ui cc1c9c4): 32 rooms w/ tier ladders + 32 detail pages, 7 medallions, 17 devices, 19 bosses, 9 glossary terms. FLAT route (not /endgame/temple). Key traps: Incursion* ClientStrings are PoE1 leftovers; ModValues override the mod positionally; ConvertedBy/ConvertedTo zip positionally; IsBossReward = Restricted Room."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Atziri's Temple feature
@@ -167,11 +167,11 @@ rooms / rooms/:slug / medallions / devices / bosses, on the user's call, after t
 **400 KB prerendered**. Tiered slices: `temple/index.json` (9 KB, lean room rows + tier NAME ladder) +
 `temple/room/<slug>.json` x32 + `medallions.json` + `devices.json`. Page weights now 62–124 KB.
 
-`TempleShell` + `TempleSidebar` + the `mech-card` / `mech-grid` / `mech-icon-plate` utilities exist so the
-five pages can't drift — see [endgame-page-consistency](endgame-page-consistency.md).
-Update 2026-12-11: those names are gone. The shell and rail are the site-wide `SectionShell` /
-`SectionRail` in `src/app/ui/` (ui `d4a4475`) with `TEMPLE_NAV` in `ui/section-nav.ts`; the utilities
-are now `panel` / `card-grid` / `icon-plate` (see [ui-shared-primitives](ui-shared-primitives.md)). ⚠️ The rail is the TEMPLE's sections, not the
+The five pages share the site-wide `SectionShell` / `SectionRail` in `src/app/ui/` (ui `d4a4475`; first
+built as `TempleShell` + `TempleSidebar`) with `TEMPLE_NAV` in `ui/section-nav.ts`, plus the `panel` /
+`card-grid` / `icon-plate` utilities (first `mech-card` / `mech-grid` / `mech-icon-plate`; see
+[ui-shared-primitives](ui-shared-primitives.md)), so they can't drift: see
+[endgame-page-consistency](endgame-page-consistency.md). ⚠️ The rail is the TEMPLE's sections, not the
 endgame mechanic list; there is no tab strip and no in-page section index (both were built, both were
 wrong, both removed on user correction).
 

@@ -1,7 +1,7 @@
 ---
 description: "2026-12-08 the exiledata-ui build OOMed (locally AND on Workers Builds, prod deploys failed from e3369b4) because 2763 pages inlined reveals.json; fixed by reveals-meta.json + a verify-build size gate"
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Build heap OOM
@@ -17,8 +17,8 @@ item pages 645 KB -> 81 KB, builds at the default heap again. `scripts/verify-bu
 1500 MB total HTML or with any one inlined file over 250 MB summed across pages, and logs the top three each build.
 
 **How to apply:** a shared file loaded by a page prerendered once per entity is copied into every one of those
-pages; give such pages a slice. Next-largest offender (not fixed): skills/supports.json, 86 MB on 396 skill hubs.
-Update 2026-12-11 (ui `02aa4b0`): FIXED. Each hub's "Other applicable supports" is precomputed into
+pages; give such pages a slice. The next-largest offenders were fixed the same way. Skill hubs (ui `02aa4b0`;
+skills/supports.json was 86 MB across 396 hubs): each hub's "Other applicable supports" is precomputed into
 `skills/skill/<id>.json` (still prerendered), and `/uniques/:section` reads `uniques/<section>.json` instead of the
 whole `uniques.json`. Build HTML 945 -> 873 MB; hubs avg 47 -> 27 KB br; flasks/jewels/tablets ~95 -> 12-15 KB br.
 Then (ui `732d064`) the glossary: `keywords.json` is RETIRED, every `/guide` + `/buffs` page reads its own

@@ -1,7 +1,7 @@
 ---
 description: "How to run the exiledata-extraction dat tooling on Windows + recurring gotchas (Node 24, EBUSY, schema validFor, PowerShell heredoc)"
 type: reference
-updated: 2026-12-23
+updated: 2027-01-01
 ---
 
 # Exiledata extraction tooling
@@ -44,8 +44,8 @@ Operating the PoE2 dat pipeline in `c:\dev\exiledata-extraction\dat-export` (and
 
 - **Quality gate (added 2026-07-11):** `dat-export/` now has ESLint (flat `eslint.config.mjs`,
   typescript-eslint, relaxed for the `any`-heavy strict:false scripts, prettier owns formatting) +
-  a **husky/lint-staged pre-commit** hook + `npm run check` (= `typecheck && lint && format:check`;
-  update 2026-12-11: plus `node check-nul.ts`, ext `8924944`).
+  a **husky/lint-staged pre-commit** hook + `npm run check` (= `typecheck && lint && format:check`,
+  plus `node check-nul.ts` since ext `8924944`).
   Run `npm run check` before committing; the hook auto-runs `eslint --fix` + prettier on staged
   `*.{ts,mjs}`. **Husky subdir wiring:** package.json is in `dat-export/` but `.git` is at the repo
   root, so `prepare` = `cd .. && husky dat-export/.husky`, hooksPath=`dat-export/.husky/_`, and
@@ -98,10 +98,9 @@ Operating the PoE2 dat pipeline in `c:\dev\exiledata-extraction\dat-export` (and
   measured 609ms → 424ms over 304 `art/2ditems` .dds files spanning 35 bundles, and the gap widens with
   files-per-bundle. It typechecks and returns correct bytes either way — `openBundle` types both sides
   `any` — so nothing fails, it just gets slower. Fixed in `bundle.ts` 2026-07-31; see
-  [dependency-upgrade-policy](dependency-upgrade-policy.md). Also note 15.2 made `FileLoader` public from `pathofexile-dat/bundles.js`,
-  so `extract-tables-clip.ts`'s hand-rolled `SteamFileLoader` (and its "lives in a non-exported cli/
-  module" comment) is now redundant — an available cleanup, not done. Update 2026-12-11: DONE in ext
-  `42f7615` (2026-09-05); extract-tables-clip now goes through `openBundle` (Steam or CDN), one extraction path.
+  [dependency-upgrade-policy](dependency-upgrade-policy.md). 15.2 also made `FileLoader` public from `pathofexile-dat/bundles.js`,
+  which let `extract-tables-clip.ts` drop its hand-rolled `SteamFileLoader`: since ext `42f7615`
+  (2026-09-05) it goes through `openBundle` (Steam or CDN), one extraction path.
 - **⚠️ `resolve:granted-skills` is DESTRUCTIVE to re-run locally — it needs the gitignored unique-crawl
   cache, and its shrink guard does NOT catch the loss.** Re-ran it 2026-08-06 as collateral after a
   `resolve:catalog` change: it reported a healthy `56 skills` and exited 0, while silently emptying every

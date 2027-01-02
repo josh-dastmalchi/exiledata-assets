@@ -1,7 +1,7 @@
 ---
 description: "Local sibling repo C:\\dev\\exile2exile — competitor PoE2 build site (Laravel/React); learnings + missing features"
 type: reference
-updated: 2026-12-14
+updated: 2027-01-01
 ---
 
 # exile2exile reference
@@ -14,10 +14,9 @@ Deployed via Nixpacks→Coolify with a symlink-swap release + a GitHub Actions "
 **Data:** consumes the author's own `@poe2-toolkit/*` packages (tree-core + tree-react for the tree),
 extracts via the toolkit extractors, and pulls unique MODS from PathOfBuilding-PoE2 daily
 (`poe2:sync-pob-uniques`) — validating that PoB is a viable unique→mods source (see
-[pathofbuilding-poe2-reference](pathofbuilding-poe2-reference.md)). Economy from poe2scout, 6h sync (same source as our /valuation).
-Update 2026-12-11: no longer the same source. Our page is `/market` now, and it prices currencies from our
-own Currency Exchange data (ui `aa57caf`); poe2scout is the fallback for rows the exchange cannot price
-(`worker/src/exchangeValuation.ts` header).
+[pathofbuilding-poe2-reference](pathofbuilding-poe2-reference.md)). Economy from poe2scout, 6h sync. Ours (`/market`) prices currencies from
+our own Currency Exchange data (ui `aa57caf`), with poe2scout as the fallback for rows the exchange cannot
+price (`worker/src/exchangeValuation.ts` header).
 
 **Features it has that we LACK** (product-scope, not built): full **build planner** (passive tree +
 skill/support gems + equipment paper-doll with editable per-mod rolls + markdown notes + PoB/pobb.in

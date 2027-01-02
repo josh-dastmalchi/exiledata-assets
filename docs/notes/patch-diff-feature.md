@@ -1,7 +1,7 @@
 ---
 description: "Patch-diff feature — semantic changelog between two PoE2 patches; SHIPPED. 2026-08-12: the config-growth regression is CLOSED — `backfill:chain --stale` re-extracted all 21 snapshots and `changelog` now reports driftExposed = 0 on all 22 transitions, including 0.5.4e→0.5.4f. Archive is config-independent + topped up (~1.09 GB); snapshots record WHY each table is absent; TWO-SCHEMA extraction recovered 66 tables. 2026-08-04: the flag is SURFACED in the UI as a per-transition caveat — see the last section for how to verify a code path no current data triggers."
 type: project
-updated: 2026-12-24
+updated: 2027-01-01
 ---
 
 # Patch-diff feature
@@ -125,10 +125,9 @@ keyed by the `to` version. `ChangesService` loads the index TransferState-first 
 all transitions/sections collapsed from the index (counts instant) with loading/error states on expand. Kept
 PRERENDERED (not CSR — CSR wouldn't shrink the download and loses SEO/first-paint; the split is the lever).
 Result: prerendered /changes 2MB→79KB, payload no longer grows with patch history.
-Update 2026-12-11: the standalone `/changes` route was RETIRED 2026-08-04 (ui `520e5d3`); the diff now
-renders as the embedded `app-catalog-changes` component (`features/changes/catalog-changes.ts`, no
-`changes-page.ts`) on `/notes/:version`. The split files (`changes-index.json`, `changes/<to>.json`) are
-unchanged. Read `/changes` below as history.
+**`/changes` is history:** the standalone route was RETIRED 2026-08-04 (ui `520e5d3`). The diff renders as
+the embedded `app-catalog-changes` component (`features/changes/catalog-changes.ts`, no `changes-page.ts`)
+on `/notes/:version`; the split files (`changes-index.json`, `changes/<to>.json`) are unchanged.
 
 **ITERATING ON /changes (resume ref — more refinements planned 2026-07-17).**
 - FILES: `exiledata-ui/src/app/features/changes/` = `changes-page.ts` (component, all template inline),

@@ -1,18 +1,18 @@
 ---
 description: "/guide + /buffs glossary from KeywordPopups + BuffDefinitions; per-section keywords/ slices (keywords.json retired 2026-12-11) + keyword-tips.json for the app-wide term tooltips"
 type: project
-updated: 2026-12-24
+updated: 2027-01-01
 ---
 
 # KeywordPopups glossary
 
-> Update 2026-12-11 (ui `732d064`): **`keywords.json` no longer exists.** copy-catalog writes one slice per
+> **Data shape (since ui `732d064`):** there is no single `keywords.json`. copy-catalog writes one slice per
 > /guide section and /buffs category (`keywords/{guide,buffs}/<key>.json`, + `index.json` per landing): the
 > section's terms, flattened tips for every term they link to, and every section's count. It IMPORTS
 > `guide-sections.ts` / `buff-sections.ts` (Node strips the types), so keep those plain data, and it warns
-> on curated ids missing from the glossary. `GuideService.load()`/`sections()` are gone: pages call
-> `loadSlice(kind, key)` + `bindSlicePage()`. Where the text below says `keywords.json` or `load()`, read
-> "the slices". ⚠️ A glossary id RENAME drops a curated term silently from the page (HitDamage -> Hit at
+> on curated ids missing from the glossary. Pages call `GuideService.loadSlice(kind, key)` +
+> `bindSlicePage()`. The history below still names the `keywords.json` map and `load()` that these
+> replaced. ⚠️ A glossary id RENAME drops a curated term silently from the page (HitDamage -> Hit at
 > 0.5.5b went unnoticed until this warning existed).
 
 The **`/guide`** term glossary **SHIPPED + deployed 2026-07-09** (exiledata-ui `2c00327` +
@@ -31,12 +31,13 @@ extraction has full text.
 - `dat-export/config.json` → `KeywordPopups`; `dat-export/resolve-keywords.ts`
   (`npm run resolve:keywords`) parses `[TargetId|Label]` into a `segments` array and emits
   `data/keyword-popups.json` (+ `.schema.json`, provenance). In the `resolve` chain + `sync-ui-data.ts`.
-- `exiledata-ui/scripts/copy-catalog.mjs` emits the FULL map to **`public/data/keywords.json`** —
-  the `/guide` source AND the source for app-wide term tooltips. Vendored as `data-src/keyword-popups.json`.
+- `exiledata-ui/scripts/copy-catalog.mjs` emits the per-section slices under **`public/data/keywords/`**
+  (the `/guide` and `/buffs` source) and `keyword-tips.json` (the app-wide term tooltips). Vendored as
+  `data-src/keyword-popups.json`.
 
 **UI feature `src/app/features/guide/`:**
-- `GuideService` — TransferState-first loader; `keyword(id)` is the tooltip lookup API; `sections()`
-  resolves the curated list against the loaded map.
+- `GuideService` — TransferState-first slice loader (`loadSlice(kind, key)`); `keyword(id)` is the tooltip
+  lookup API. The curated list is resolved at build time by copy-catalog, not in the service.
 - `guide-sections.ts` — hand-curated `{id,label,blurb,termIds}[]`. Currently **9 sections**: Damage,
   Defences, Ailments & Status Effects, Critical Hits, Stun & Crowd Control, Life/Mana & Resources,
   Attributes, Skill Types, Items & Rarity. (Offensive Mechanics was dissolved — Conversion/Gain +
@@ -88,9 +89,10 @@ resolve verbatim** to glossary ids (rest — orb/DNT/unique ids — degrade to p
   `item-mods`, `item-tooltip`, `augment-effects`, `gem-detail`(+ts computeds), `mods-page`(+ts, incl.
   `combineSegments` for tier-range headlines), `item-detail` runeForms. `copy-catalog.mjs` field-by-field
   rebuilds patched to carry siblings: rune forms, granted/desecrated pools, augment slice.
-- **Payload:** links render from baked segments alone; the ~700KB `keywords.json` map is needed ONLY for
-  the hover PREVIEW, so `GuideService.loadLazy()` fetches it **browser-only** (never inlined into the
-  thousands of prerendered item pages). Guide page keeps eager `load()` (few pages, needs map at SSR).
+- **Payload:** links render from baked segments alone; the tip map is needed ONLY for the hover PREVIEW,
+  so `GuideService.loadLazy()` fetches it **browser-only** (never inlined into the thousands of prerendered
+  item pages). At this point the map was the ~700KB `keywords.json`; the slim `keyword-tips.json` below
+  replaced it.
 - **Hydration gotcha:** item/gem/augment DETAIL bodies were `@defer (hydrate never)` (static, no client
   JS) → interactive tooltips can't run there. Changed to **`@defer (hydrate on hover; hydrate on
   interaction)`** so they hydrate lazily on engagement (deep-link still loads inert; no /data fetch until
@@ -113,11 +115,10 @@ Earlier Phase-2 alt (not taken): `KeywordPopupItemReference` example-item embeds
 - Icons render at **native 64px** (h-16 w-16). **`BuffVisual` gotcha:** it's a NULL-DEFAULT — ~40% of BuffDefinitions rows store `0`, which collides with `BuffVisuals` row 0 = the `invisible` (empty-icon) visual, so `0` does NOT mean icon-less. Fix: when a buff's BuffVisual icon is empty, fall back to the **same-named ActiveSkill's `Icon_DDSFile`** (DisplayedName match; e.g. "Into the Breach" → `into_the_breach` → `monkbreachwalk`). Recovered +31 icons → **804/842 buffs have art (95.5%)**; all 804 paths verified against vendored webp (0 broken). Remaining ~38 art-less are genuine engine/aura states (Players Increased, Grace Period, Cutscene in Progress). Buff filter drops HIGH-CONFIDENCE dev junk only: `isPlaceholderName` + any leading-`[` name + `[DNT|UNUSED` marker in NAME or DESCRIPTION (a real `[TargetId|Label]` link never starts DNT/UNUSED) + rename/describe/drop-test + raw CamelCase-Id names. Applied to keyword source too.
 - **PoE1-pollution policy (user directive; SUPERSEDED 2026-12-24, there IS a signal, see the last section):** `BuffDefinitions` is a shared PoE1/PoE2 table riddled with PoE1 leftovers (e.g. all "* Flask" utility-flask buffs — Stibnite/Granite/etc. — which PoE2 doesn't have; PoE1 uniques/skills scattered across Buffs/Stances/League). There is **NO high-confidence programmatic PoE1-vs-PoE2 signal** (art + structure identical to live content; category doesn't separate them). Per user: **only filter what we can determine is not-in-PoE2 with HIGH confidence (i.e. dev markers) — otherwise leave it.** Do NOT build speculative PoE1 filters; a curated denylist (user as domain expert) or a live-content reference-gate are the only reliable routes, deferred. Final counts: **762 keyword + 842 buff.**
 - **SHIPPED 2026-07-21** — exiledata-ui `97407af` (pushed to main → CF Workers Builds deploy) + exiledata-extraction `4230ddd`. Build exit 0, /buffs prerenders with real content + native buff icons, 0 DNT/placeholder junk. (Was not eyeballed in a browser before ship, per user "ship it".)
-- Update 2026-12-11: the nav is no longer in `browse-shell`; it is `NAV_MENUS` in `ui/site-nav.ts`, and the
-  groups are now Items / Skills / Character / Content / Reference / Tools (Glossary and Buffs & Ailments
-  sit in Reference). `KeywordPopup` (`app-keyword-popup`) was deleted as dead code (ui `5fc5cd5`,
-  2026-08-05). v2 below SHIPPED as `/classes` (ui `086ad94`, 2026-07-22; [classes-guide-section](classes-guide-section.md)).
-- **v2 (deferred):** Classes + Ascendancies pages under the Guide menu. Classes needs +cols on `Characters` (BaseMaxLife/Mana/Min-MaxDamage) + a `resolve-classes.ts`; Ascendancies is backed by `ascendancy-skills.json` today.
+- **Since then:** the nav moved out of `browse-shell` into `NAV_MENUS` (`ui/site-nav.ts`), with groups
+  Items / Skills / Character / Content / Reference / Tools (Glossary and Buffs & Ailments sit in
+  Reference), and `KeywordPopup` (`app-keyword-popup`) was deleted as dead code (ui `5fc5cd5`, 2026-08-05).
+- **v2 SHIPPED as `/classes`** (ui `086ad94`, 2026-07-22; [classes-guide-section](classes-guide-section.md)). As planned: Classes + Ascendancies pages under the Guide menu. Classes needs +cols on `Characters` (BaseMaxLife/Mana/Min-MaxDamage) + a `resolve-classes.ts`; Ascendancies is backed by `ascendancy-skills.json` today.
 
 **2026-07-30 — ⚠️ `keyword-tips.json` WAS SILENTLY INCOMPLETE; fixed at the write funnel.** The user
 reported "some of the terms look like they should be info tips but they don't work" — correct, and not

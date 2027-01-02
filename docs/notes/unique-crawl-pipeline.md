@@ -548,23 +548,19 @@ exiledata-ui `src/`, `scripts/`, `worker/`: zero hits; copy-catalog reads `fixed
 key). So a targeted crawl's carried-forward snapshots have NO user-visible cost; the objection in item 2 is archive-internal
 only. 134 uniques have `listedTotal: 10000` (the trade API caps `total`), harmless because unused.
 
-**10. The post-crawl chain is six manual steps, unscripted.** SKILL.md documents `archive:unique-mods` → `derive:unique-mods`
-→ `derive:grants` → `resolve:granted-skills` → `diff:unique-mods <prev> <cur>`, and `resolve:unique-retunes` + `sync:ui` are
-not even in that list; `resolve-all.ts` excludes all of them by design. `crawl` = archive + the two derives only. One
-`derive:all` (or `crawl:post`) script that runs the whole offline tail in order, with `diff` auto-picking the previous
-manifest version, removes the operator-order failure mode. `resolve-granted-skills.ts` still reads the GITIGNORED
-`.cache/granted-skills/` intermediate that `derive-grants` writes (hence its shrink guard, and the 70 → 0 incident); reading
-the archive bucket directly would delete both the cache and the guard's reason to exist. Its provenance also carries a
-`warningLegacy` field that duplicates the main warning text verbatim.
-Update 2026-12-11: the chain script is BUILT as `npm run crawl:post` (`dat-export/crawl-post.ts`, ext `01d331c`):
-derives, granted skills, auto-picked diff, retunes, pool sources, cultivation, both audits `--strict`, then sync:ui.
-`resolve-granted-skills.ts` still reads `.cache/granted-skills/` (its `GRANTS_CACHE`).
+**10. ✅ BUILT as `npm run crawl:post`** (`dat-export/crawl-post.ts`, ext `01d331c`): derives, granted skills,
+auto-picked diff, retunes, pool sources, cultivation, the audits `--strict`, then sync:ui. The finding was that the
+post-crawl chain was six manual steps, unscripted: SKILL.md documented `archive:unique-mods` → `derive:unique-mods` →
+`derive:grants` → `resolve:granted-skills` → `diff:unique-mods <prev> <cur>`, `resolve:unique-retunes` + `sync:ui` were
+not even in that list, and `resolve-all.ts` excludes all of them by design. Still open from it:
+`resolve-granted-skills.ts` reads the GITIGNORED `.cache/granted-skills/` intermediate that `derive-grants` writes
+(its `GRANTS_CACHE`; hence its shrink guard, and the 70 → 0 incident). Reading the archive bucket directly would
+delete both the cache and the guard's reason to exist. Its provenance also carries a `warningLegacy` field that
+duplicates the main warning text verbatim.
 
-**11. Doc drift to fix with the code:** SKILL.md line ~189 and `staleness`'s own message both say a mod-VALUE rebalance is
-invisible in the dat (see item 2: it is in the changelog's Affixes section). The `pool`/`recon` tools are manual and cheap
-(≤ 45 requests per pool run); nothing to change there.
-Update 2026-12-11: fixed. SKILL.md (catalog-extraction, ~L226) carries a 2026-09-05 correction, and the staleness
-message now says a value retune IS visible in the dat (`resolve-unique-mods.ts` ~L1968).
+**11. ✅ FIXED. Doc drift:** SKILL.md and `staleness`'s own message both said a mod-VALUE rebalance is invisible in the
+dat (see item 2: it is in the changelog's Affixes section). Both now say a value retune IS visible. The `pool`/`recon`
+tools are manual and cheap (≤ 45 requests per pool run); nothing to change there.
 
 ---
 
@@ -658,12 +654,9 @@ snapshot count against the roster before deriving**. Bucket is ~21.8 MB (over th
 consider adding `extended` to the denylist next patch, its `hashes` duplicate the per-mod `hash`.
 Final: 469/469 archived, 450 uniques with mods, 438 with tooltips, 0.5.4b→0.5.4d `+0/-6/~24`.
 
-**LEFT TO DO:** (1) **`/uniques` LIST-page tooltips** — the detail page + cards are done, but the
-`/uniques` browser renders `uniques.json`'s plain `mods` strings (line-clamp-2), which carry NO segments;
-adding them means emitting segments into `uniques.json` and rendering keyword-line under truncation (low
-value, deferred). Update 2026-12-11: DONE in effect. The `/uniques/:section` browser renders each unique
-through `app-item-tooltip` (ItemModsView, same as the detail page), and the served `public/data/uniques.json`
-carries `otherSegments` on 453 uniques. (2) `/uniques/changes` page from `unique-mods.changes.json` (needs a 2nd patch bucket).
+**LEFT TO DO:** (1) ✅ DONE in effect: **`/uniques` LIST-page tooltips**. The `/uniques/:section` browser
+renders each unique through `app-item-tooltip` (ItemModsView, same as the detail page), and the served
+`public/data/uniques.json` carries `otherSegments` on 453 uniques. (2) `/uniques/changes` page from `unique-mods.changes.json` (needs a 2nd patch bucket).
 (3) wire `staleness` into CI. See [equipment-page-revamp](equipment-page-revamp.md), [uniques-feature](uniques-feature.md),
 [gem-tooltip-stat-coverage](gem-tooltip-stat-coverage.md), [spirit-reservation-gap](spirit-reservation-gap.md).
 

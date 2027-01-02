@@ -1,7 +1,7 @@
 ---
 description: "BACKLOGGED 2026-11-13 by the user ('keep this in mind but backlog it'): monitoring design for exiledata = /api/health (per-job freshness + deployed commit, 503 when stale) + one GitHub Action (deploy check on push, freshness check on a schedule). Open decision: GitHub failure emails vs a Discord/Slack webhook."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Monitoring proposal
@@ -9,9 +9,9 @@ updated: 2026-12-11
 Proposed 2026-11-13 after the missed deploy (ui `aa57caf` never got a Workers Builds run; see
 [pricing-review-2026-11-13](pricing-review-2026-11-13.md)). User reviewed it and BACKLOGGED it; don't rebuild the design from scratch, start here.
 
-**State today:** only `/api/valuation/status` (index.ts ~L894) exists, poe2scout harvest only. (Update 2026-12-11: still
-true, nothing here is built. An `/api/health` route already exists (`worker/src/index.ts:98`, since 2026-07-05) but only
-returns `ok`/`configured`/`time`, so design item 1 extends it rather than adding it.) cx ingest, cx-daily
+**State (nothing here is built):** the only status surface is `/api/valuation/status`, poe2scout harvest only.
+`/api/health` exists (`worker/src/index.ts`, since 2026-07-05) but returns only `ok`/`configured`/`time`, so design
+item 1 extends it rather than adding it. cx ingest, cx-daily
 rollup, flips `board_cache`, news ingest fail into `console.error` only (worker review #9, [worker-review](worker-review.md)).
 Nothing records which commit is live. No `.github/` in exiledata-ui; repo is PRIVATE (Actions minutes count:
 2000/month free).

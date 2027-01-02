@@ -1,20 +1,15 @@
 ---
-description: "Why the endgame pages looked like four different designs (user complaint 2026-07-30) and the fix. SHIPPED 2026-07-31 (ui cc1c9c4): all four mechanics on MechanicShell + MechanicSidebar + mech-card/mech-grid, flat routes, per-page slices. Also: don't tone mech-card with a border class (use --mech-card-border), and measure brotli not raw before calling a prerendered page heavy."
+description: "Why the endgame pages looked like four different designs (user complaint 2026-07-30) and the fix. SHIPPED 2026-07-31 (ui cc1c9c4): all four mechanics on SectionShell + SectionRail + panel/card-grid, flat routes, per-page slices. Also: don't tone panel with a border class (use --panel-border), and measure brotli not raw before calling a prerendered page heavy."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Endgame page consistency
 
-> ⚠️ **NAMES BELOW ARE STALE as of 2026-08-05.** The utilities this memory created were renamed when the
-> same failure turned up outside endgame: `mech-card` → **`panel`** (the two merged),
-> `mech-grid`/`mech-grid-tight` → **`card-grid`**/**`card-grid-tight`**, `mech-icon-plate` →
-> **`icon-plate`**, `--mech-card-border` → **`--panel-border`**. `MechanicShell`/`MechanicSidebar` had
-> already become `SectionShell`/`SectionRail`. The REASONING here is all still correct — only the names
-> moved. See [ui-shared-primitives](ui-shared-primitives.md).
-> Update 2026-12-11: the files moved too. `endgame/mechanic-{shell,sidebar,nav}.ts` are now
-> `ui/section-shell.ts`, `ui/section-rail.ts` and `ui/section-nav.ts` (`SectionNav`/`SectionLink`, ui `d4a4475`).
-> The five `/endgame/*` redirects mentioned below were deleted the same day they shipped (ui `23029b9`).
+> Names here are the current ones. This work first shipped the utilities as `mech-*` and the shell, rail
+> and nav as `Mechanic*` under `features/endgame/`; they were renamed and moved to `src/app/ui/` when the
+> same failure turned up outside endgame (2026-08-05, ui `d4a4475`; `panel` merged two utilities). See
+> [ui-shared-primitives](ui-shared-primitives.md).
 
 The user asked "why do the endgame pages all look so different from each other?" I compared them rather
 than guessing, and the answer is **not** that they use different frameworks:
@@ -35,18 +30,18 @@ introduced a rose card (`border-rose-900/50 bg-rose-950/20`) for Atziri that no 
 
 ## The fix (Temple only so far)
 
-- **`src/styles.css`**: `@utility mech-card`, `@utility mech-grid` (auto-fill at ONE scale, 24rem),
-  `@utility mech-grid-tight` (18rem, for one-line entries). ⚠️ Both grids use `minmax(min(24rem, 100%), 1fr)`
+- **`src/styles.css`**: `@utility panel`, `@utility card-grid` (auto-fill at ONE scale, 24rem),
+  `@utility card-grid-tight` (18rem, for one-line entries). ⚠️ Both grids use `minmax(min(24rem, 100%), 1fr)`
   — a bare `minmax(24rem, 1fr)` forces horizontal scroll below 24rem, i.e. most phones.
-- **`MechanicShell`** (rail + mobile nav + heading + blurb + optional back-crumb + `<ng-content>`),
-  **`MechanicSidebar`** and **`mechanic-nav.ts`** (all four navs in one file). The page-level chrome
+- **`SectionShell`** (rail + mobile nav + heading + blurb + optional back-crumb + `<ng-content>`),
+  **`SectionRail`** and **`section-nav.ts`** (all four navs in one file). The page-level chrome
   existed in four hand-copied versions; now there's one. (These started as `TempleShell`/`TempleNav`,
   generalised before the second copy.)
   ⚠️ `routerLinkActive` must be `exact: true` for the section root only — the others must be non-exact or
-  `/temple/rooms` unlights on `/temple/rooms/garrison`. Hence the per-entry `exact` flag on `MechanicLink`
+  `/temple/rooms` unlights on `/temple/rooms/garrison`. Hence the per-entry `exact` flag on `SectionLink`
   rather than a blanket option.
 
-- **`@utility mech-icon-plate`** — a lit plate for dark game glyphs. The temple's 60x60 room icons are
+- **`@utility icon-plate`** — a lit plate for dark game glyphs. The temple's 60x60 room icons are
   near-black (rgb mean ~20-48) with partial alpha, drawn to sit on lit temple stone; on our near-black
   card they read as smudges. The user spotted this as "the ones in use look like they are supposed to
   have a background". Expect the same need wherever else raw in-game glyph art is used.
@@ -82,13 +77,13 @@ show the areas table instead of 104 KB. **Measure brotli before calling a preren
 
 **DONE — the shared infrastructure**, extracted from the temple's one-off versions so a third copy
 couldn't re-create the drift:
-- `endgame/mechanic-nav.ts` — `MechanicNav`/`MechanicLink` + **all four navs in one file** (TEMPLE_NAV,
+- `ui/section-nav.ts` — `SectionNav`/`SectionLink` + **all four navs in one file** (TEMPLE_NAV,
   EXPEDITION_NAV, SEKHEMAS_NAV, CHAOS_NAV), so an inconsistency is visible side by side.
-- `endgame/mechanic-sidebar.ts` — data-driven rail (`[nav]` input). ⚠️ Data-driven rather than one
+- `ui/section-rail.ts` — data-driven rail (`[nav]` input). ⚠️ Data-driven rather than one
   component per mechanic **because the rail renders TWICE per page** (sidebar slot + mobile nav opener),
   so it cannot be content-projected.
-- `endgame/mechanic-shell.ts` — `[nav] heading blurb backLabel backLink` + `<ng-content>`.
-- `temple-shell.ts` / `temple-sidebar.ts` DELETED; all 6 temple pages now use `MechanicShell` + TEMPLE_NAV.
+- `ui/section-shell.ts` — `[nav] heading blurb backLabel backLink` + `<ng-content>`.
+- `temple-shell.ts` / `temple-sidebar.ts` DELETED; all 6 temple pages now use `SectionShell` + TEMPLE_NAV.
 
 **DONE — Chaos.** `/chaos` (overview: run length, round objectives, wagers) + `/chaos/modifiers` (the 51
 in 32 tier ladders). Slice split `ultimatum.json` → `chaos/index.json` + `chaos/modifiers.json` (the
@@ -117,21 +112,21 @@ Pages `/expedition` (overview) + `/expedition/runes` (34) + `/expedition/recipes
   ids and every cost cell renders a name + icon, so the lookup is mandatory — and ids/names genuinely
   diverge (`Gasp` is the "Volcanic Rune"). Cheaper than making the page load the full 10 KB rune list.
 
-**`endgame-sidebar.ts` DELETED** and `/endgame` repointed to `/expedition`. Five `/endgame/*` redirects
-remain; see [flat-feature-routes](flat-feature-routes.md).
+**`endgame-sidebar.ts` DELETED** and `/endgame` repointed to `/expedition`. The five `/endgame/*`
+redirects were deleted the same day (ui `23029b9`); see [flat-feature-routes](flat-feature-routes.md).
 
 ## Cross-cutting things this migration settled
 
-- **⚠️ Don't tone a `mech-card` with a `border-<colour>` class.** Both are single-class selectors, so
-  which wins is decided by Tailwind's emission order, not by attribute order — a coin flip. `mech-card`'s
-  border is now `var(--mech-card-border, …)`; bind `[style.--mech-card-border]` (an inline custom
+- **⚠️ Don't tone a `panel` with a `border-<colour>` class.** Both are single-class selectors, so
+  which wins is decided by Tailwind's emission order, not by attribute order — a coin flip. `panel`'s
+  border is now `var(--panel-border, …)`; bind `[style.--panel-border]` (an inline custom
   property always wins). The Sekhemas deck tones boon/affliction/pledge this way, via `color-mix` to keep
   the old `/50` alpha.
-- **`mech-icon-plate` was needed again, exactly as predicted.** Every Sanctum glyph is near-black
+- **`icon-plate` was needed again, exactly as predicted.** Every Sanctum glyph is near-black
   (rgb mean 39–69, measured) — boon/curse icons, Resolve defences, award-room icons, floor boss icons.
   Expedition is the exception that proves it: the game ships its OWN bronze rune-slot medallion
   (`remnant/runebgregular.webp`), so the runes page uses that instead of the generic plate.
-- `mech-grid-tight` is no longer unused (Chaos objectives, Sekhemas encounter rooms).
+- `card-grid-tight` is no longer unused (Chaos objectives, Sekhemas encounter rooms).
 
 ## Also: the template whitespace traps
 

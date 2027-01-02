@@ -1,7 +1,7 @@
 ---
 description: "Route convention (settled 2026-07-30): every FEATURE is a flat top-level segment; a second level is only a parameter or a sub-view of that same feature. DONE 2026-07-31: all four endgame mechanics moved to /temple /expedition /sekhemas /chaos; the /endgame/* redirects were then deleted. redirectTo needs a leading slash, and now a 301 line in _redirects."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Flat feature routes
@@ -22,15 +22,13 @@ clincher — sub-pages made `/endgame/temple/rooms/garrison` the deepest URL on 
 `/temple/rooms/garrison` is the same three-segment shape as `/bestiary/monster/:slug`.
 
 **DONE 2026-07-31:** the three siblings followed — `/expedition`, `/sekhemas`, `/chaos`, each with its own
-rail and sub-pages. `/endgame/*` now holds five redirects (`endgame`, `endgame/expedition`,
-`endgame/sekhemas`, `endgame/chaos`, `endgame/temple`), all prerendered as meta-refresh pages, all with a
-LEADING SLASH. Those four sibling paths were **LIVE**, so the redirects are load-bearing, not tidiness.
-`endgame-sidebar.ts` is DELETED — every mechanic has its own rail, so nothing rendered it any more.
-Update 2026-12-11: those five `/endgame/*` redirects were deleted later the same day (ui `23029b9`, user's call:
-no traffic to preserve); `app.routes.ts` has no `/endgame` route at all. The `redirectTo` routes left are the
-section landings (`/items`, `/uniques`, `/campaign`, `/modifiers`), and since ui `bc8097e` (2026-12-10) their
-meta-refresh stubs are deleted at postbuild (`scripts/drop-redirect-stubs.mjs`) in favour of real 301s in
-`public/_redirects`, so a new `redirectTo` route needs a `_redirects` line or the build fails. Of the sub-view
+rail and sub-pages. `endgame-sidebar.ts` is DELETED: every mechanic has its own rail, so nothing rendered
+it any more. `app.routes.ts` has no `/endgame` route at all: five redirects (`endgame` and the four old
+mechanic paths) shipped with the move and were deleted later the same day (ui `23029b9`, user's call: no
+traffic to preserve). The `redirectTo` routes left are the section landings (`/items`, `/uniques`,
+`/campaign`, `/modifiers`), and since ui `bc8097e` (2026-12-10) their meta-refresh stubs are deleted at
+postbuild (`scripts/drop-redirect-stubs.mjs`) in favour of real 301s in `public/_redirects`, so a new
+`redirectTo` route needs a `_redirects` line or the build fails. Of the sub-view
 examples above, `/granted-skills/items` and `/items/skill-gems` no longer exist; `/passives/keystones` does.
 
 ## ⚠️ Two routing traps found doing this

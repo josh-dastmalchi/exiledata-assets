@@ -1,14 +1,14 @@
 ---
 description: "/notes official GGG patch notes ingest + entity-linking + coverage QA. ⚠️ 2026-09-04: GGG uses TWO post layouts — a CONTENT UPDATE is a newsPost row, and parsing only content-container read the first REPLY, so every league launch shipped as \\\"nice!\\\"/\\\"Bald5\\\". Fixed + regression-tested."
 type: project
-updated: 2026-12-24
+updated: 2027-01-01
 ---
 
 # Patch-notes feature
 
-Synthesize GGG's official PoE2 patch notes into ExileData. BUILT end-to-end 2026-07-23, UNPUSHED
-(3 repos). (Update 2026-12-11: long since shipped and live; from 1.0.0 the notes also come from
-pathofexile2.com, see [patch-notes-moved-to-poe2-site](patch-notes-moved-to-poe2-site.md).) Complements the bottom-up dat diff ([patch-diff-feature](patch-diff-feature.md)) — it does NOT replace it.
+Synthesize GGG's official PoE2 patch notes into ExileData. BUILT end-to-end 2026-07-23 (3 repos)
+and live; from 1.0.0 the notes also come from pathofexile2.com, see
+[patch-notes-moved-to-poe2-site](patch-notes-moved-to-poe2-site.md). Complements the bottom-up dat diff ([patch-diff-feature](patch-diff-feature.md)) — it does NOT replace it.
 
 **Why two things at once:** (1) user-facing `/notes` = notes shown VERBATIM with entity names
 auto-linked to our detail pages; (2) an internal QA oracle — read GGG's prose to check our
@@ -80,9 +80,9 @@ GGG appends a revision to the same post it runs into the next text with no `<br>
   KeywordLine — RouterLink nav, not glossary scroll], notes-sidebar, notes-page). Routes `/notes` +
   `/notes/:version` (prerender param in app.routes.server.ts). **Sidebar master-detail** (BrowseShell
   `[customSidebar]` + NotesSidebar lists every version; main pane = selected version, or intro on bare
-  /notes). **No top-level nav** — entry point is the homepage Patches widget (`home/patch-widget.ts`):
-  its "All patch notes" link → `/notes` (per-row links stay on the GGG thread, the live feed). 
-  (Update 2026-12-11: superseded by the 2026-08-04 merge below; `/notes` now has a top-level `Patches` nav entry.)
+  /notes). **Entry points:** a top-level `Patches` nav entry (since the 2026-08-04 merge
+  below; there was none at first) and the homepage Patches widget (`home/patch-widget.ts`):
+  its "All patch notes" link → `/notes` (per-row links stay on the GGG thread, the live feed).
 
 **Verified:** extraction tests + typecheck pass; `npm run build` prerendered 5681 routes; /notes/0.5.4b
 shipped 46 baked entity links. Glossary-term linking DEFERRED from v1 (entity detail links only).

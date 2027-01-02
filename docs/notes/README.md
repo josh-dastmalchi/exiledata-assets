@@ -31,7 +31,7 @@ index lines go stale.
 - ⚠️ Build the thing and look at it: a temp page in `exiledata-ui/public/` beats reasoning about visuals ([no-artifacts](no-artifacts.md))
 
 ## 1.0 launch, audits and build questions
-- [PoE2 1.0 launch prep](poe2-1-0-launch-prep.md) — ⭐ 1.0 shipped 2026-12-11: FOLLOW `exiledata-extraction/LEAGUE-LAUNCH.md` (the runbook); launch-day status inside
+- [PoE2 1.0 launch prep](poe2-1-0-launch-prep.md) — ⭐ 1.0 shipped 2026-12-11: FOLLOW `exiledata-extraction/LEAGUE-LAUNCH.md` (the runbook); what was prepared ahead inside
 - [The two pre-launch 1.0 builds, diffed](poe2-1-0-prelaunch-build-diff.md) — 27308842 vs 27312575: where the saved diff lives, the FK-index-noise trap, AssassinCoin mods = borrowed ascendancy notables
 - [Accuracy audit 2026-12-24](accuracy-audit-2026-12-24.md) — ⭐ 90 confirmed site-vs-game problems on 1.0.1.3 with cause and fix place; all fixed the same day
 - [1.0.0 notes vs data](poe2-1-0-notes-vs-data.md) — the 1.0.0 notes reconciled against the dat: ~85% match, where the notes were wrong, silent nerfs, Hotfixes 1-5 server-side only
@@ -145,7 +145,7 @@ index lines go stale.
 - [Homepage patch cards](homepage-patch-cards.md) — ⭐ SHIPPED 2026-12-10: card row on both patch panels; the user's wording rules ("Updated", no change counts); grouped lists + icons also shipped
 - [Nav restructure](nav-restructure.md) — ⚠️ read `ui/site-nav.ts` for the CURRENT nav; this file is the 2026-07 history
 - [Flat feature routes](flat-feature-routes.md) — every feature is a flat top-level segment; `redirectTo` needs a leading slash AND a 301 line in `_redirects`; `/endgame/*` is gone
-- [Endgame page consistency](endgame-page-consistency.md) — one shell+rail+card for all mechanics. ⚠️ utility NAMES are stale, see ui-shared-primitives
+- [Endgame page consistency](endgame-page-consistency.md) — one shell+rail+card for all mechanics, and why (`SectionShell`, `SectionRail`, `panel`)
 - [Mechanic page convention](mechanic-page-convention.md) — ⭐ read before building a mechanic page: overview opens with the GAME's prose, depth goes on the rail
 - [Site look-and-feel revamp](site-look-and-feel-revamp.md) — SHIPPED; homepage redesign is DONE, don't re-propose
 

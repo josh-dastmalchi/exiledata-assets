@@ -1,7 +1,7 @@
 ---
 description: "Unique random-mod pools BUILT (overlay-authoritative + DAT member sets). Vaal Cultivation SHIPPED 2026-08-26 (48 uniques, 191 pool members, no crawl needed) - the dat DOES carry the mutation rule via Incursion2MutatedUniqueModsClient. 2026-11-16: every pool complete (Against the Darkness = UniqueJewelRadius), cultivated sweep + lossless pool + audits built, `npm run crawl:post` after any crawl; all pushed."
 type: project
-updated: 2026-12-24
+updated: 2027-01-01
 ---
 
 # Unique pools & Vaal cultivation
@@ -40,11 +40,10 @@ updated: 2026-12-24
 - ⭐ **Against the Darkness = dat `UniqueJewelRadius*` (23).** (Since 2026-12-24 affixes.json has the prefix, plus `radius`.) It rendered radius mods WITHOUT the
   "Small/Notable Passive Skills in Radius also grant" prefix, which is why every text search said "not in
   the dat" ([dont-declare-data-absent](dont-declare-data-absent.md) again). Small vs Notable = **`Mods.RadiusJewelType`** (1 Small,
-  2 Notable, 3 other). FOLLOW-UP DONE (same day, uncommitted at time of writing): the column is now in
+  2 Notable, 3 other). FOLLOW-UP DONE (same day, ext `f4ddeda`): the column is now in
   config.json's Mods columns and resolve-pool-sources reads it from the RAW table (`read('Mods')`), NOT
   via affixes.json, so the diffed Affixes section gains no field (no phantom-diff, see [patch-diff-feature](patch-diff-feature.md)).
   Re-extracted to scratch first: 187/188 tables byte-identical, Mods differs only by the new column.
-  Update 2026-12-11: committed and pushed as ext `f4ddeda` (on origin/main).
 - ⭐ **Megalomaniac = `passives:instillable`** (874 = every PassiveSkill a BlightCraftingRecipe produces,
   read from the dat in resolve-pool-sources). Its notables are ENCHANT lines ("Allocates [Notable]",
   `enchant.stat_2954116742|<graphId>`); all 70 distinct ones on 40 listings have a recipe, < half of all
@@ -58,9 +57,7 @@ updated: 2026-12-24
 - `unique-retunes.json` had not been regenerated since `91b56c5` (uniques dated by obtainability), so 32
   stale retunes at 0.1.1/0.3.0 were live. Fixed by the first crawl:post run.
 
-## 2026-11-16 (trade-cookie work): COMMITTED, NOT pushed
-
-Update 2026-12-11: pushed with the final section above (ext `b5b7d19`, `1248214` are on origin/main).
+## 2026-11-16 (trade-cookie work; ext `b5b7d19`, `1248214`)
 
 - ⭐ **`npm run archive:cultivated`** (network, ~47 searches, ~6 min) → `dat-export/unique-cultivated/<ver>/`;
   **`npm run audit:cultivation`** (offline) compares to the authored pools. First run 0.5.5f: 974 listings,
@@ -89,9 +86,8 @@ Update 2026-12-11: pushed with the final section above (ext `b5b7d19`, `1248214`
   `local_jewel_variable_ring_radius_value` (ref `jewelRingSizes`). ⚠️ I REPLACED its authored
   "1 to 3 Notable Passive" pool: 0 of 40 archived listings carry a notable. **User confirmed it is right:
   the 2-3 notable jewel is Megalomaniac** (the old binding was a mix-up between the two Diamonds). Audit now reports 0 un-reviewed uniques.
-- NEXT (need the trade cookie, do before 1.0 on 2026-12-11): Grip bare-listing probe (~3 searches), the
-  48-search `mutated:true` cultivated sweep, the `count`-group lossless enumeration test.
-  Update 2026-12-11: all three DONE before 1.0 (ext `b5b7d19` sweep + lossless pool + probe, `1248214` Grip).
+- ✅ DONE before 1.0 (ext `b5b7d19` sweep + lossless pool + probe, `1248214` Grip): the Grip bare-listing
+  probe (~3 searches), the 48-search `mutated:true` cultivated sweep, the `count`-group lossless enumeration test.
 
 ## 2026-11-16 (later): offline fixes BUILT in exiledata-extraction (the "uncommitted" notes below are stale)
 
@@ -107,9 +103,9 @@ Update 2026-12-11: pushed with the final section above (ext `b5b7d19`, `1248214`
   Another site's "95 potential mods" = 67 members + 28 wide texts. Eventide Petals' -3..3 line: confirmed real.
 - ⭐ `npm run audit:unique-pools` (`audit-pools [--strict] [--verbose]`): overlay pools vs every archived
   listing, zero searches. **Run it before any `pool` recon and after any pool-source change.** Now clean.
-  Still open from its output: Split Personality (un-reviewed, class-start pool), Controlled Metamorphosis
-  varies by "Only affects Passives in <size> Ring" (an unauthored second pool?), Grip 16/40 bare listings.
-  Update 2026-12-11: all three resolved in the sections above (class-start pool, `jewelRingSizes`, Grip 0 to 4 mods).
+  Its three open items were resolved in the sections above: Split Personality (the class-start pool),
+  Controlled Metamorphosis varying by "Only affects Passives in <size> Ring" (`jewelRingSizes`), and Grip's
+  16/40 bare listings (it rolls 0 to 4 mods).
 - `classify` promotes a hidden-at-zero mod to fixed only when it is the sole non-fixed pool-category stat
   (`zeroHidden`). Hit Adonia's Ego and Eventide Petals ("Ice Crystals ... (-3–3)%", 12/20: lower than a
   uniform -3..3 roll predicts, flagged to the user as unconfirmed).
@@ -182,8 +178,8 @@ game says "This item gains bonuses from Socketed Items as though it **was** a Sh
 authored guess found nothing; searching the archived listings found it. **Verify pool identifications
 against real listings, not the overlay's prose.**
 
-Update 2026-12-11: CLOSED 2026-11-16, Against the Darkness = dat `UniqueJewelRadius*` (ext `986d82a`); see the top section.
-**Still incomplete — ONLY Against the Darkness (Time-Lost Transform).** Its real mods are
+**Against the Darkness (Time-Lost Transform) was the last incomplete pool; CLOSED 2026-11-16** as dat
+`UniqueJewelRadius*` (ext `986d82a`), see the top section. What follows is why it looked unreachable. Its real mods are
 "Notable/Small Passive Skills in Radius also grant \<stat\>", which are **not an affix family** (0 hits
 across all 8 domains in affixes.json). 15 such templates exist in `stat-translations.json` but cover
 projectile speed/AoE/curse magnitude, while live listings show max resistances, freeze/shock duration

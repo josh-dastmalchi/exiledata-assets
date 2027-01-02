@@ -1,7 +1,7 @@
 ---
 description: "full exiledata local-dev + Cloudflare deploy stack (UI + /api as ONE Worker, assets on Pages, D1/R2/cron); canonical doc is DEVELOPMENT.md"
 type: reference
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Local dev & deploy
@@ -67,16 +67,13 @@ Rules:
   by content hash — that is success, not a no-op. The new deployment maps the new paths to the same blobs.
 
 Canonical doc: **`exiledata-assets/DEVELOPMENT.md`** (committed) + a binding summary in `AGENTS.md`. Read
-those first. Deploy map: `exiledata-ui` → Cloudflare **Pages** (`exiledata.com`), `exiledata-worker` →
-Worker (`exiledata.com/api/*`), `exiledata-assets` → Pages (`assets.exiledata.com`). Each deployable repo
-has a gitignored `.env` with `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`; deploy via `npm run deploy`
-(reads `.env` via `node --env-file-if-exists`). Token can edit Workers/D1/R2/Pages but NOT purge cache or
-edit zone routes (route `exiledata.com/api/*` is bound by hand in the dashboard; `[[routes]]` stays
-commented in wrangler.toml).
-Update 2026-12-11: that deploy map is the pre-2026-07-06 split model. Now ONE Worker built from
-`exiledata-ui` serves `exiledata.com` (site + `/api/*`, custom domain, no hand-made `/api/*` route; see the
-CONSOLIDATION bullet below and `exiledata-ui/wrangler.toml`) and deploys by `git push`; `npm run deploy`
-applies to `exiledata-assets` only (the UI's local fallback is `deploy:app`).
+those first. Deploy map: ONE Worker built from `exiledata-ui` serves `exiledata.com` (site + `/api/*`,
+custom domain; see the CONSOLIDATION bullet below and `exiledata-ui/wrangler.toml`) and deploys by
+`git push`, with `deploy:app` as the local fallback; `exiledata-assets` → Pages (`assets.exiledata.com`)
+via `npm run deploy`. Until 2026-07-06 this was a split model (UI on Pages, a separate `exiledata-worker`
+on a hand-made `/api/*` route). Each deployable repo has a gitignored `.env` with `CLOUDFLARE_API_TOKEN` +
+`CLOUDFLARE_ACCOUNT_ID` (read via `node --env-file-if-exists`). The token can edit Workers/D1/R2/Pages but
+NOT purge cache or edit zone routes.
 
 Local dev:
 - **UI:** `npm --prefix /c/dev/exiledata-ui run start` (`ng serve`, :4200, dev SSR + live reload, HMR off).

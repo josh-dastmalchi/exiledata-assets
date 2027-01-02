@@ -1,7 +1,7 @@
 ---
-description: "PoE2 1.0 full release is 2026-12-11 (user, 2026-10-30). What is already handled, where the LEAGUE-LAUNCH.md runbook stood on launch day (tree vendored pre-launch; game data still 0.5.5h; Abyssal Lich `replaces` still missing), and the history of the LEAGUE_LAUNCHES trap."
+description: "PoE2 1.0 full release is 2026-12-11 (user, 2026-10-30). What was handled ahead of it (tree vendored pre-launch, Abyssal Lich `replaces` synthesized at vendor time), the superseded launch-day checklist, and the history of the LEAGUE_LAUNCHES trap. The runbook is exiledata-extraction/LEAGUE-LAUNCH.md."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # PoE2 1.0 launch prep
@@ -20,19 +20,20 @@ skill). Follow that, not the list below (kept for history). The dry run found an
 Plus: `versionLabel` must equal the notes-title version EXACTLY (notes page joins data changes by string), and the
 tree has TWO vendoring steps (assets + `skilltree-versions/` manifest).
 
-**Update 2026-12-11 (launch day), where the runbook stands:** step 3's two vendoring steps are DONE from GGG's 1.0.0
-preview export `73854d1` (ext `51d4101`, ui `ae3656a`, assets `06a09cb`, 2026-12-10), and the Duelist left
-`ANNOUNCED_CLASSES` (now empty, `resolve-tree-additions.ts:39`). Patch notes 1.0.0 are ingested (ext `34841bd`). Not
-done yet: the 1.0 game data (`versionLabel` is still `0.5.5h`), so `LEAGUE_LAUNCHES` has no 1.0 entry
-(`copy-catalog.mjs:6045`), art/videos/class icons, reveals retirement. ⚠️ The 1.0.0 export still has NO `replaces` on
-Abyssal Lich (`Witch3b`, checked in `skilltree-versions/1.0.0.json`) and nothing in `vendor-skilltree.mjs` or the UI
-synthesizes it, so per the note below tree-core drops it until that one field is added.
-Update 2026-12-11 (later): FIXED. `vendor-skilltree.mjs` now synthesizes `replaces: "Witch3"` on `Witch3b`; re-vendored (only `tree-data.json` + `ascendancy-tree-data.json` changed, identical apart from the field) and verified in the running app: Abyssal Lich is in the Witch picker and draws on the Lich disc. Deployed to assets.exiledata.com the same day; verified in the live picker. See [app-side-upstream-fixes](app-side-upstream-fixes.md).
+**Launch day (2026-12-11), what was done ahead of the game data:** the runbook's two tree vendoring steps, from
+GGG's 1.0.0 preview export `73854d1` (ext `51d4101`, ui `ae3656a`, assets `06a09cb`, 2026-12-10); the Duelist left
+`ANNOUNCED_CLASSES` (now empty, `resolve-tree-additions.ts`); patch notes 1.0.0 ingested (ext `34841bd`).
+⚠️ The 1.0.0 export has NO `replaces` on Abyssal Lich (`Witch3b`), and tree-core drops a replacing ascendancy
+without it, so `vendor-skilltree.mjs` synthesizes `replaces: "Witch3"` (only `tree-data.json` +
+`ascendancy-tree-data.json` changed; deployed to assets.exiledata.com and verified in the live picker the same
+day: Abyssal Lich is in the Witch picker and draws on the Lich disc). See
+[app-side-upstream-fixes](app-side-upstream-fixes.md).
 
-**RESUME POINT (2026-12-11, evening):** the user is downloading the 1.0 patch; next is parsing it per
-`exiledata-extraction/LEAGUE-LAUNCH.md`. Before any deploy carrying the 1.0 data, read
-[reveals-retirement-1-0](reveals-retirement-1-0.md): the per-unique reveal gate must exist first, or every new
-unique drops off the live site and every changed one shows 0.5.5 mods.
+**After launch day:** the 1.0 game data was extracted per `exiledata-extraction/LEAGUE-LAUNCH.md` (datasets are
+on 1.0.1.3 as of 2027-01-01, and `LEAGUE_LAUNCHES` has its `1.0.0` entry); the dated record is in
+[ship-history](ship-history.md). The rule that governed the first deploy carrying 1.0 data is in
+[reveals-retirement-1-0](reveals-retirement-1-0.md): the per-unique reveal gate had to exist first, or every new
+unique would drop off the live site and every changed one would show 0.5.5 mods.
 
 **Launch-day checklist (superseded by LEAGUE-LAUNCH.md):**
 - Read Client.txt's `poe2_production/tags/` value, set `versionLabel`, teach `playerFromEngine` the new mapping.
@@ -69,6 +70,6 @@ normal, never announcement-only pages).** Homepage "Patch 1.0: Full Release" pan
   reveals. ⚠️ AT 1.0: empty HIDDEN_ACTS in copy-catalog once Act 5 has areas; tree-additions skips any
   ascendancy the export names, so it empties itself; drop `ANNOUNCED_CLASSES` entries after.
 - ⚠️ Correction: I once said Act 5 quests were "already on the site". They were HIDDEN (HIDDEN_ACTS).
-- Update 2026-12-11: the Duelist half of tree-additions is retired. The 1.0.0 export names Master at Arms and Knight
+- The Duelist half of tree-additions is retired: the 1.0.0 export names Master at Arms and Knight
   (Duelist3 is still unnamed), copy-catalog now ignores tree-additions entries for any class the export ships (ui
   `ae3656a`), and `ANNOUNCED_CLASSES` is empty (ext `51d4101`).

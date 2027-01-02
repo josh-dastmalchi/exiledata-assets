@@ -1,7 +1,7 @@
 ---
 description: "2026-09-13 whole-codebase improvement pass: first-ever review of the Angular app (30k lines, 6 spec files) plus a re-verification of the open worker items and the build/deploy/repo layer. 14 verified app findings, 6 worker items, sitemap lastmod, git packing. BUILT: app #1-#7, sitemap lastmod, git gc, worker #10/#11/#12. Still open: app #8-#14, worker #8/#9."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Codebase review 2026-09-13
@@ -54,21 +54,20 @@ including the one change made beyond a filed finding, in [ship-history](ship-his
 Checked and fine: SSR guards, no in-place sort on cached slices, all 21 component subscriptions use takeUntilDestroyed,
 rel=noopener everywhere, styles.css has no dead utilities, route tables consistent, shared primitives adopted where they apply.
 
-## Worker items still live (re-verified against current code)
+## Worker items (only #8 and #9 still open)
 
-Update 2026-12-11: #4 probed NOT live 2026-09-24, #10 BUILT (ui `15973a8`), #12 FIXED (ui `b2075f2`); #8 and #9 are still
-open. Detail in [worker-review](worker-review.md).
+Detail in [worker-review](worker-review.md).
 
 - #4 delisted valuations never leave the snapshot: `finalizeHarvest` reads `getValuations` unfiltered, `upsertValuations` only
-  upserts. PLAUSIBLE as a live symptom, CONFIRMED as code shape.
-- #10 three identical `CHUNK = 50` batch loops remain (`db.ts:687,728,785`).
+  upserts. CONFIRMED as code shape; probed NOT live as a symptom on 2026-09-24.
+- #10 ✅ BUILT (ui `15973a8`): three identical `CHUNK = 50` batch loops (`db.ts:687,728,785`).
 - #11 ✅ BUILT (migration 0014, applied remote + verified against `sqlite_master`). Removed: `getValidServiceToken` +
   `save/loadServiceToken` + `service_tokens` table + `clientCredentials`/`CX_SCOPE`; `POLLER_ID_EXPORT`;
   `idx_valuations_category`. ⚖️ `idx_sessions_expiry` KEPT on purpose — the login flow is live code, merely dormant,
   and the index costs nothing on an empty table.
-- #12 `serveCachedJson` cold conditional request returns 304 without warming the cache or sending an ETag (`index.ts:387-389`).
-- #9 no cx status surface (`leagueSource` is logged, nothing exposes it).
-- #8 no route/SQL/Workflow tests (partly closed by cxRederive.test.ts).
+- #12 ✅ FIXED (ui `b2075f2`): `serveCachedJson` cold conditional request returned 304 without warming the cache or sending an ETag.
+- #9 OPEN: no cx status surface (`leagueSource` is logged, nothing exposes it).
+- #8 OPEN: no route/SQL/Workflow tests (partly closed by cxRederive.test.ts).
 
 ## Build / deploy / repo layer (mine)
 
@@ -77,9 +76,9 @@ open. Detail in [worker-review](worker-review.md).
 - ✅ BUILT. **git never packed two repos:** ui 6,208 loose objects / 114 MB, extraction 7,447 / 606 MB, both `size-pack 0`.
   `git gc --prune=now` on each measured **114 MB → 9.61 MiB** and **606 MB → 52.72 MiB**, one pack, 0 loose. Local only:
   no SHA, ref or remote change. Assets pack is 862 MB (binary art history; LFS would be the only lever, not worth pitching).
-- Dependencies: everything is patch/minor behind (Angular 22.1.3 -> 22.1.6, wrangler, workers-types, hono); majors held:
-  TS 7 (Angular peer, see [dependency-upgrade-policy](dependency-upgrade-policy.md)) and vitest 5. A routine `npm update` is due, nothing urgent.
-  Update 2026-12-11: done since (ui `35ef4d7` 2026-11-13, `fb9b130` Angular 22.3 on 2026-12-07); vitest 5 taken in `e40ff70`.
+- ✅ DONE. Dependencies were all patch/minor behind (Angular 22.1.3 -> 22.1.6, wrangler, workers-types, hono), with TS 7
+  and vitest 5 held. Updated since (ui `35ef4d7` 2026-11-13, `fb9b130` Angular 22.3 on 2026-12-07; vitest 5 in `e40ff70`);
+  the current state is in [dependency-upgrade-policy](dependency-upgrade-policy.md).
 - Retired scripts kept deliberately with loud headers: `scripts/deploy.mjs` (`deploy:pages-legacy`), `worker/scripts/deploy.mjs`
   (orphan). Not a finding; recorded so nobody re-reports them.
 - ✅ BUILT. `exiledata-assets/.gitignore` comment still names `exiledata-api/dat-export` as the tooling home. Doc rot only.

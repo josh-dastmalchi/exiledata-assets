@@ -1,7 +1,7 @@
 ---
 description: "There is NO CI in any repo — Cloudflare Workers Builds runs only `npm ci && npm run build`, so a push to exiledata-ui main deploys with no lint/typecheck/tests. Gated 2026-07-31 with `npm run check` + pre-push hooks and by moving the artifact guard into postbuild. wrangler's esbuild strips types WITHOUT checking, so a worker type error ships."
 type: reference
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # CI gaps & deploy gates
@@ -43,8 +43,8 @@ on a push to `exiledata-ui` `main`, and its build command is the ONLY thing that
   and a failed Workers Build leaves the running deployment in place, so it's already fail-safe.
 - Worth knowing: **a failed build means no deploy**, so the risk is shipping something that builds but is
   wrong — not downtime. That's what shapes where the gates belong.
-- Update 2026-12-11 (from `exiledata-ui/package.json` + `angular.json`): `check` now also runs
-  `node scripts/check-nul.mjs` (2026-10-14); `postbuild` runs `drop-redirect-stubs.mjs`, then `gen-sitemap.mjs`, then
+- The rest of the chain (`exiledata-ui/package.json` + `angular.json`): `check` also runs
+  `node scripts/check-nul.mjs` (since 2026-10-14); `postbuild` runs `drop-redirect-stubs.mjs`, then `gen-sitemap.mjs`, then
   `verify-build.mjs`; the `allScript` budget is 2000/2400 kB (ui `a84884b`), `anyScript` still 380/450 kB. Still no
   `.github/` in exiledata-ui.
 

@@ -1,7 +1,7 @@
 ---
 description: "exiledata-ui: `ng serve` (npm run start, :4200) IS the dev loop (dev SSR + live reload, HMR OFF since 2026-09-05). What a running server picks up live vs the few startup-only files that need a restart; `dev:status` says which. Real build + worker:dev only to verify deploy shape."
 type: feedback
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # exiledata-ui dev server
@@ -41,7 +41,7 @@ Chrome via playwright-core). Canonical table lives in `exiledata-assets/DEVELOPM
   for as long as the server ran (also the 2026-07-27 "right number of rows, empty cells" phantom). **FIXED
   2026-09-05:** the cache revalidates on mtime + size (a stat per read). So after copy-catalog, or extraction's
   `sync:ui` (which now re-stages `public/data` itself), the page is fresh on the next request, no restart.
-  Update 2026-12-11: one exception, per the DEVELOPMENT.md table (seen 2026-12-10): a NEW `.html` file at the
+  One exception (seen 2026-12-10, also in the DEVELOPMENT.md table): a NEW `.html` file at the
   ROOT of `public/` (a temp mock page) 404'd until a restart, while existing files kept serving.
 - **Startup-only inputs, RESTART NEEDED:** `angular.json`, `package.json`/`package-lock.json` (a dep install),
   `tsconfig*.json`, `app.config.ts`, `app.config.server.ts`, `app.routes.server.ts`, `main.ts`,

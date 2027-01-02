@@ -1,7 +1,7 @@
 ---
 description: "Pre-release reveals (SHIPPED 2026-09-23, ui a60da12): hand-authored exiledata-ui/reveals/reveals.json merged by copy-catalog into the real outputs so revealed uniques/ascendancies/mechanics render like extracted data. Auto-retires when gameVersion reaches `patch`."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Pre-release reveals
@@ -62,11 +62,12 @@ reveals.json, so /reveals shows its empty state until the first entry lands.
   `revealedAt` (it survives re-scrapes). Known report noise: "50% reduced X" vs a shipped
   "(-25–25)% increased X" reads as two unmatched lines.
 
-Update 2026-12-11 (1.0 launch day): `reveals.json` = `patch: "1.0"`, `releaseDate: "2026-12-11"`, plus
-`unreleasedItemClasses` / `unreleasedActs`; `sources/` now also holds `item-previews.json` and
-`patch-notes-1.0.0.json` (the 1.0.0 notes' unique changes, ui `e3369b4`). The shipped data is still
-0.5.5h, so reveals still render; retirement is step 5 of `exiledata-extraction/LEAGUE-LAUNCH.md`
-(read `reveals/retirement-report.md`, then `npm run reveals:retire`) once the 1.0 extraction lands.
+At the 1.0 launch `reveals.json` was `patch: "1.0"`, `releaseDate: "2026-12-11"`, plus
+`unreleasedItemClasses` / `unreleasedActs`, and `sources/` also held `item-previews.json` and
+`patch-notes-1.0.0.json` (the 1.0.0 notes' unique changes, ui `e3369b4`). Those reveals are retired:
+`sources/` and `scraped/` now sit under `reveals/archive/1.0/` with the retirement report. Retirement is a
+step of `exiledata-extraction/LEAGUE-LAUNCH.md` (read `reveals/retirement-report.md`, then
+`npm run reveals:retire`); what it took is in [reveals-retirement-1-0](reveals-retirement-1-0.md).
 ⭐ Before retiring, read [reveals-retirement-1-0](reveals-retirement-1-0.md): the workarounds retirement
 leaves behind, the issues hit, and the user's ask that the homepage keep its 1.0 panel's look after retirement.
 

@@ -1,15 +1,15 @@
 ---
 description: "The bundle ships FOUR passive-graph files (.psg) — the character tree, the LIVE PoE2 atlas passive tree (574 nodes), the Genesis/Brequel tree (248), and a [DNT] map-layout scaffold. The v3 .psg binary format is cracked (validated byte-clean against a JSON twin) and the orbit radii are recovered exactly from the character tree, so /passives/tree's engine can render the atlas + genesis trees. Investigated 2026-08-01; both trees SHIPPED 2026-08-02 as /atlas/tree and /breach/tree."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # .psg tree graphs
 
 User asked (2026-08-01, before starting Atlas v2) whether the `/passives/tree` renderer helps with the
 Genesis or Atlas trees. **It does** — the engine was never the blocker, the INPUT was, and the input
-exists in the bundle. Nothing built yet; this is the reconnaissance.
-Update 2026-12-11: built the next day. `/atlas/tree` and `/breach/tree` shipped 2026-08-02 (ext `4cd9de7`,
+exists in the bundle. This note is the reconnaissance; the build followed the next day: `/atlas/tree` and
+`/breach/tree` shipped 2026-08-02 (ext `4cd9de7`,
 ui `2aaf0fc`); see [atlas-tree-feature](atlas-tree-feature.md) and [breach-skill-tree](breach-skill-tree.md). The "Atlas v2" masters panel named
 at the end also shipped 2026-08-02 as `/atlas/masters`.
 

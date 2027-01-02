@@ -1,7 +1,7 @@
 ---
 description: "Findings against @poe2-toolkit/tree-core@1.0.0 worth sending upstream (rajtik76/poe2-toolkit, MIT): its docs claim GGG omits the orbit-radius constants (they don't — we recovered them exactly), and its arc-centre comment is wrong in 1697 of 1733 cases. Both are PR-shaped. Found 2026-08-01 building /atlas/tree. tree-core 2.0.0 (the UI's dep since) no longer carries either wrong comment."
 type: reference
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # tree-core upstream findings
@@ -15,12 +15,13 @@ would let it consume `.psg`-derived trees instead of only GGG's web export. Pack
 `@poe2-toolkit/tree-core@1.0.0`, from sibling `C:\dev\poe2-toolkit` (MIT) — see
 [poe2-toolkit-reference](poe2-toolkit-reference.md). Upstream is rajtik76/poe2-toolkit.
 
-Update 2026-12-11: the UI now depends on `@poe2-toolkit/tree-core@^3.1.1` (2.0.0 earlier that day). In 2.0.0's
-dist, `geometry/orbit.js` no longer claims GGG omits the orbit-radius constants (but `nodePosition`
-still reads only baked `x`/`y`, with no orbital fallback), and `scene/connections.js` now says arcs come
-from the `.psg` and no centre is guessed. So the doc halves of findings 1 and 2 are moot; the
-`ORBIT_RADIUS` fallback was not adopted. Finding 3 still stands: `Scene.centre` is non-optional in
-`types.d.ts`. Not recorded here: whether we sent any of this upstream.
+**Where the findings stand (checked against 2.0.0's dist, 2026-12-11; the UI has moved on to later majors,
+see [dependency-upgrade-policy](dependency-upgrade-policy.md)):** the DOC halves of findings 1 and 2 are
+moot. `geometry/orbit.js` no longer claims GGG omits the orbit-radius constants, and
+`scene/connections.js` says arcs come from the `.psg` and no centre is guessed. The CODE half of finding 1
+was not adopted: `nodePosition` still reads only baked `x`/`y`, with no orbital fallback. Finding 3 still
+stands: `Scene.centre` is non-optional in `types.d.ts`. Not recorded here: whether we sent any of this
+upstream. The sections below quote 1.0.0, the version they were found against.
 
 ## 1. ⭐ The orbit-radius constants DO exist (PR: add them + an orbital `nodePosition` fallback)
 

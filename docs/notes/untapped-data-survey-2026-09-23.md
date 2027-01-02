@@ -1,7 +1,7 @@
 ---
 description: "2026-09-23 survey of UNUSED dat tables, unparsed .csd files and .ot trees at 0.5.5c: found a LIVE bug (17 tablet mods rendered blank; fixed 2026-09-24) plus a ranked list of real PoE2 content vs PoE1 residue, most of it since shipped. Read before re-surveying."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Untapped data survey 2026-09-23
@@ -24,8 +24,7 @@ sanctum_relic (67), expedition_relic (90), character_panel (28). PoE1 residue cs
 sentinel, primordial_altar.
 ✅ FIXED 2026-09-24 (ext `b8acedc`): the tablet csd is now parsed (`OPTIONAL_MERGED_CSD` in resolve-stat-descriptions.ts).
 
-**Real PoE2 content, unbuilt (as reported to the user, not yet decided):**
-Update 2026-12-11, status of this list: timeless pools, SoulCores flags, catalysts, EndgameMaps flavour (ext `5dca02f`),
+**Real PoE2 content that was unbuilt (as reported to the user).** Status of the list: timeless pools, SoulCores flags, catalysts, EndgameMaps flavour (ext `5dca02f`),
 special-map unlocks + WorldAreaLeagueChances (ext `4b5e13d`) and QuestStaticRewards (ext `2151bda`) are SHIPPED;
 EndgameCorruptionMods is SHELVED by the user (2026-11-14). Still unbuilt: EndgameSplinterRecipes, MapDeviceRecipes,
 the reference numbers, Shrines/Strongboxes/TormentSpirits pages, ShapeShiftForms and the planner inputs.
@@ -123,7 +122,7 @@ defines 20 of their 22 stats (2 are `dummy_stat_display_nothing`, blank in game 
 Imprisoned Wisps to `variable` (they share the `UpsideSpecialAzmeriWisp` marker), so the variable rule must ignore
 `*Special*` markers first. Payoff if built: a one-line description for each FIXED relic (Karui Totem "Blessed by
 Kaom", wisps "Contains an Azmeri Spirit", Runic Henge "Adds a random runeshape to all monsters"). Sanctum relics:
-not in our data at all, so nothing blank there either. Update 2026-12-11: BUILT 2026-11-13 (ext `c9f7e0a`, ui `fa47e46`):
+not in our data at all, so nothing blank there either. ✅ BUILT 2026-11-13 (ext `c9f7e0a`, ui `fa47e46`):
 fixed-relic descriptions on /expedition/areas from `relicBlocks`.
 
 **Checked and NOT worth it:** `ActiveSkills.WebsiteDescription` (45 rows, PoE1 lore), `Scarabs`, the Relic

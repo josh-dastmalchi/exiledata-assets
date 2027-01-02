@@ -1,7 +1,7 @@
 ---
 description: "/campaign (289 areas) + /quests fully SHIPPED 2026-07-30 in two batches (base: assets 6422005, ext c6f8807, ui 3f0c9f0; refinements: assets 0222ee3, ext bf2eadb, ui 5de74dd) — per-quest pages, name-based quest slugs, quest rows w/ Act column, Act 5 hidden, Act 6 = Interludes, area art as page background, mechanic areas de-listed. WorldAreas column-subset trap, Act/AreaLevel unmaintained on portal areas, MapPins is the writing, QuestStates.Order runs BACKWARDS, idAliases."
 type: project
-updated: 2026-12-24
+updated: 2027-01-01
 ---
 
 # Campaign & quests feature
@@ -21,10 +21,9 @@ folded in.
 - **ui**: `src/app/features/campaign/` — `act-page`, `area-detail-page`, `quests-page`,
   `campaign-sidebar`, `quest-card` (shared by the act page and /quests), `campaign.service.ts`,
   `campaign.models.ts`. Routes `campaign/act/:act`, `campaign/area/:slug`, `quests`, with prerender
-  params in `app.routes.server.ts`. **Campaign is a TOP-LEVEL nav menu** (entries: Areas, Quests),
-  between Passives and Endgame — see [verify-my-own-wiring-first](verify-my-own-wiring-first.md) for why it started in the wrong place.
-  Update 2026-12-11: no longer a top-level menu. Since 2026-08-02 "Campaign Areas", "Quests" and
-  "Permanent Bonuses" are entries in the Reference group of `NAV_MENUS` (`ui/site-nav.ts`).
+  params in `app.routes.server.ts`. **Nav:** "Campaign Areas", "Quests" and "Permanent Bonuses"
+  are entries in the Reference group of `NAV_MENUS` (`ui/site-nav.ts`) since 2026-08-02; before that
+  Campaign was a top-level menu (see [verify-my-own-wiring-first](verify-my-own-wiring-first.md) for why it started in the wrong place).
 - 6054 prerendered routes (was 5756).
 
 ## ⚠️ The trap that hid the whole feature
@@ -84,12 +83,12 @@ hollow dataset. **Apply this suspicion to any other subset-extracted table** —
   from 4 to 12. The other 3 are `BossRush_Area1..3` (act 10, level 35), which keep `kind: map`.
 - **`kind: 'other'` IS the mechanic-sub-area bucket** — 12 Expedition sub-areas (Smuggler's Den, Sulphur
   Mines…), 2 Abyss boss arenas, + the 2 Incursion rooms. The user's call (2026-07-30): **do not list them
-  on act pages at all.** ⚠️ Consequence: 11 of them are now linked from NOWHERE (the /endgame/expedition
-  page's `areas` are a DIFFERENT set — `ExpeditionSubArea_*Boss` + `ExpeditionLogBook_*`, which aren't in
-  areas.json). Still prerendered + in search. If that's worth fixing, the Expedition page is the home.
-  Update 2026-12-11: fixed the same day. `resolve-expedition.ts` emits them as `encounterAreas` (ext
-  `521c644`, ui `ceef244`), now on `/expedition/areas`; since 2026-07-31 they live at `/atlas/maps/<slug>`
-  ([atlas-feature](atlas-feature.md)). Lost Temple and Vaal Ruins are still linked from nowhere.
+  on act pages at all.** The Expedition ones are linked from `/expedition/areas`
+  instead: `resolve-expedition.ts` emits them as `encounterAreas` (ext `521c644`, ui `ceef244`; that page's
+  older `areas` are a DIFFERENT set, `ExpeditionSubArea_*Boss` + `ExpeditionLogBook_*`, which aren't in
+  areas.json), and since 2026-07-31 their pages live at `/atlas/maps/<slug>`
+  ([atlas-feature](atlas-feature.md)). ⚠️ Lost Temple and Vaal Ruins are still linked from nowhere, though
+  prerendered and in search.
 - **Act 0 is not an act.** It is where the dat files MECHANIC objective rows: eight identically-named
   "The Trial of the Sekhemas" rows (one per Sanctum objective type), plus Trialmaster's Challenge and
   Explore the Temple. Excluded.
@@ -136,11 +135,11 @@ pages); lint + format clean.
   `/quests` **46 → 31 KB gzipped**. Hence the `QuestListRow` type (`Omit<Quest, 'objective'|'steps'|
   'stepsTruncated'>`) so a list view can't read a field its slice doesn't carry. `/quests`' text filter
   therefore does NOT search objective text — deliberate, commented.
-- **Act 5 hidden** via `HIDDEN_ACTS = new Set([5])` in copy-catalog — at the PRESENTATION boundary, so
-  areas.json/quests.json stay complete. It has no areas at all in the dat and no town row. 91 → 86 quests.
-  Update 2026-12-11: `HIDDEN_ACTS` is now DERIVED (an act with no areas is hidden; ui `1ecc4e6`), so Act 5
-  appears by itself once 1.0 data ships its areas. Unreleased acts' quests now show on /quests with a
-  "Not in the game yet" note while reveals are active (`UNRELEASED_ACTS`).
+- **An act with no areas is hidden**: `HIDDEN_ACTS` in copy-catalog is DERIVED (ui `1ecc4e6`), at the
+  PRESENTATION boundary, so areas.json/quests.json stay complete. It began as a hardcoded `[5]` while Act 5
+  had no areas and no town row (91 → 86 quests then); Act 5 shows by itself now that 1.0 ships its areas.
+  Unreleased acts' quests show on /quests with a "Not in the game yet" note while reveals are active
+  (`UNRELEASED_ACTS`).
 - **Act 6 is "Interludes"** everywhere via one `actLabel(act)` helper in campaign.models.ts (six components
   were each deriving it); copy-catalog keeps a matching `actLabelFor` for search records.
 - **`CampaignService` rewritten to the BestiaryService pattern** — every loader reads TransferState and sets

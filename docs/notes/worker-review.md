@@ -1,7 +1,7 @@
 ---
 description: "2026-09-05 full read of exiledata-ui/worker (Hono + D1 + R2 + Workflow + Cron, ~4100 lines, 64 tests): 13 ranked, verified findings. BUILT: #1-#3, #5, #6, #10, #12, #13 and most of #11; #4 probed NOT live; #7 DECIDED (migrations stay manual). Still open: #8 (no test touches a route, SQL or a Workflow), #9 (no status surface for 3 of 4 cron jobs), two #11 leftovers."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Worker review
@@ -14,9 +14,9 @@ UI callers; my spot-checks confirmed #1, #2 and #5 by reading the lines and grep
 **Why:** the worker is the only code running against live D1 and a cron, and it had no pass since the consolidation.
 **How to apply:** #1, #2, #3 are small and protect production; the cost items (#5, #6, #11) are the bulk of D1 work.
 
-## ✅ #1, #2, #3 BUILT 2026-09-05 (ui `9b5084f`, committed not pushed) — #4 onward still open
+## ✅ #1, #2, #3 BUILT 2026-09-05 (ui `9b5084f`)
 
-Update 2026-12-11: status per finding is now marked in the list below. Open: #8, #9, and from #11 only `latestHour`
+Status per finding is marked in the list below. Open: #8, #9, and from #11 only `latestHour`
 (`exchange.ts:346`, used by tests only) plus the orphan `worker/scripts/deploy.mjs`. No `@cloudflare/vitest-pool-workers`
 and no route test exists yet (`worker/test/` holds pure-module tests only).
 

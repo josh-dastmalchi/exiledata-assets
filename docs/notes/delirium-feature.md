@@ -1,13 +1,12 @@
 ---
 description: "/delirium + /delirium/progression + /delirium/simulacrum + /delirium/emotions. SHIPPED (ui 142488e 2026-08-09, ext d3fc2bc 2026-08-10). Delirium's player model is in KeywordPopups, not in any Affliction table. The config-growth changelog regression it re-armed was resolved 2026-08-12."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Delirium feature
 
-Update 2026-12-11: shipped as ui `142488e` (2026-08-09) and ext `d3fc2bc` (2026-08-10), both on
-origin/main. The config-growth hazard below was resolved by the 2026-08-12 chain re-backfill (see
+Shipped as ui `142488e` (2026-08-09) and ext `d3fc2bc` (2026-08-10). The config-growth hazard below was resolved by the 2026-08-12 chain re-backfill (see
 [ritual-feature](ritual-feature.md) and [patch-diff-feature](patch-diff-feature.md)); the amulet instil recipes it defers shipped 2026-08-13
 ([amulet-instilling-recipes](amulet-instilling-recipes.md)).
 

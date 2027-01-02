@@ -1,7 +1,7 @@
 ---
 description: "The top-nav dropdown panels must be ALWAYS RENDERED and hidden with CSS, never behind @if — an @if keeps the site's only page-to-page links out of the DOM, and Googlebot renders but never hovers. Fixed with [class.hidden]; SHIPPED 2026-07-31 in ui 23029b9. Discovery was never broken (sitemap.xml covers all 6190 URLs); internal linking was."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Nav SEO / crawlability
@@ -74,11 +74,10 @@ following a sitemap. Worth stating precisely, because the two problems have diff
     `news-feed`) and `isPlatformBrowser` (`search.service`) — the latter pairs with `takeUntilDestroyed()`,
     which needs an injection context.
   - Also fixed: **`/valuation` was still in `CSR_ROUTES` and `_redirects` long after the route was renamed
-    to `/market`**, so the sitemap advertised a URL resolving to a client-side 404. Keep those two lists in
-    step with `app.routes.server.ts`.
-    Update 2026-12-11: now ONE list. `gen-sitemap.mjs` has no `CSR_ROUTES`; it derives the client routes from
-    the `/index.csr 200` lines in `_redirects` (`csrRoutesFromRedirects`, ui `e62c218`), so only `_redirects`
-    must track `app.routes.server.ts`.
+    to `/market`**, so the sitemap advertised a URL resolving to a client-side 404. There is ONE
+    list now: `gen-sitemap.mjs` has no `CSR_ROUTES` and derives the client routes from the `/index.csr 200`
+    lines in `_redirects` (`csrRoutesFromRedirects`, ui `e62c218`), so only `_redirects` must track
+    `app.routes.server.ts`.
   - Only the three WebGL trees stay `RenderMode.Client` — a canvas has nothing to index (user's call).
 
 Related: [pending-work](pending-work.md), [nav-restructure](nav-restructure.md), [verify-my-own-wiring-first](verify-my-own-wiring-first.md), [exiledata-ui-dev-server](exiledata-ui-dev-server.md).

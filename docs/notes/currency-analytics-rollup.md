@@ -1,7 +1,7 @@
 ---
 description: "Currency history + outlook, all SHIPPED: currency_snapshots per league (0013, rolled out 2026-09-08), the cx_daily rollup back to 0.1 (0015), /market/history charts, and the /market outlook gated per currency by a leave-one-out backtest. Read the fix section for the schema, retention window, and gzip/timeout traps. R2 is the system of record; D1 is a 90-day hourly serving index + the daily rollup."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Currency analytics rollup
@@ -212,12 +212,11 @@ Measured: a day = ~130-300 ms CPU, ~3.3k rows/day all leagues → no `cpu_ms` ch
 **Rollout order (additive, the harvest writes the new columns): apply 0015 remote → push → trigger
 `currency-daily`.** Next: the UI chart page (plain SVG, league picker, 30d/90d/all).
 
-## What is actually missing
+## What was missing before `cx_daily` (kept for the reasoning)
 
-✅ Update 2026-12-11: this section predates the build above. The rollup is `cx_daily` (0015, D1, daily grain,
-every league back to 0.1), and `/currency/:currency/history` now serves `90d`/`all` from it (the hourly table
-only up to 30d, `HOURLY_MAX_WINDOW` in `worker/src/index.ts`), edge-cached, so the unbounded scan below is gone.
-Kept for the reasoning.
+This section predates the build above. The rollup is `cx_daily` (0015, D1, daily grain, every league back
+to 0.1), and `/currency/:currency/history` serves `90d`/`all` from it (the hourly table only up to 30d,
+`HOURLY_MAX_WINDOW` in `worker/src/index.ts`), edge-cached, so the unbounded scan described below is gone.
 
 A **queryable rollup**. ~1,500 gzipped JSON blobs in R2 is the wrong shape for "which move should I make":
 every question means a full scan. The build is a compaction pass - R2 stays the system of record, and a

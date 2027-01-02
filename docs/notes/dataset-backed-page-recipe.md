@@ -1,7 +1,7 @@
 ---
 description: "recipe for adding a new self-contained, dataset-backed feature page to exiledata-ui — bestiary is the canonical template; 5 touchpoints across the two repos"
 type: reference
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Dataset-backed page recipe
@@ -13,24 +13,22 @@ touchpoints, extraction repo → UI repo:
 1. **Resolver** (`exiledata-extraction/dat-export/resolve-<x>.ts`, `npm run resolve:<x>`): read the
    extracted `tables/English/*.json`, emit `../data/<x>.json` with a `provenance` block + `$schema`
    (+ a `<x>.schema.json`). Model on `resolve-monsters.ts` / `resolve-stat-descriptions.ts`.
-2. **Vendor** into the UI: add the file to `FILES` in `dat-export/sync-ui-data.ts`, run
-   `npm run sync:ui` → copies to `exiledata-ui/data-src/` (committed; CI checks out only the UI repo).
-   (Update 2026-12-11: `FILES` is no longer hand-edited; `catalog-inputs.ts` scans copy-catalog.mjs's own
-   reads, so step 3's read IS the registration. `sync:ui` also re-stages `public/data`.)
+2. **Vendor** into the UI: run `npm run sync:ui` → copies to `exiledata-ui/data-src/` (committed; CI
+   checks out only the UI repo) and re-stages `public/data`. There is no file list to edit:
+   `catalog-inputs.ts` scans copy-catalog.mjs's own reads, so step 3's read IS the registration.
 3. **Emit** the served tier: add a block in `exiledata-ui/scripts/copy-catalog.mjs` (near the
    bestiary block) reading `data-src/<x>.json` → write `public/data/<x>.json` (or a subtree). Degrade
    gracefully if the input is missing (optional input pattern). `public/data/` is gitignored/served
    at `/data/*`; `prebuild`/`prestart` run copy-catalog.
-4. **Thin loader service**: `fromTransfer<T>('/data/<x>.json')` first, `http.get` fallback (mirror
-   `bestiary.service.ts` / `catalog.service.ts`) so prerendered pages hydrate without a refetch
-   (`ServerDataInterceptor` inlines any `/data/*` into TransferState during prerender).
-   (Update 2026-12-11: that is now one helper, `loadOnce<T>(url, { apply, fail, label })` as a field
-   initialiser, or `readTransferData` for per-key loaders, both in `interceptors/data-transfer.ts`.)
+4. **Thin loader service**: `loadOnce<T>(url, { apply, fail, label })` as a field initialiser, or
+   `readTransferData` for per-key loaders (both in `interceptors/data-transfer.ts`; mirror
+   `bestiary.service.ts` / `catalog.service.ts`). It reads TransferState first and falls back to
+   `http.get`, so prerendered pages hydrate without a refetch (`ServerDataInterceptor` inlines any
+   `/data/*` into TransferState during prerender).
 5. **Route + nav**: add the lazy route in `app.routes.ts`; a single static page needs NO
    `app.routes.server.ts` entry (the `**` Prerender catch-all covers it — only per-slug detail pages
-   need a `getPrerenderParams`). Add a static `<a routerLink>` in `browse-shell.html`'s `#sectionNav`
-   (covers desktop header + mobile drawer). (Update 2026-12-11: the nav is now data, add an entry to
-   `NAV_MENUS` in `ui/site-nav.ts`, which feeds the header, mobile panel and footer.)
+   need a `getPrerenderParams`). The nav is data: add an entry to `NAV_MENUS` in `ui/site-nav.ts`,
+   which feeds the header, mobile panel and footer.
 
 Verify with a real build: `npm --prefix /c/dev/exiledata-ui run watch` (or one-shot `run build`),
 then inspect `dist/.../<route>/index.html` for rendered content + TransferState inlining. (`watch` now

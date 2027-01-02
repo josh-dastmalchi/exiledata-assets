@@ -1,7 +1,7 @@
 ---
 description: "Passive skill tree — /passives list, /passives/changes, and the /passives/tree WebGL planner, ALL SHIPPED. 2026-08-05: node art + frames now come from the game bundle instead of GGG's half-resolution web export. Every 'uncommitted' note below is from July and long since shipped."
 type: project
-updated: 2026-12-24
+updated: 2027-01-01
 ---
 
 # Skill tree feature
@@ -195,19 +195,14 @@ plus what the allocated nodes grant, via tree-core 3's `pointUsage`/`passivePoin
 99 level points + 24 weapon-set points, per tree-extractor's DATA.md; it was 120, unsourced, until the user
 approved the change on 2026-12-11). Weapon set III (Master at Arms' Manifold Master) came with tree-core 3.
 
-**MISSING DATA — weapon-set passive-point budget (noted 2026-07-15 during the poe2-toolkit audit):** the number of
-weapon-set passive points the game grants is NOT extracted anywhere. It lives in the dat `QuestStaticRewards` table
-in an UNNAMED column (index 1) that the community schema doesn't name — poe2-toolkit shims its schema to name it
-`WeaponPassives` (fetch-intercept in their extract.mjs). Our `config.json` has no `QuestStaticRewards` table and
-`resolve-skilltree.ts` (GGG official export, no dat) never reads it, so `skilltree.json` has no weapon-set (or any)
-point-budget field. Needed before weapon-set allocation can enforce a real cap. To add: include `QuestStaticRewards`
-in config.json, name column 1 (a schema override / the toolkit's shim), and emit the budget. Feature work, not a
-rendering tweak — see `exiledata-extraction/PIPELINE-UPGRADES.md` §4 and [poe2-toolkit-reference](poe2-toolkit-reference.md).
-Update 2026-12-11: the DATA half is done. `QuestStaticRewards` is in `config.json` and decoded by
-`resolve-quest-bonuses.ts` (ext `2151bda`, 2026-11-13; `#7` = weapon-set points, `#1` = passive points,
-totals +24 / +24), shown on `/quests/bonuses` ([quest-permanent-bonuses](quest-permanent-bonuses.md)). The planner still does not
-read it: no weapon-set allocation or point cap in `passives-tree-page.ts`. (PIPELINE-UPGRADES.md §4 still
-calls the table absent; that doc is stale on this point.)
+**Weapon-set passive-point budget: the data is extracted, the planner does not read it.** The number lives in
+the dat `QuestStaticRewards` table in columns the community schema doesn't name (poe2-toolkit shims its schema
+to call one `WeaponPassives`). It is in `config.json` and decoded by `resolve-quest-bonuses.ts` (ext `2151bda`,
+2026-11-13; `#7` = weapon-set points, `#1` = passive points, totals +24 / +24), shown on `/quests/bonuses`
+([quest-permanent-bonuses](quest-permanent-bonuses.md)). `resolve-skilltree.ts` (GGG official export, no dat)
+never reads it, so `skilltree.json` has no point-budget field, and `passives-tree-page.ts` has no weapon-set
+allocation or point cap. That is feature work, not a rendering tweak; see
+[poe2-toolkit-reference](poe2-toolkit-reference.md).
 Ascendancy-disc bg size (`disc.size.width*2`) was user-confirmed OK 2026-07-12.
 Also: keep the extraction `skilltree-versions` manifest version in lockstep with poe2-skilltree-export HEAD when
 vendoring a new patch (Track A resolver + Track B vendor read different repos).

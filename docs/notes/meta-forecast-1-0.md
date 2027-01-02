@@ -1,7 +1,7 @@
 ---
 description: "2026-12-10 started: forecast which ascendancies/skills will be strong in 1.0 from the patch notes + the Forbidden Rites meta. Scope, data source and decisions."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # 1.0 meta forecast
@@ -45,9 +45,9 @@ decoded and self-checked. First notes-only forecast delivered. **Open for launch
 Unique item: X" lines carry NO numbers (Cadiro's Gambit, Brass Dome, Adonia's Ego, Headhunter, Sacred
 Flame, Alpha's Howl, The Taming...) and the tree JSON ships "shortly before release": both resolve from
 the 1.0 data diff, not the notes.
-Update 2026-12-11: the tree half is in. GGG's 1.0.0 tree export was vendored 2026-12-10 (assets `06a09cb`,
-ext `51d4101`; `data/skilltree.json` reports 1.0.0). The unique numbers still wait on the 1.0 dat
-extraction: the dat datasets (`base-items.json`, `monsters.json`, ...) still carry provenance 0.5.5h.
+Both inputs have arrived since: GGG's 1.0.0 tree export was vendored 2026-12-10 (assets `06a09cb`, ext
+`51d4101`), and the dat datasets are on the 1.0 line (1.0.1.3 as of 2027-01-01), so the unique numbers can
+be read from the data diff.
 
 **Matcher lessons (v2, user caught v1 missing Spirit Walker's Loyalty-stacking fix):** include SUPPORT gems
 (poe.ninja `allskills` dim: the biggest misses were supports, many "Can no longer be obtained"); strip

@@ -1,7 +1,7 @@
 ---
 description: "PoE2 gold: 9 dat tables wired 2026-07-28 — respec/gem-level/gem-quality/inherent-skill curves are EXACT, but the trade gold-FEE formula is not in the dat (only its per-base/per-mod/per-unique inputs)"
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Gold economy data model
@@ -56,11 +56,10 @@ automatically (item/mod slices use a **denylist**) — but the **augments slice 
 
 **UI direction (decided 2026-07-28): NO `/gold` page.** When gold is surfaced it goes on **each item's
 detail page** as another data row, alongside the item's other stats — not as a standalone economy/
-reference section. Deferred for now: nothing UI-side is built or wired yet. Don't re-propose a `/gold`
-hub. The two loose ends to pick up whenever it IS surfaced: thread `goldPrice` into the uniques-in-item-
-slice path, and add `goldPrice` to the augments slice's allowlist.
-Update 2026-12-11: still no gold row on item detail pages. The only place the UI shows gold is the
-wombgift price on the `/breach` overview (`breach-overview-page.html`, "Planted with X · N gold").
+reference section. Deferred: there is still no gold row on item detail pages (the only gold the UI
+shows is the wombgift price on the `/breach` overview, `breach-overview-page.html`, "Planted with X · N
+gold"). Don't re-propose a `/gold` hub. The two loose ends to pick up whenever it IS surfaced: thread
+`goldPrice` into the uniques-in-item-slice path, and add `goldPrice` to the augments slice's allowlist.
 
 See [exiledata-ui-data-tiers](exiledata-ui-data-tiers.md), [game-data-first](game-data-first.md), DATA-CATALOG.md "Gold: the inputs are shipped, the
 formula is not".

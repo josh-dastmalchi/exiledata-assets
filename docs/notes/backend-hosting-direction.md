@@ -1,7 +1,7 @@
 ---
 description: "SETTLED and EXECUTED: dynamic backend = Cloudflare Worker + D1 + R2 + Cron, not the .NET/Azure API (exiledata-api, built but never deployed). The one piece still UNBUILT is GGG OAuth / user filter upload, blocked on developer-API creds."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Backend hosting direction
@@ -31,12 +31,11 @@ mounted same-origin at `/api/*` (never an `api.` subdomain — same-origin means
 cookie). `service:cxapi` (currency) is confidential-only + client_credentials. Secrets go in Worker secrets
 or a gitignored `.env`, never into a session.
 
-⚠️ **The Phase-0 code for this lives in `/c/dev/exiledata-worker`, which is RETIRED AND DANGEROUS** — do not
-deploy it, do not treat it as the live worker. See [retired-worker-disarmed](retired-worker-disarmed.md). Worker code now lives in
-`exiledata-ui/worker/`.
-Update 2026-12-11: that Phase-0 code was carried into the live worker at the consolidation: `/auth/poe/login`,
-`/auth/poe/callback`, `/me`, `/characters`, `/filters` (GGG proxy) are in `exiledata-ui/worker/src/index.ts`,
-inert behind `isConfigured()` until the four secrets exist. What is still missing is the credentials and any UI.
+The Phase-0 code for this is in the live worker: `/auth/poe/login`, `/auth/poe/callback`, `/me`,
+`/characters`, `/filters` (GGG proxy) are in `exiledata-ui/worker/src/index.ts`, inert behind
+`isConfigured()` until the four secrets exist. What is still missing is the credentials and any UI.
+⚠️ It was written in `/c/dev/exiledata-worker`, which is **RETIRED AND DANGEROUS**: do not deploy it, do not
+treat it as the live worker. See [retired-worker-disarmed](retired-worker-disarmed.md).
 
 ⚠️ The currency work that grew out of this shipped as `/market`, NOT as the `/exchange` section described in
 the original plan — `features/exchange/` was folded into `features/valuation/` on 2026-08-05. See

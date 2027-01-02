@@ -1,7 +1,7 @@
 ---
 description: "In-game PoE2 tooltip styling for item/gem/augment detail pages — ItemFrame component + header art"
 type: project
-updated: 2026-12-24
+updated: 2027-01-01
 ---
 
 # In-game item frame
@@ -14,9 +14,9 @@ Detail pages (`item-detail`, `gem-detail`, `augment-detail`) render as **in-game
 
 **Subtitle policy (matches screenshots):** unique→base type (2-line), basic item→class (2-line), gem→none (1-line, type+tags shown in body), currency→none (1-line). Verified in built HTML: unique 429, basic 2076, gem-single 755, currency-single 250, zero double gem/currency.
 
-**Body styling:** centred sections split by `tt-sep` (new @utility in styles.css — a faded full-width divider). Labels `text-neutral-500`, values `text-modrequirement`; implicit/enchant/flask/currency-effect in `text-modenchanted`; explicit/unique mods in `text-modtext`; flavour italic `text-unique`. Tags + mod-pool link kept OUTSIDE the frame (not part of the in-game tooltip). Detail pages stay `@defer (hydrate never)` — frame renders statically, bg images load client-side from CSS.
+**Body styling:** centred sections split by `tt-sep` (new @utility in styles.css — a faded full-width divider). Labels `text-neutral-500`, values `text-modrequirement`; implicit/enchant/flask/currency-effect in `text-modenchanted`; explicit/unique mods in `text-modtext`; flavour italic `text-unique`. Tags + mod-pool link kept OUTSIDE the frame (not part of the in-game tooltip). Detail bodies are `@defer (hydrate on hover; hydrate on interaction)` seeded from TransferState (first `hydrate never`; see [detail-body-hydration-seed](detail-body-hydration-seed.md)): the frame renders statically, bg images load client-side from CSS.
 
-Update 2026-12-11: `FrameRarity` now also has `magic` and `rare` (for the /reveals example items, ui `1768096`; foil still unused), plus a `FrameSymbol` (`vaal` / `desecrated`) drawn on both header caps (ui `961bf6d`). The detail bodies are no longer `hydrate never`: they are `@defer (hydrate on hover; hydrate on interaction)` seeded from TransferState, see [detail-body-hydration-seed](detail-body-hydration-seed.md).
+`FrameRarity` also has `magic` and `rare` (for the /reveals example items, ui `1768096`; foil still unused), plus a `FrameSymbol` (`vaal` / `desecrated`) drawn on both header caps (ui `961bf6d`).
 
 Scope: detail pages only (item cards left as compact list tiles). Built green (3624 routes). See [uniques-feature](uniques-feature.md), [exiledata-ui-data-tiers](exiledata-ui-data-tiers.md).
 

@@ -1,7 +1,7 @@
 ---
 description: "The 2026-07-16 sibling-repo audit: what shipped (vendored BC7/DDS decoder, PoB range merge, gem-preferring stat wording), and three CLOSED decisions not to re-litigate. The one pending item (weapon-set/passive-point budget) now comes from the dat (QuestStaticRewards, 2026-11-13); only the tree consuming it is unbuilt."
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Pipeline upgrades status
@@ -18,15 +18,14 @@ stat wording** ("25% increased Minion Attack Speed", not "Minions have…") for 
 unchanged; and PoB-mirrored **stat handlers**, including a ÷10000 ordering bug that had rendered
 "recover 1000%…" for 1%.
 
-### ⏳ The only thing still pending
+### Nothing pipeline-side is pending
 
-**Weapon-set / passive-point budget from PoB's `QuestRewards.lua` (= 24)** — resolves the open gap in
-[skilltree-feature](skilltree-feature.md).
-Update 2026-12-11: the PoB source is SUPERSEDED. The dat has the number: `QuestStaticRewards` `#7` = weapon-set points,
-`#1` = passive points, 24 + 24, extracted 2026-11-13 (ext `2151bda`, `data-src/quest-bonuses.json`, /quests/bonuses;
+The last item was the **weapon-set / passive-point budget**, first planned from PoB's `QuestRewards.lua` (= 24).
+The dat has the number: `QuestStaticRewards` `#7` = weapon-set points, `#1` = passive points, 24 + 24, extracted
+2026-11-13 (ext `2151bda`, `data-src/quest-bonuses.json`, /quests/bonuses;
 [quest-permanent-bonuses](quest-permanent-bonuses.md)). What is still unbuilt is the tree USING it: no budget field in
-`skilltree.json` and no cap in `passives-tree-page.ts` (weapon sets are passed as `{}`). That is tree feature work, not a
-pipeline item.
+`skilltree.json` and no cap in `passives-tree-page.ts` (weapon sets are passed as `{}`). That is tree feature work
+([skilltree-feature](skilltree-feature.md)), not a pipeline item.
 
 ### ❌ Closed — do not re-litigate
 

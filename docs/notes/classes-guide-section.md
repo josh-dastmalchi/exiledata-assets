@@ -1,7 +1,7 @@
 ---
 description: "The /classes guide section — per-ascendancy read-only tree + node list; build layout + follow-ups"
 type: project
-updated: 2026-12-11
+updated: 2027-01-01
 ---
 
 # Classes guide section
@@ -61,9 +61,9 @@ against the built scene:
    caught). firstBaseline: `y<0 ? anchorY+size : anchorY - size*0.2 - (nLines-1)*lineHeight`.
 
 Key decisions: node list = EVERY node from the same tree-data.json scene (browser-only, matches the
-visual), not the notables-only nodes.json. Tree data is the 0.5.2 GGG export (current; trees don't
-change mid-major). (Update 2026-12-11: now the 1.0.0 export, vendored 2026-12-10 in assets `06a09cb`;
-/classes reads the `ascendancy-tree-data.json` slice, see below.) Sidebar taxonomy from `skilltree/index.json` (guarantees renderable in the visual).
+visual), not the notables-only nodes.json. Tree data is the GGG export (the 1.0.0 one, vendored
+2026-12-10 in assets `06a09cb`; trees don't change mid-major), and /classes reads the
+`ascendancy-tree-data.json` slice of it, see below. Sidebar taxonomy from `skilltree/index.json` (guarantees renderable in the visual).
 Class/ascendancy icons: see [class-ascendancy-icons](class-ascendancy-icons.md).
 
 FOLLOW-UP — DONE 2026-07-23 (data-derived ASCENDANCY CHANGES): built the geometry-free ascendancy diff
@@ -72,35 +72,23 @@ snapshots 0.1.0→0.5.4c, unlike the 0.5-only tree export). See [patch-diff-feat
 section". It REPLACED the curated Spirit Walker/Martial Artist overlay in [home-since-major-rollup](home-since-major-rollup.md)
 (now data-derived + linked), added an `Ascendancies` section to /changes, and dropped an
 `<app-entity-history>` "Patch history" block onto /classes/:ascendancy. SHIPPED 2026-07-23 (ext 9bd880c,
-ui d44e922). Still open: passive NODES have no detail page yet (a future /passives node page would let
-/classes node titles link out); and /classes loads the full 5.2MB tree-data.json to render ~8 nodes
-(pre-slice follow-up — see [ascendancy-diff-feature](ascendancy-diff-feature.md)).
-Update 2026-12-11: both closed. The tree-data slice shipped 2026-07-23 (assets `cff2687`, ui `030d016`,
-~5.1 MB to 0.37 MB). Notable and keystone detail pages shipped 2026-08-13 (`/passives/notables/:slug`,
-`/passives/keystones/:slug`), but for BASE-TREE nodes only, so ascendancy node titles on /classes still
-have nothing to link to.
+ui d44e922). Its two follow-ups are closed: the tree-data slice shipped 2026-07-23 (assets `cff2687`, ui
+`030d016`, ~5.1 MB to 0.37 MB; see [ascendancy-diff-feature](ascendancy-diff-feature.md)), and notable
+and keystone detail pages shipped 2026-08-13 (`/passives/notables/:slug`, `/passives/keystones/:slug`).
+Those cover BASE-TREE nodes only, so ascendancy node titles on /classes still have nothing to link to.
 
-FOLLOW-UP — ALTERNATE ASCENDANCIES (parked 2026-07-22): Abyssal Lich (Witch3b) and other "alternate"
-ascendancies (Pathfinder alternates, per-class node swaps) render EMPTY. Root cause is the LIBRARY, not
-our code: `@poe2-toolkit/tree-core`'s `normalizeGggTree` reads the raw `skillOverrides` table but
+ALTERNATE ASCENDANCIES (fixed in the app, ui `edf0822`, 2026-11-13): Abyssal Lich (Witch3b) and other
+"alternate" ascendancies (Pathfinder alternates, per-class node swaps) used to render EMPTY. Root cause
+is the LIBRARY: `@poe2-toolkit/tree-core`'s `normalizeGggTree` reads the raw `skillOverrides` table but
 DELIBERATELY keeps only the `generic_attribute` (Str/Dex/Int) overrides and filters out the
-alternate-ascendancy/node-swap ones (see its own comment in
-`C:\dev\poe2-toolkit\packages\poe2-tree-core\src\ggg\normalize.ts` ~line 314). The raw tree-data.json
+alternate-ascendancy/node-swap ones (its own comment in `src/ggg/normalize.ts`). The raw tree-data.json
 DOES contain Abyssal Lich (classes[].ascendancies Witch3b + its nodes in `skillOverrides`, e.g. "Rupture
-the Flesh"). We OWN the lib source (sibling monorepo `C:\dev\poe2-toolkit`, MIT, workspace
-`packages/poe2-tree-core`; UI depends on npm ^0.4.3) — so the fix belongs in the library normalizer
-(applies to both the SVG /classes view and the Pixi /passives/tree planner). For now /classes shows a
-graceful "Not Yet Supported" message; the other 22 ascendancies work. Don't reverse-engineer overrides
-in the app layer — fix the normalizer. **PLANNED: open a PR to poe2-tree-core (sibling repo) adding
-alternate-ascendancy support** (apply the `skillOverrides` for Witch3b-style variants onto their base
-layout in `normalizeGggTree`), then bump the UI's `@poe2-toolkit/tree-core` dep.
-
-Update 2026-12-11: the library PR did not happen; the fix landed in the APP layer instead (ui `edf0822`,
-2026-11-13, "1.0 prep"), against the advice above. `features/skill-tree/override-nodes.ts`
-(`withOverrideNodes`) merges the `skillOverrides` targets position-free, and an ascendancy that REPLACES
-another (Abyssal Lich on the Lich's disc) now plays on the replaced one's nodes in both /classes and the
-planner. The file says it becomes a no-op once tree-core handles it. The UI is on tree-core `^3.1.1`.
+the Flesh"). `features/skill-tree/override-nodes.ts` (`withOverrideNodes`) merges the `skillOverrides`
+targets position-free, and an ascendancy that REPLACES another (Abyssal Lich on the Lich's disc) plays on
+the replaced one's nodes in both /classes and the planner. The file says it becomes a no-op once
+tree-core handles it.
 **Decision 2026-12-11 (user): keep fixing these in the app** and look for the real fix at each update; the
-"fix the normalizer / open a PR" plan above is retired. The live list is [app-side-upstream-fixes](app-side-upstream-fixes.md).
+first plan (a PR to the library normalizer, no app-layer workaround) is retired. The live list is
+[app-side-upstream-fixes](app-side-upstream-fixes.md).
 "Not Yet Supported" still exists as the fallback in `ascendancy-detail.ts`; whether any ascendancy still
 hits it with the 1.0.0 export was not checked.

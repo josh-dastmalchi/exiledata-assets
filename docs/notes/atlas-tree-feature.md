@@ -1,7 +1,7 @@
 ---
 description: "/atlas/tree — the 573-node atlas PASSIVE tree through the same tree-core + Pixi view as /passives/tree. SHIPPED 2026-08-02 (assets fdbc2a2+af7030e, ext 4cd9de7, ui 2aaf0fc). Sub-trees are framing buttons, not separate data. Reusing the renderer needed only 2 changes; the work was the .psg geometry. Also holds the hard-won sprite lessons: draw-size-derived caps, content-hashed sheets, per-tree bundle frames, and THREE separate causes of header seams."
 type: project
-updated: 2026-12-24
+updated: 2027-01-01
 ---
 
 # Atlas tree feature
@@ -122,7 +122,7 @@ a centred title, then an optional small-caps gold qualifier line, then the stat 
   and [ingame-item-frame](ingame-item-frame.md) already does 3-slice header art for item tooltips, so reuse that idea.
 - The area-level line is derived — see the section above.
 
-`PsgTreePage` now renders it: a 3-slice header bar with the title centred, then the gold small-caps
+`TreeShell` now renders it: a 3-slice header bar with the title centred, then the gold small-caps
 qualifier (level line, else the requirement), then the effect lines, then for a choice node the
 "reallocated at any time" italic and a NUMBERED option list. Semi-transparent (`bg-black/72`) as in game.
 All text is **Fontin** — `font-mod-regular` for the title/body/options, `font-mod` (Fontin SmallCaps) for
@@ -216,7 +216,7 @@ stop reading against a full-strength painting.
 slot — if a start node is even drawn, it must be invisible or behind that slot"*. Measured: the 5 roots are
 **400–610 world units away** from their Womb (not co-located), carry no icon and no stats, and each connects
 to nothing but its Womb — so they were rendering as five empty frames floating beside the tree. They are
-genuinely in the `.psg`, so the resolver **keeps** them and flags `isHidden`; `PsgTreePage` strips hidden
+genuinely in the `.psg`, so the resolver **keeps** them and flags `isHidden`; `TreeShell` strips hidden
 nodes **and their connections** before `buildScene` (a surviving edge to a removed node would make tree-core
 place a connection to nothing). Sub-tree framing bounds now cover only what is drawn, and are padded to a
 **900-unit minimum** — the unfinished Breachstone Womb has ONE visible node and a zero-size rect gives the
@@ -244,16 +244,16 @@ generalise "roots are hidden" across trees.
   It's a separate tabbed panel, the old "Atlas v2" task, BUILT 2026-08-02 as `/atlas/masters` (ui
   `c801f9e`; see [atlas-feature](atlas-feature.md)). Don't conflate them.
 
-## ⭐ The page is now SHARED — `features/skill-tree/psg-tree-page.ts`
+## ⭐ The page is now SHARED — `features/skill-tree/tree-shell.ts`
 
 When [breach-skill-tree](breach-skill-tree.md) landed 2026-08-01 the second `.psg` tree would have been a ~95% copy of
-`atlas-tree-page.ts`, so the page was extracted into **`PsgTreePage`** (inputs: `treeUrl`, `spriteDir`,
+`atlas-tree-page.ts`, so the page was extracted into **`TreeShell`** (`features/skill-tree/tree-shell.ts`;
+named `PsgTreePage` until ui `2d88a0e`, 2026-08-05; inputs: `treeUrl`, `spriteDir`,
 `treeName`, `backLink`, `backLabel`). `atlas-tree-page.ts` and `genesis-tree-page.ts` are now ~30-line
 wrappers that only set those five inputs and their page title. Everything structural — tooltip anchoring
 + edge flipping, the touch toggle, search highlighting (including inside `choices`), sub-tree framing —
 lives in one place.
-Update 2026-12-11: `PsgTreePage` was renamed **`TreeShell`** (`features/skill-tree/tree-shell.ts`, ui
-`2d88a0e`, 2026-08-05); read every `PsgTreePage` in this note as `TreeShell`. It also gained two things the atlas tree alone didn't need: rendering a node's
+It also gained two things the atlas tree alone didn't need: rendering a node's
 `choices` under "Choose one", and disabling the framing button for a sub-tree with **no bounds** (the
 Genesis Tree's empty Breachstone Womb).
 
@@ -305,7 +305,7 @@ repeating for the Genesis tree.
   MasteryBlank rect sampled from the stale 636×76 sheet spans two of its sprites. The files on disk were
   perfectly consistent; only the browser's pair was mismatched. Fixed by emitting
   **`icons.<contenthash8>.webp`** plus a top-level **`atlases: { icons: '<file>' }`** in the manifest,
-  deleting superseded sheets, and having `PsgTreePage` read the filename from the manifest
+  deleting superseded sheets, and having `TreeShell` read the filename from the manifest
   (`?? 'icons.webp'` fallback). Now the image URL changes with its bytes, `immutable` is true instead of
   a lie, and a manifest can only be read against the sheet it was built with — the user's broken view
   self-heals on a plain reload.
@@ -315,20 +315,19 @@ repeating for the Genesis tree.
   are deleted. Three consumers updated: `tree-scene.service.ts`, `passives-tree-page.ts` (both had to be
   **re-ordered — the manifest must land BEFORE the sheets it names**, so only the raw export can still be
   fetched in parallel with it) and `tree-scene`'s `atlasUrl()`/`ensureClassAtlas()`, which the `/classes`
-  ascendancy node lists use for CSS-cropped icons. `PsgTreePage` already read `atlases`.
+  ascendancy node lists use for CSS-cropped icons. `TreeShell` already read `atlases`.
   ⚠️ **This cutover has an INVERTED deploy order — ship the UI BEFORE the assets repo.** See
   [local-dev-and-deploy](local-dev-and-deploy.md); the short version is that the new loaders fall back to `<id>.webp` so they work
   against either manifest, while the deployed UI hardcodes it and would 404 the moment those files vanish.
   **General rule: two files that must agree cannot be cached independently — version the one whose name
   the other carries.**
 - ui: `features/endgame/atlas/atlas-tree-page.ts` (subfolder since 2026-09-05), the 2 tree-view.ts edits, `MechanicLink.newTab` +
-  the divider branch in `mechanic-sidebar.ts`, route + `app.routes.server.ts` + `public/_redirects`
-  (⚠️ a `RenderMode.Client` route needs BOTH), a copy-catalog block → `data/atlas-tree/tree.json`, and
-  `/passives/tree` + `/atlas/tree` added to `gen-sitemap.mjs`'s `CSR_ROUTES` (both visual trees were
-  absent from the sitemap entirely — see [nav-seo-crawlability](nav-seo-crawlability.md)).
-  Update 2026-12-11: `mechanic-sidebar.ts` is now `ui/section-rail.ts` (ui `d4a4475`), and
-  `gen-sitemap.mjs` has no `CSR_ROUTES` list any more: `csrRoutesFromRedirects()` derives the
-  client-rendered routes from the `/index.csr 200` rules in `public/_redirects`.
+  the divider branch in the section rail (`ui/section-rail.ts` since ui `d4a4475`), route +
+  `app.routes.server.ts` + `public/_redirects` (⚠️ a `RenderMode.Client` route needs BOTH), a copy-catalog
+  block → `data/atlas-tree/tree.json`, and the sitemap: both visual trees were absent from it entirely
+  (see [nav-seo-crawlability](nav-seo-crawlability.md)). `gen-sitemap.mjs` now derives the client-rendered
+  routes from the `/index.csr 200` rules in `public/_redirects` (`csrRoutesFromRedirects()`), so there is
+  no list to keep in step.
 
 ## ⭐ EACH TREE NOW DRAWS ITS OWN FRAMES, FROM THE BUNDLE (2026-08-01)
 
