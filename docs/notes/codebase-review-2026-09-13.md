@@ -1,7 +1,7 @@
 ---
 description: "2026-09-13 whole-codebase improvement pass: first-ever review of the Angular app (30k lines, 6 spec files) plus a re-verification of the open worker items and the build/deploy/repo layer. 14 verified app findings, 6 worker items, sitemap lastmod, git packing. BUILT: app #1-#7, sitemap lastmod, git gc, worker #10/#11/#12. Still open: app #8-#14, worker #8/#9."
 type: project
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Codebase review 2026-09-13
@@ -41,13 +41,13 @@ including the one change made beyond a filed finding, in [ship-history](ship-his
    purpose, and the `tagBtn` class string is still declared in both skills and supports pages.
    Tri-state tag filter (`cycleTag`/`tagStateClass`/`tagBtn`) byte-identical in skills + supports pages, a third variant in
    items/mods; the Set-toggle idiom appears 7 more times.
-8. External-link SVG inlined 3x (browse-shell x2, section-rail, the latter without aria-hidden) while `ui/icon.ts` ships it.
+8. ✅ BUILT (`3df70c0`): replaced all 3 inlined external-link SVGs (`browse-shell` x2, `section-rail`) with `<app-icon>`.
 9. `gem-detail.ts:228` resets a signal via `effect`; `linkedSignal` is the idiom (used once in the app already).
 10. Cheap untested pure modules: `isStaleChunkError`, `createSortState`, `line-diff` (LCS), `parseRichText`, `weaponStatRows`,
     `perSpirit`, valuation `fmtNum/fmtPct`, `actLabel/byProgression`, `viewport.ts` (header says kept DOM-free to be
     testable), `class-slug.ts` (shared with prerender enumeration), `categoryLinks`.
 11. Write-only `SearchService.loading`; `query(term, facet)` never passed a facet; 5 over-exports.
-12. Four surfaces still bypass `panel`/`field` (mobile-nav-opener is shared chrome).
+12. ✅ BUILT (`3df70c0`): `browse-frame`, `vendor-recipes-page`, `filter-page`, `news-feed`, `notes-page` TOC, and `mobile-nav-opener` moved onto `panel`/`field`/`FilterBar`.
 13. `inline-block` legend dots in `passives-tree-page.ts:216-225` (only layout-convention hits in the app).
 14. Em dashes: zero in copy or TS strings; pervasive in comments (75 template comment lines, hundreds of TS lines).
 
