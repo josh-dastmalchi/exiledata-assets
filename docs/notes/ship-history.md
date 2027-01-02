@@ -1,7 +1,7 @@
 ---
 description: "Ship log, newest first: what shipped when (commits, counts, build ids) and the traps and corrections found on the way. Split out of pending-work.md on 2027-01-01. Grep it for a date, commit, version or keyword; do not read it whole (about 150 KB)."
 type: project
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Ship history
@@ -11,6 +11,9 @@ behind them. Add one section at the top per ship. A status inside a section is a
 sections and `Update` lines supersede it. Several sections hold traps that are not written anywhere else (D1
 reclaims space on a table DROP; a 7429 on heavy DDL means it committed; never pass `--pages` to `npm run notes`;
 diff the built sitemap against the live one), so search here before repeating an investigation.
+
+## ✅ 2027-01-02: 1.0.1 Hotfix 10: notes only, NO data change (no label, no extract; ext `4d4cab7`, ui `ac52258`)
+Post 39171 (Hotfix 10, Jan 2: server-side reduction of enemy Veteran/Elite troop bonuses from 50%/100% to 5%/10%, client still displays 50%/100%). Steam install remains on build 27775983 with data depot 2694491 unchanged (`929911663210155425`, the extracted 1.0.1.3). Done: `npm run notes -- --refetch-posts` + `sync:ui` (ext `data/patch-notes.json` + `patch-notes-raw/post-39171.json`, ui `data-src/patch-notes.json`). Reverted 27 older raw posts that only had `commentCount` churn. Prod UI build green (9020 prerendered routes, sitemap 7852 URLs, +0/-0 vs live). No assets deploy.
 
 ## ✅ 2027-01-01: hono 5.0.8 TAKEN and PUSHED (ui `335f1d2`; user said yes)
 `hono ^5.0.8` (was 4.13.24), `package.json` + lockfile only. Typecheck and the 147 worker tests pass, and a
