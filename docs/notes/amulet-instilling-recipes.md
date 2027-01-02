@@ -87,7 +87,7 @@ number as bits, never as "schema v3".
 ⚠️ **Adding these tables to `config.json` feeds the ARMED config-growth regression** — more tables
 means `catalog-reresolve` breaks for older snapshots and a `changelog` run marks every transition
 `driftExposed`. Remedy before any changelog run: `npm run backfill:chain -- --stale` (~16 min, 0
-downloads). See [pending-work](pending-work.md) and [patch-diff-feature](patch-diff-feature.md).
+downloads). See [ship-history](ship-history.md) and [patch-diff-feature](patch-diff-feature.md).
 
 ⚠️ **`tables/English/` does not exist locally** — the tables are not extracted right now, so this needs
 an export run before any resolver work. Extraction npm prefix is

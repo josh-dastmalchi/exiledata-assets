@@ -1,7 +1,7 @@
 ---
-description: "What's deliberately HELD back in the three repos and why (typescript ~6.0 blocked by Angular's peer range; @types/node ^24 in dat-export), the npm-audit finding that must NOT be 'fixed', and the tarball-diff method that catches a minor bump silently moving behaviour."
+description: "What's deliberately HELD back in the three repos and why (typescript ~6.0 blocked by Angular's peer range; @types/node ^24 in dat-export), the npm-audit finding that must NOT be 'fixed', and the tarball-diff method that catches a minor bump silently moving behaviour. 2027-01-01: hono 5.0.8 TAKEN (ui `335f1d2`) after a real-route probe on v4 vs v5 came back identical; hono v4 support ends April 2027."
 type: reference
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Dependency upgrade policy
@@ -134,6 +134,25 @@ literal; POST bodies use `c.req.text()`; worker tsconfig is already `moduleResol
 rewrite was the risk (auth = `app.use('/characters/*', requireSession)`), and since the worker tests never
 touch a route, it was checked by running our route table through v4 and v5 side by side: IDENTICAL
 middleware coverage and statuses. Migration guide: `honojs/hono` `docs/MIGRATION.md`.
+
+**hono 5.0.8 TAKEN 2027-01-01 (ui `335f1d2`, pushed on the user's yes; `^5.0.8`, package.json + lockfile only).**
+Why now: v4 gets security fixes only, and only until the end of April 2027
+(honojs/hono #5707; they publish under the `latest-4` tag, 4.13.28 today). Read the migration guide and the 5.0.1 to
+5.0.8 notes: nothing touches us (no `c.req.json()`, no keyless `c.req.query()`, no signed-cookie helpers, no adapters,
+only trailing `/*` wildcards, no regex params, no `secureHeaders`/`etag`/`timing`/`poweredBy` middleware, which is what
+5.0.8's "immutable headers" fix was about, not `cors()`). `typecheck:worker` clean, 147 worker tests pass.
+- ⭐ **The gate that matters, since no test touches a route: probe the REAL app under `worker:dev` on both versions.**
+  61 requests, each sent twice behind a per-capture `_cb=` cache-buster (so pass 1 is an edge-cache miss and pass 2 a
+  hit in both captures) plus an `If-None-Match` replay wherever an ETag came back: 131 responses, status + 14 headers +
+  body compared. v4 vs v5: 127 identical, 4 differ only by a `now`/`time` timestamp. It covered 401 on every
+  session-gated shape (`/characters/a/b`, encoded slash, trailing slash), 404s, preflights (204), cached CORS hits
+  (an immutable Cache API response passing through `cors()`), HEAD, and 304s, on real local data (`/currency/pairs`
+  678 KB). The OAuth routes answer 503 `not_configured` locally on both, so the cookie path past that gate is the one
+  thing unprobed; we use only unsigned `getCookie`/`setCookie`/`deleteCookie`.
+- The probe was a scratch script (not kept). It is the closest thing to a route test the worker has
+  ([worker-review](worker-review.md) #8); rebuild it the same way for the next hono major.
+- Seen in passing, NOT hono and not shipped: `npm audit` in ui is back to 5 (3 high: `ws` under wrangler -> miniflare,
+  no fixed wrangler yet; 2 moderate: minimatch 11, fixable). Dev tooling only; take it at the next `npm update` sweep.
 
 **2026-12-13 upstream sweep** (lockfiles only, the PoE2 libs only; the general `npm update` was NOT run):
 **tree-core 3.1.1 → 3.5.1** TAKEN: all additive per its CHANGELOG (class catalog, hub art, `shownNode`,

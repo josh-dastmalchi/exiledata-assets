@@ -1,6 +1,7 @@
 ---
 description: "Augments page (/augments) data model — runes/soul cores/idols, per-slot effects from SoulCoreStats.StatCategory"
 type: project
+updated: 2026-12-11
 ---
 
 # Augments data model

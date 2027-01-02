@@ -1,6 +1,7 @@
 ---
 description: "Write ad-hoc/tooling scripts in node/JS-TS, not python"
 type: feedback
+updated: 2026-12-11
 ---
 
 # Prefer node scripts

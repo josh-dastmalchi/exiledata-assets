@@ -1,6 +1,7 @@
 ---
 description: "User's CSS layout preference for UI containers — prefer grid over flex"
 type: feedback
+updated: 2026-12-11
 ---
 
 # UI container grid preference

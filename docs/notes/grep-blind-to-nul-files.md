@@ -35,4 +35,4 @@ name it or escape it.** If a code block needs to show one, write `<NUL>` or the 
   `dat-export/check-nul.ts`. Generated data (`data-src/`, `public/`) is not scanned, so it can still hide one.
 - Related, same family: trusting a regex over HTML attribute order (the retracted "Atlas rail is missing"
   finding), and a `>Uniques<` probe that matched the NAV rather than the page. **When a probe returns a
-  surprising NEGATIVE, re-derive the probe before believing it.** See [pending-work](pending-work.md).
+  surprising NEGATIVE, re-derive the probe before believing it.** See [ship-history](ship-history.md).

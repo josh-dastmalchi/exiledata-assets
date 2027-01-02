@@ -62,9 +62,10 @@ details + ~110 views). The generic route is 3-segment so it never shadows the 2-
 and stashes its index+slice into `TransferState`. On the client `CatalogService` reads those **straight
 from TransferState synchronously** (`fromTransfer()`), not via async HttpClient — required because the
 nav chrome is data-driven, so an async read flashed empty before hydrating. The browser fetches no
-`/data` on initial load. `npm run build` prerenders ~866 routes → deploy the static `browser/` folder (like the
-assets SWA), no Node server. Prod first load ≈ 98 KB gz (88 KB cached framework); static TTFB ~2 ms.
+`/data` on initial load. `npm run build` prerenders every route (~7,900 now) into the static `browser/`
+folder, which the Cloudflare Worker serves as assets: no Node server. Prod first load ≈ 98 KB gz (88 KB
+cached framework) when measured at launch; static TTFB ~2 ms.
 The framework JS is Angular's hydration runtime — the floor for keeping search interactive; truly
-near-zero-JS would mean dropping hydration / islands. Dev (`ng serve`) still serves the unbundled SPA
-(HMR) — the SSG win is in the built output. See [exiledata-extraction-tooling](exiledata-extraction-tooling.md),
+near-zero-JS would mean dropping hydration / islands. Dev (`ng serve`) renders per request with live
+reload, so the SSG win is only in the built output. See [exiledata-extraction-tooling](exiledata-extraction-tooling.md),
 [ui-container-grid-preference](ui-container-grid-preference.md).

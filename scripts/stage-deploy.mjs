@@ -1,6 +1,6 @@
 // Stage the Cloudflare Pages deploy payload into dist-deploy/.
 //
-// Everything the CDN serves — the webp trees (2DItems/2dart/textures), the 188 skill-tutorial videos
+// Everything the CDN serves — the webp trees (2DItems/2dart/textures), the skill-tutorial videos
 // under art/videos/, index.html, 404.html, and _headers — is copied as-is (no build; the webp are
 // pre-converted). The only things filtered out are repo plumbing, dotfiles, and the gitignored 60fps
 // video source (art/videos/skilltutorials-orig60fps/, a re-encode safety net that is never shipped).

@@ -1,79 +1,67 @@
 # exiledata-assets
 
-Static CDN of converted **Path of Exile 2 item art** (`.webp`), one of the three
-ExileData repos (alongside `exiledata-api` and `exiledata-ui`). It exists to give the
-**Item Data Browser** an image for every item; the loot-filter generator emits text and
-needs no art. See `exiledata-api/PRODUCT.md` and `DATA-SOURCING.md`.
+Static art for [exiledata.com](https://exiledata.com): Path of Exile 2 item, skill and UI art as `.webp`, the
+skill tutorial videos as `.webm`, and the passive tree data and sprite sheets. Served from Cloudflare Pages at
+`assets.exiledata.com`. The repo holds output only; nothing here is built.
+
+It is one of three working repos under `/c/dev`, with `exiledata-ui` (the site and its `/api` Worker) and
+`exiledata-extraction` (the game data and art pipeline). It is also where the workspace's shared docs live:
+
+- [`AGENTS.md`](AGENTS.md): the binding rules for working in any of the three repos.
+- [`DEVELOPMENT.md`](DEVELOPMENT.md): local development and Cloudflare deployment for the whole stack.
+- [`docs/notes/`](docs/notes/README.md): project notes (backlog, decisions, data quirks, feature history).
 
 ## Layout
 
-Each image mirrors the catalog's stored `artPath`, so the served URL is purely derivable:
+An image's URL is its game art path plus `.webp`, so the UI derives it from the catalog with no lookup table:
 
 ```
-<assets-domain>/<artPath>.webp
+https://assets.exiledata.com/<artPath>.webp
 e.g.  /2DItems/Currency/CurrencyRerollRare.webp
 ```
 
 ```
-exiledata-assets/
-  2DItems/  2dart/  textures/          # the webp trees (artPath mirrored, ~11.6k files)
-  art/videos/skilltutorials/           # skill-tutorial webm — LOCAL ONLY (too big for SWA, not deployed)
-  staticwebapp.config.json             # immutable cache on *.webp, no SPA fallback, CORS
-  index.html / 404.html                # landing + real 404 (assets must 404, not rewrite)
-  scripts/stage-deploy.mjs             # builds the deploy payload (webp + config; videos excluded)
+2DItems/  2dart/  textures/     game art, mirroring the game's own paths (~14,000 webp, ~100 MB)
+art/videos/skilltutorials/      skill tutorial videos (235 webm, ~1 GB)
+skilltree/  passives-tree/      passive tree data (json) and sprite sheets
+atlas-tree/  genesis-tree/      atlas and Genesis tree sprite sheets
+patchnotes/  ui/                images used by patch notes pages; resistance icons
+_headers                        CORS for every file; one year immutable cache on *.webp and *.webm
+index.html  404.html            landing page and a real 404 (a missing asset must not rewrite)
+scripts/                        stage-deploy.mjs, deploy.mjs, vendor-skilltree.mjs
 ```
 
-## How images get here (the pipeline)
+Paths are case-sensitive on Cloudflare but not on Windows or the local server, so a path that works locally
+can 404 live. Tree sprite sheets carry a content hash in the file name; game art does not.
 
-Extraction is a **build step in `exiledata-api`, not here** — this repo holds only the
-output. To (re)generate after a game patch:
+## How files get here
 
-```bash
-cd exiledata-api/dat-export
-node extract-assets.ts             # reads data/base-items.json artPaths,
-                                   # decodes Art/<artPath>.dds from the game bundles,
-                                   # writes <artPath>.webp into ../../exiledata-assets
+Extraction runs in `exiledata-extraction/dat-export` and writes straight into this repo. Its three skills
+(`.claude/skills/` there) are the procedure: `catalog-extraction` for the data, `asset-extraction` for art,
+`skill-video-extraction` for videos. Decoding is pure Node (no ImageMagick). The tree files are copied in by
+`scripts/vendor-skilltree.mjs`. A patch commit is the delta: new files, and occasionally an overwritten path.
+
+## Local server
+
+```sh
+npm --prefix /c/dev/exiledata-assets start      # wrangler pages dev on http://127.0.0.1:4201, honours _headers
 ```
 
-Item art is uncompressed (DX10/R8G8B8A8), so `extract-assets.ts` decodes it in **pure Node**
-via `sharp` — **no ImageMagick**. The block-compressed UI art that also lands in this repo
-(skill/buff icons, gem-hover posters via `extract-ui-art.ts` / `extract-hover-images.ts`: BC1/BC7)
-**does** require **ImageMagick** (`magick`, with the webp delegate) on PATH. Source is the local
-game install (`config.json` `steam`) or GGG's patch CDN (`config.json` `patch`) — no game
-install needed in CI.
-
-The art library is **version-pinned and cumulative**: a patch *adds* new art and
-occasionally *overwrites* a changed path, but old art is **kept** so older catalog
-versions still render. A patch commit is the delta (`+N new`, rarely `~M changed`), never
-a full re-export.
+The UI's development config reads art from `:4201`, so the passive tree and all images need this running.
 
 ## Deploy
 
-**Azure Static Web Apps** (Free tier) as the origin, **fronted by Cloudflare** for edge
-caching + TLS. Deploys run from local with the SWA CLI — there is no GitHub Actions pipeline
-(the repo has no remote, and the video set would blow the upload size cap):
-
-```bash
-export SWA_CLI_DEPLOYMENT_TOKEN=<token>   # az staticwebapp secrets list … / portal
-npm run deploy                            # stages dist-deploy/ then uploads it
+```sh
+npm --prefix /c/dev/exiledata-assets run deploy # stages dist-deploy/, then uploads it to Cloudflare Pages
 ```
 
-`scripts/stage-deploy.mjs` excludes `art/videos/` (~800 MB) so the payload (~65 MB / ~11.6k
-files) fits the Free **250 MB** size cap and ~15k-file cap. `staticwebapp.config.json` sets
-long immutable caching on `*.webp` and disables the SPA fallback so a missing image returns a
-real `404`. The videos stay local until they get a Blob Storage + CDN home.
+Credentials come from the gitignored `.env` (see `.env.example`). Staging copies everything except repo
+plumbing, docs, dotfiles and the 60 fps video sources, and fails past Cloudflare's limits (20,000 files per
+deployment, 25 MB per file). Stop the local server first: it locks the wrangler cache the deploy needs.
 
-### Routing (Cloudflare → SWA)
+Assets normally ship before the UI, and the order inverts when a deploy deletes a file the live site still
+names; the rule is in [`AGENTS.md`](AGENTS.md).
 
-- DNS: `CNAME assets → <swa>.azurestaticapps.net`, **proxied (orange cloud)** so Cloudflare's
-  edge cache fronts SWA — important because SWA Free has a ~100 GB/mo bandwidth quota; Cloudflare
-  serves the cached `.webp` and only misses reach the origin.
-- TLS: Cloudflare SSL/TLS mode **Full (strict)**. Do **not** use "Flexible" — SWA forces HTTPS,
-  which becomes a redirect loop.
-- Validate the SWA custom domain via **TXT** (works while the CNAME is proxied), or set the CNAME
-  DNS-only until SWA issues its managed cert, then flip to proxied.
-- The UI consumes this as its prod `assetsUrl = https://assets.<domain>`.
-
-> **Cache caveat:** `*.webp` is `immutable` and paths are stable (not content-hashed). On a patch
-> that *overwrites* an existing art path, purge those paths from Cloudflare — otherwise the edge
-> (and browsers) serve the stale image until the 1-year TTL expires. New paths are unaffected.
+> **Cache caveat.** `*.webp` and `*.webm` are `immutable` at stable paths. When a patch overwrites an existing
+> path, purge it in the Cloudflare dashboard (the deploy token cannot purge), or the edge and browsers keep
+> the old image for up to a year. New paths are unaffected.

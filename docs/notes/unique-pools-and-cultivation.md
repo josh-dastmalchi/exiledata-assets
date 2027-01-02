@@ -293,7 +293,7 @@ Replica Stampede) — genuinely dead here, unlike `BlightCraftingRecipes`.
 `tryGetFileContents` miss on a non-dat path proves nothing on its own — check the index.
 
 ⚠️ **Adding these tables to `config.json` re-arms the config-growth changelog regression** — run
-`npm run backfill:chain -- --stale --restore` before any `npm run changelog`. See [pending-work](pending-work.md).
+`npm run backfill:chain -- --stale --restore` before any `npm run changelog`. See [ship-history](ship-history.md).
 
 ### 2026-08-26 (cont.) — the user's dump CLOSES it: no crawl needed at all
 

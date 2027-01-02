@@ -27,8 +27,7 @@ Headlines (0.5.3, ~4.19M bundle files):
   cheap wins via the `skill-video-extraction` pipeline.
 - **3D models** (`art/models/*`, millions) — proprietary GGG formats, impractical for web.
 
-**Decode matrix:** R8G8B8A8 (uncompressed) → pure-Node `sharp`; BC1/BC7 → ImageMagick (update
-2026-12-11: no longer; BC1/BC7 decode pure-Node via the vendored `dat-export/dds.ts` + `bc7.ts`, see
-[poe2-toolkit-reference](poe2-toolkit-reference.md); ImageMagick is not a dependency). **Perf
+**Decode matrix:** all pure Node. R8G8B8A8 (uncompressed) → `sharp`; BC1/BC7 → the vendored
+`dat-export/dds.ts` + `bc7.ts` (see [poe2-toolkit-reference](poe2-toolkit-reference.md)). **Perf
 gotcha:** to enumerate the bundle, count via the path-index strings — NEVER call `getFileInfo`
 per file (hangs over millions). See [exiledata-extraction-tooling](exiledata-extraction-tooling.md), [dont-declare-data-absent](dont-declare-data-absent.md).

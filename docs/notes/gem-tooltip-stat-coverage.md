@@ -77,8 +77,9 @@ before touching the visuals.
 ## Tooling
 
 `exiledata-ui/scripts/screenshot.mjs` drives system Edge via playwright-core (no browser download).
-⚠️ Use `--spa` for gem pages — their `@defer (hydrate never)` block renders blank on a dev deep-link, so it
-has to client-navigate. `extract-hover-images.ts` regenerates the whole hover art set in one run.
+⚠️ Use `--spa` for gem pages: their `@defer` block rendered blank on a dev deep-link when it was
+`hydrate never`, so the capture client-navigates. The block is `hydrate on hover; hydrate on interaction`
+now and the blank render has not been re-tested, so `--spa` is the safe default, not a proven need. `extract-hover-images.ts` regenerates the whole hover art set in one run.
 
 ⭐ **The dev-loop trap worth remembering: a strict-type `.ts` error FREEZES `ng serve`'s JS rebuild while
 template HMR keeps hot-swapping.** So template edits appear and `.ts` changes silently do not. If that

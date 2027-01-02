@@ -185,7 +185,7 @@ read of the screenshot — I twice diagnosed the wrong bar.**
 ⚠️ **NO BACKTICKS IN AN INLINE `template:` — I hit this again.** A backtick inside an HTML comment in the
 template literal ends the template; the error surfaces as `SyntaxError: ',' expected` / "@Component
 argument must be an object literal" pointing at a comment line. Already recorded once (footer work,
-[pending-work](pending-work.md)) and repeated here. `npm run check` catches it.
+[ship-history](ship-history.md)) and repeated here. `npm run check` catches it.
 
 ## ⭐ BACKDROPS + the undrawn start nodes (2026-08-01)
 

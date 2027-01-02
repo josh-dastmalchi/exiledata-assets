@@ -18,12 +18,12 @@ top five by grep/read and all five held. Bundle measured from the 2026-09-11 bui
 ✅ **BUILT 2026-09-13 (committed, not pushed — ui `33cdc5f`, assets `3354944`):** app findings **#4, #5, #6**,
 worker **#11** (minus `idx_sessions_expiry`, kept on purpose), the **`git gc`** on both repos, and the assets
 `.gitignore` comment. Every anchor in this file held exactly as filed when checked against the code. Detail,
-including the one change made beyond a filed finding, in [pending-work](pending-work.md).
+including the one change made beyond a filed finding, in [ship-history](ship-history.md).
 
 ## Angular app (all CONFIRMED by the agent, top five re-verified by me)
 
 1. ✅ BUILT (`3fc15db`). The count was 35 loaders across 17 files, not ~25. `loadOnce` as a field initialiser, so the
-   latch is a closure. ⚠️ It exposed a latent bug (the unreachable error `label`) recorded in [pending-work](pending-work.md).
+   latch is a closure. ⚠️ It exposed a latent bug (the unreachable error `label`) recorded in [ship-history](ship-history.md).
 2. ✅ BUILT (`e35c677`). `restoreFor(prefix, id?)` + `bind(prefix, id, snapshot)`; all 8 pages dropped `Router`.
    ⚠️ "two shapes already diverged" was only half right: the real divergence was the missing empty-key guard (uniques
    banked a junk `uniques:` snapshot). The `if (saved)` vs `saved?.x ?? default` split is CORRECT in both places and
@@ -73,7 +73,7 @@ open. Detail in [worker-review](worker-review.md).
 ## Build / deploy / repo layer (mine)
 
 - ✅ BUILT (`156b35a`). **sitemap `lastmod` was the build date on every one of 7,248 URLs** (`gen-sitemap.mjs:64`). Now the
-  newest `extractedAt`/`generatedAt` across `data-src/*.json`, site-wide. See [pending-work](pending-work.md) for why not per-section.
+  newest `extractedAt`/`generatedAt` across `data-src/*.json`, site-wide. See [ship-history](ship-history.md) for why not per-section.
 - ✅ BUILT. **git never packed two repos:** ui 6,208 loose objects / 114 MB, extraction 7,447 / 606 MB, both `size-pack 0`.
   `git gc --prune=now` on each measured **114 MB → 9.61 MiB** and **606 MB → 52.72 MiB**, one pack, 0 loose. Local only:
   no SHA, ref or remote change. Assets pack is 862 MB (binary art history; LFS would be the only lever, not worth pitching).

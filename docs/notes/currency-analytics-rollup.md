@@ -73,7 +73,7 @@ Migration **`0013_cx_league.sql`** + a per-league derivation + a `currency-reder
 **identical per-league counts**; the two leagues' `divine→exalted` series differ as seeded (213.9 vs 291.2),
 so the label really selects; ETags carry the league; 404s intact.
 
-✅ **ROLLED OUT AND COMPLETE ON PRODUCTION 2026-09-08** (detail + the runbook in [pending-work](pending-work.md)):
+✅ **ROLLED OUT AND COMPLETE ON PRODUCTION 2026-09-08** (detail + the runbook in [ship-history](ship-history.md)):
 **7,867,124 rows over 2,162 hours** (the full 90-day window, 2026-06-10 → 2026-09-08), six leagues, 3423 MB.
 The 02:00 UTC tick confirmed the first clean harvest on the new schema (cursor advanced, flips board
 re-precomputed). **Runes of Aldur now has a full month of hourly history where it had zero rows**, and

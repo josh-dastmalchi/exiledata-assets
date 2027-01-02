@@ -127,7 +127,7 @@ whose content minus provenance is unchanged. The commit then shows only real cha
 run as `node C:/.../x.ts` from another cwd (silently dropped 3 recon pools once). Run through
 `npm --prefix .../dat-export run <script>`.
 
-## Session 2026-09-18 — the 0.5.5c patch (detail in [pending-work](pending-work.md))
+## Session 2026-09-18 — the 0.5.5c patch (detail in [ship-history](ship-history.md))
 
 ⚠️⚠️ **MY OWN FLAG DESTROYED DATA, AND ONLY A COMPARISON AGAINST PRODUCTION CAUGHT IT.** I ran
 `npm run notes -- --pages 2` to save time. `patch-notes.json` is REBUILT from whatever the listing walk finds,
@@ -308,7 +308,7 @@ and was then deleted. Neither would have been caught by reading the code.
 the number of queries"; the durable wins were a live data bug, failures that used to exit 0, and a stat
 template cache with no expiry that would have rendered a new bucket in the previous patch's wording.
 
-## Session 2026-09-04 — the first LEAGUE ROLLOVER (0.5.5 Forbidden Rites; detail in [league-rollover](league-rollover.md), [dat-schema-drift](dat-schema-drift.md), [pending-work](pending-work.md))
+## Session 2026-09-04 — the first LEAGUE ROLLOVER (0.5.5 Forbidden Rites; detail in [league-rollover](league-rollover.md), [dat-schema-drift](dat-schema-drift.md), [ship-history](ship-history.md))
 
 ⚠️ **The blocker was never the league — it was that the community dat-schema is BEHIND at every content patch.** `schema:check` is structurally blind to it (it checks column NAMES, not row LAYOUT). There is now a version-gated override path (`extract:tables:patched`); its gate is a cross-build join, because a misplaced-but-right-SIZED column tiles the row and every width assert stays silent.
 
@@ -316,7 +316,7 @@ template cache with no expiry that would have rendered a new bucket in the previ
 
 ⚠️ Other lessons from it: **a "transient" that reproduces twice is not transient** — I retried a failed push instead of reading vitest's own header line, which said `c:/dev/…` (see [windows-drive-casing-vitest](windows-drive-casing-vitest.md), now covering `git -C`); **verify a gap's framing before costing it** (the Sacred Bloom hole was one item, not a missing feature — the Wildwood was already on /atlas); and **a league is NOT a major version**, which silently broke the homepage anchor ([home-since-major-rollup](home-since-major-rollup.md)).
 
-## Session 2026-09-05 — the two 0.5.5 residuals, and BOTH were mis-framed in the backlog (detail in [dat-schema-drift](dat-schema-drift.md), [sanctum-sekhemas-data](sanctum-sekhemas-data.md), [pending-work](pending-work.md))
+## Session 2026-09-05 — the two 0.5.5 residuals, and BOTH were mis-framed in the backlog (detail in [dat-schema-drift](dat-schema-drift.md), [sanctum-sekhemas-data](sanctum-sekhemas-data.md), [ship-history](ship-history.md))
 
 ⚠️⚠️ **The one to internalise: a column whose values look like garbage is usually the GAME changing, not a bad offset.** `UltimatumModifiers.MapStats` had been empty for patches, so when 0.5.5 populated it the previous pass read non-emptiness as misalignment and DELETED both columns from config — throwing away the per-modifier item-rarity payout, the entire risk/reward of Trial of Chaos. They had never moved. **Prove alignment structurally** (the three tail arrays' pointers tile the variable section exactly) **and semantically** (the stat ids matched the modifier NAMES row-for-row), never by "do these values look plausible".
 
@@ -326,7 +326,7 @@ template cache with no expiry that would have rendered a new bucket in the previ
 
 ⚠️ Other lessons from it: **a guard placed BEFORE the thing it guards cannot see it** — `schema:patch`'s anchor check sat before the insertion point, so upstream shipping the same column was invisible and it double-inserted (now gated on `expectRowWidth`); and **a field being in the data is not evidence a page shows it** — I costed the Queen of the Forest bug as "one label on one page" from a memory's own note, when `reward.itemClass` is rendered nowhere. Grep the templates.
 
-## Session 2026-09-05 (late) — the dev-loop review (detail in [exiledata-ui-dev-server](exiledata-ui-dev-server.md), [pending-work](pending-work.md))
+## Session 2026-09-05 (late) — the dev-loop review (detail in [exiledata-ui-dev-server](exiledata-ui-dev-server.md), [ship-history](ship-history.md))
 
 ⚠️ **Two of the three staleness rules in memory were WRONG when tested against the running server** ("ng serve snapshots public/", "routes need a full restart"); the real bug was a process-lifetime parse cache in the SSR interceptor, fixed in 20 lines. The experiments took minutes; each wrong note had cost hours and restarts. **Test a claim about tooling behaviour by running it before building process around it**, and when a page is stale, fetch the raw file AND the rendered page: which one is fresh tells you where the cache is.
 
@@ -342,7 +342,7 @@ template cache with no expiry that would have rendered a new bucket in the previ
 
 ⚠️ **A fixed pattern recurs in the copy that was not updated.** The 0.5.5 league-pick fix landed in `poe2scout.ts` with tests, while `currencyExchange.ts:214` and a script kept the old `find(IsCurrent)`. When fixing a pattern, grep for every instance of the OLD shape in the same repo before closing the item.
 
-## Session 2026-08-05 — a long UI-quality run (detail in [ui-shared-primitives](ui-shared-primitives.md), [atlas-tree-feature](atlas-tree-feature.md), [pending-work](pending-work.md))
+## Session 2026-08-05 — a long UI-quality run (detail in [ui-shared-primitives](ui-shared-primitives.md), [atlas-tree-feature](atlas-tree-feature.md), [ship-history](ship-history.md))
 
 ⚠️ **The through-line: over half of what a backlog or audit *asserted* was wrong on inspection.** Of 6 naming findings only ONE was real (3 renames would have made it worse); of 4 atlas-tree items 2 had a false premise; I withdrew my own `features/changes/` rename. **Verify a parked item's framing before costing it; prefer stating a fact over renaming for consistency.**
 

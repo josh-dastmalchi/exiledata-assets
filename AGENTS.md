@@ -16,7 +16,8 @@ reading [`docs/notes/README.md`](docs/notes/README.md)** and the notes it points
 [`pending-work.md`](docs/notes/pending-work.md) before proposing anything. When you learn something worth
 keeping (a user decision or correction, a non-obvious quirk, why something was built a certain way), add or
 update a note there and its index line, **not** a private per-agent memory store, so every agent works from
-the same knowledge. The notes are committed: no secrets.
+the same knowledge. What shipped goes at the top of [`ship-history.md`](docs/notes/ship-history.md);
+`pending-work.md` holds only what is open or decided. The notes are committed: no secrets.
 
 ## Tool use: NON-NEGOTIABLE (this is the #1 source of friction; obey exactly)
 
@@ -76,7 +77,8 @@ Read / Glob / Grep are Claude Code's file tools; other agents use their own equi
 - **Never declare game data absent after one search.** This has been wrong every time. Before
   saying "the game data doesn't have X," check: **loose files on disk** (not just the bundle index —
   e.g. videos live at `Art/Videos/...`), **alternate texture/asset paths**, and **all `ModDomains`**
-  (map=6, jewel=11, tincture=34, desecrated=28). The user is the domain expert; if they say it
+  (map=6, jewel=11, desecrated=28, tablets=`tincture`, raw 36 from 1.0 and 34 before; 1.0 also added
+  29, 30 and 40). The user is the domain expert; if they say it
   exists, it exists — keep looking. See [dont-declare-data-absent](docs/notes/dont-declare-data-absent.md).
 - **I manage the dev servers. Never punt this to the user, and never prompt to do it.** Whenever a
   change needs the app running, I start/restart the servers myself. Inspect, stop and wait go through

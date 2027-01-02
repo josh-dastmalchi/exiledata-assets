@@ -51,7 +51,7 @@ Hit 2026-08-03 in `section-shell.ts`: I wrote "not a \`badge\` string input" in 
 literal"** — the template literal had terminated mid-markup. **That error message means "the decorator
 stopped parsing", so look for a stray backtick, not for a bad `imports` array.** Only inline templates
 are at risk; a separate `.html` file can contain backticks freely. See also the same trap in
-`site-footer.ts` (recorded in [pending-work](pending-work.md)).
+`site-footer.ts` (recorded in [ship-history](ship-history.md)).
 
 ## How to actually verify it
 

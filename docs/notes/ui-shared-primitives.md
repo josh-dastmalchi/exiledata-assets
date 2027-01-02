@@ -49,7 +49,7 @@ claimed otherwise.** `field` had ONE consumer (filter-bar) with 15 hand-written 
 past tense. **A past-tense comment about a half-finished sweep is worse than no comment — it stops
 anyone from checking.** Now genuinely swept, with holdouts commented at the site. When adding a
 primitive: sweep the callers in the SAME change, or write the comment in the present tense with the
-count that's actually true. See [pending-work](pending-work.md) for the rest of that review.
+count that's actually true. See [ship-history](ship-history.md) for the rest of that review.
 
 ## Lessons worth keeping
 

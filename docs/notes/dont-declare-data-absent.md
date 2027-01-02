@@ -39,7 +39,7 @@ wrong shape of question, not that the data is missing. The user is the domain ex
 
 **How to apply:** before concluding absent, check (1) **loose files on disk**, not just the bundle
 index; (2) **alternate texture/asset paths**; (3) **all `ModDomains`** (map=6, jewel=11,
-tincture=34, desecrated=28); (4) **PoE2 vs PoE1 schema column names** (`validFor:2`); (5) the **`.ot`
+desecrated=28, tablets=`tincture`, raw 36 from 1.0 and 34 before; 1.0 also added 29, 30 and 40); (4) **PoE2 vs PoE1 schema column names** (`validFor:2`); (5) the **`.ot`
 object templates** — per-entity properties that exist in no table; (6) whether the value is
 **DERIVED rather than stored** — take a trusted third-party's numbers, correlate them against every
 numeric field, and test closed forms. Also (7) **skill/mod description text names its own gates** and

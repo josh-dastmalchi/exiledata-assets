@@ -129,7 +129,7 @@ a whole-table DROP visibly shrinks.
 - A big `DROP TABLE` returns **`D1 DB storage operation exceeded timeout which caused object to be reset
   [code: 7429]`** *after having fully committed*. **The response is lost, not the work — so on 7429,
   verify `sqlite_master` and row counts BEFORE retrying.** A blind retry of a rebuild migration would drop
-  the data the first attempt just created. Detail in [worker-review](worker-review.md) #5 and [pending-work](pending-work.md).
+  the data the first attempt just created. Detail in [worker-review](worker-review.md) #5 and [ship-history](ship-history.md).
 
 **GOTCHA (cost us a session):** never write the local D1 sqlite with Node's `node:sqlite` — Node 24's newer
 SQLite bumps the file format and Miniflare/wrangler can no longer open it → every D1 endpoint 500s. Seed via
@@ -137,12 +137,7 @@ SQLite bumps the file format and Miniflare/wrangler can no longer open it → ev
 `.wrangler/state/v3/d1/miniflare-D1DatabaseObject/*.sqlite` (keep `metadata.sqlite`) + re-migrate.
 
 Remote D1: `run db:migrate:remote`; one-off seed via
-`node --env-file-if-exists=C:/dev/exiledata-worker/.env C:/dev/exiledata-worker/node_modules/wrangler/bin/wrangler.js d1 execute exiledata --remote --config …/wrangler.toml --file <sql>` (chunk ~50 rows/INSERT to dodge SQLITE_TOOBIG). `/api/valuation/snapshot` is edge-cached (`caches.default`, keyed by URL) + browser-cached; `/api/currency/*` is not cached.
-Update 2026-12-11: run that one-off from the UI repo instead (`C:/dev/exiledata-ui/.env` +
-`C:/dev/exiledata-ui/node_modules/wrangler/bin/wrangler.js` + `--config C:/dev/exiledata-ui/wrangler.toml`, as in
-DEVELOPMENT.md); the `exiledata-worker` paths are the retired repo. And `/api/currency/*` IS edge-cached now:
-every currency route goes through `serveCachedJson` (`worker/src/index.ts`; that shared helper dates from ui
-`4376210`), same policy as the snapshot.
+`node --env-file-if-exists=C:/dev/exiledata-ui/.env C:/dev/exiledata-ui/node_modules/wrangler/bin/wrangler.js d1 execute exiledata --remote --config C:/dev/exiledata-ui/wrangler.toml --file <sql>` (chunk ~50 rows/INSERT to dodge SQLITE_TOOBIG; same command as in DEVELOPMENT.md). `/api/valuation/snapshot` and every `/api/currency/*` read are edge-cached (`caches.default`, keyed by URL) + browser-revalidated: both go through `serveCachedJson` in `worker/src/index.ts`.
 - **CONSOLIDATION IS LIVE (verified 2026-07-06): `exiledata.com` is served by ONE Cloudflare Worker built from `exiledata-ui`** — `wrangler.toml` at the UI repo root: `name="exiledata-worker"`, `main="worker/src/index.ts"`, `[assets] directory="./dist/exiledata-ui/browser"`, `run_worker_first=["/api/*"]`. Non-/api → static assets (prerendered Angular); /api/* → the merged Hono worker (`exiledata-ui/worker/src`). **Deploys via GIT INTEGRATION (Workers Builds on push to `exiledata-ui` main)** — NOT `npm run deploy`.
 - **⚠️ NEVER `npm run deploy` the standalone `c:/dev/exiledata-worker` — it is RETIRED.** It shares the worker name `exiledata-worker` but is API-ONLY (no `[assets]`), so a manual `wrangler deploy` of it **CLOBBERS the git-deployed consolidated worker → the whole site 404s** (root returns the Hono `{"error":"not_found"}`; `/api/*` still works). This caused an outage on 2026-07-06. Recover by pushing `exiledata-ui` (triggers a Workers Build that redeploys the consolidated worker w/ assets; ~2min). **Make worker changes in `exiledata-ui/worker/` and push.**
 - **Stale-cache gotcha (fixed 2026-07-06):** users had to clear browser cache to see new harvests. Two layers: (1) the snapshot route set `max-age=3600` → browsers held it 1h — FIXED in `exiledata-ui/worker/src` (commit `0f8f187`) to `max-age=0, s-maxage=SNAPSHOT_EDGE_TTL(300), swr=6h` + a weak-ETag-tolerant 304 (Cloudflare weakens ETags to `W/"…"`); verified a fresh worker serves `max-age=0`. (2) **the exiledata.com zone's Cloudflare Browser Cache TTL (default 4h=14400) OVERRODE the origin `max-age` on CACHED (`cf-cache-status: HIT`) responses** → browsers got `max-age=14400` regardless. FIXED by a **zone Cache Rule scoped to the `/api` route → Browser Cache TTL "Respect origin"** (user added it in the dashboard; deploy token can't manage zone cache rules). Scoped to /api so static-asset browser caching is untouched. On a MISS (`?cachebust`) CF shows the true origin. Old cached copies drain within ~1h. Worker version propagation across colos takes ~20-30s.

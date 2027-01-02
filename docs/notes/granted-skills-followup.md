@@ -73,8 +73,9 @@ when a cuttable form exists). Route `/granted-skills/items` (+ `/granted-skills/
 placeholder). Data flow:
 - **Edge source = trade `item.grantedSkills[]`** (`{name:"Grants Skill", values:[["Level N X", q]]}`).
   The client dat has NO item→skill edge (same server-side reason unique mods come from trade). Captured
-  roster-wide by `resolve-unique-mods.ts grants` (mode) → `.cache/granted-skills/*` (SEPARATE from the
-  mod cache; `npm run crawl:grants`, ~497 uniques, ~1.8h at trade limits, resumable).
+  roster-wide from the archived crawl, offline: `npm run derive:grants` (`resolve-unique-mods.ts
+  derive-grants`, also a step of `npm run crawl:post`) → `.cache/granted-skills/*` (SEPARATE from the mod
+  cache). It used to be its own ~1.8h network crawl (`crawl:grants`, removed).
 - **`resolve-granted-skills.ts`** (`npm run resolve:granted-skills`) joins those labels to the dat gem
   catalog (`base-items.json`) → `data/granted-skills.json` = `{skills[], byUnique}`. `exclusive` =
   no cuttable gem form for that skillId. Corrections in `granted-skills.overlay.json` (`edges: {"<name>|
