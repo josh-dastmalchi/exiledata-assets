@@ -1,10 +1,55 @@
 ---
 description: "Archive-first unique crawl. 2026-12-23: 1.0.1 bucket (517 observed, 23 carried), Anoint in Blood pool bound, Unborn Lich pin mod, audit-pools judges the newest wording. 2026-12-16: NEW crawl:post gate `audit-published --strict` (a listed unique with no page or unreviewed varying lines fails the run); Pale Sovereign's Demand bound via the Affinities table; Tabula Rasa published via overlay `noMods`; Byrnabas/The Vertex/The Fallen Formation bound; Serpent's Egg (hatch) + The Watcher in the Dark (veiled desecrated suffix) bound, crawl:post clean; dat swept, no more Demand-style losses; unique tooltips list the base's granted skill (`baseByUnique`, from listings); 1.0.0b bucket crawled (Sash, Atsak's skill); base moves in patch history (`kind: 'base'`); rune tiers verified same mods as base tier, and their Runeforging rung now shows one-of base variants + the unique's own implicits + its mods; implicit/explicit split follows trade's `fixedStats` category (charm slots were explicit); unique relics wired (`/items/relics`, /uniques/relics). 2026-12-14: 1.0.0 bucket gap-filled (`--version=1.0.0`: archive names its bucket after versionLabel) + 1.0 cultivated sweep DONE. 2026-12-13: 1.0.0 bucket COMPLETED (491 observed on 1.0, 22 carried; new `--no-cultivated-fallback`); recon pools hand-fixed for 1.0 rewords. 2026-12-12: listed-only partial crawl via `--carry-from`; limiter fixed (no penalties from in-game searches; read limits from headers, GGG changes them). ⭐ 2026-09-05 BUILT AND RUN: the 0.5.5 bucket exists (targeted, 25 crawled + 444 carried, 4 min): per-policy limiters (full crawl 1.9 h → ~45 min), `archive --since --plan` targeted re-crawl (0.5.4d→0.5.5 = 25 uniques not 469), failures now exit 1, search-time mutated:false, Sunsplinter's permutation pools + a shattered-stat guard. ⚠️ AND the big one: `item.mutated` is a CAPABILITY flag, not a history flag — the derive keyed on it for two patches and Hateforge shipped 2 of 5 mods. CRITICAL RULES: reduceItem is a DENYLIST; derives read both trade shapes; staleness is DAT-based; a value retune IS in the dat. `npm run crawl:post` now runs the whole offline tail. Left: /uniques/changes (unbuilt), staleness as a hard gate."
 type: project
-updated: 2026-12-23
+updated: 2027-01-01
 ---
 
 # Unique crawl pipeline
+
+## 2027-01-01: review of the network side, 4 findings; 1 to 3 BUILT (ext `89f58f5`, not pushed), 4 open
+**Built the same day (user "yes"), `npm run check` and `npm test` green, design doc updated.** No crawl is due
+from it: the 1.0.1 bucket was a near-full crawl (517 of 540 observed on 1.0.1), so the weak join never decided
+what got carried, and 1.0.1 -> 1.0.1.3 changed no unique mod.
+- `crawl-targets.ts`: `linesByMod` joins on the current dat + `patches/<from>/resolved/affixes.json` + every
+  changelog before/after in the span; multi-line `fixed` entries are compared line by line; `flipNegative`
+  bridges "(-60–-40)% increased" to the dat's "(40–60)% reduced" (crawl side only, `normLine` untouched because
+  retunes measures against it). New `plan.unattributed` (changed or removed mods with no carrier), refused by
+  `archive --since` unless `--accept-gaps`. Pool members (via `pools[].ref` -> pool-sources) and cultivation pool
+  ids are set aside with a note, as is a change that moves no printed text. The changelog format did NOT change.
+- Replay with the per-patch snapshots: 1.0.0b -> 1.0.1 targets all 4 affected uniques, 0 unattributed;
+  0.5.4d -> 0.5.5 0 unattributed (the four bleed-duration mods needed `flipNegative`). ⚠️ A replay must take
+  its link map from `patches/<from>/resolved/unique-mods.json`; the live `data/unique-mods.json` is already
+  post-patch and flatters the old join.
+- `resolve-unique-mods.ts`: the cultivated fallback fires only for names in vaal-cultivation.json
+  (`wantsCultivatedFallback`; `--cultivated-fallback=all` = old behaviour, for right after a content patch;
+  `--no-cultivated-fallback` unchanged). `searchDegradingFilter` drops the `mutated` filter only when the
+  unfiltered probe succeeds. `api()` errors carry trade's `error.message`.
+- NOT verified against the live API (no crawl was run): the two search-side changes are unit-tested only.
+
+The findings as measured:
+Read `trade-limiter.ts`, `crawl-targets.ts` and the archive half of `resolve-unique-mods.ts`. Measured, not just read:
+1. **`--since` misses most retuned uniques (crawl-targets.ts `carriersOfMods`).** It joins the previous crawl's `fixed`
+   lines to a changed mod's CURRENT lines from affixes.json, and `normLine` keeps numbers, so a value retune or reword
+   never matches its own carrier. Replayed with the pre-patch unique-mods.json from git: 0.5.5 -> 1.0.0 attributes 51 of
+   165 changed mods (113 uniques) where a join on the changelog's `before` lines gets 116 (161 uniques); 1.0.0b -> 1.0.1
+   gets 2 of 5 (1 unique) against 5 of 5 (4: it misses Atsak's Sight, Igniferis, Winter's Bite). Patch-note names have
+   been hiding this. Two more in the same place: a REMOVED mod is never joinable (the changelog keeps only id + label
+   for it, and it is gone from affixes.json, so the "removed IS attributable" comment is false: 13 at 1.0.0), and the
+   "some changed mods matched no carrier" note compares a count of uniques to a count of mods (52 unmatched at 1.0.0,
+   note silent). Fix: join on `before` + `after` lines, have catalog-diff keep `before.lines` on removed affixes, and
+   list every unattributed changed mod as a gap.
+2. **The cultivated fallback search has never rescued a unique.** No fresh snapshot in any of the six buckets carries
+   `mutatedFallback`, while every empty result pays a second search (268 on 1.0 launch day, which is what ran the cap
+   out). Gate it on the 48 authored cultivable uniques (vaal-cultivation.json) or make it opt-in.
+3. **Any HTTP 400 on a search turns the `mutated:false` filter off for the rest of the run** (`searchUnique`), and
+   `api()` drops the error body, so the cause is never checked; the empty-result fallback goes with it. Not reproduced
+   (needs a row trade rejects for another reason, such as a stale roster name). Fix: if the unfiltered retry also 400s,
+   turn the filter back on, and put trade's error message in the thrown error.
+4. **Limiter ghosts are keyed by window period alone**, so two scopes with the same period (fetch: account 6/4 s and ip
+   12/4 s) overwrite each other and the last header read wins. Harmless today; reconcile with the larger count.
+Checked and fine: per-policy limiting, header adoption, penalty handling, the long-window spread, resume and carry
+logic, the failure retry pass. Sequential requests are not a cost (the limiter binds, not the network). Scratch replay
+scripts were not kept.
 
 ## 2026-12-23: 1.0.1 bucket
 - **How:** `archive --only=<530 names> --carry-from=1.0.0b`, leaving out the 10 never-listed uniques (Thunderstep now drops, so
