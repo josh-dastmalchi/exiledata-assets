@@ -1,7 +1,7 @@
 ---
 description: "THE canonical backlog: what is in flight, what waits on the user, what is open, what was offered, what is parked, and the do-not-re-propose list. Read before pitching anything. What shipped, and the traps found on the way, is in ship-history.md."
 type: project
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Pending work
@@ -60,8 +60,8 @@ Keeping this file honest:
 - **Tests:** the cheap pure-module tests from [codebase-review-2026-09-13](codebase-review-2026-09-13.md).
 - **`StateNote` on the remaining bare loading/empty lines** is a judgement pass, not a codemod: about half are
   in-table states where the page-sized note is wrong. [ui-shared-primitives](ui-shared-primitives.md)
-- **ui `npm audit`** shows 5 dev-tooling findings (2027-01-01: `ws` under wrangler, minimatch 11). Take them at the
-  next `npm update` sweep.
+- **ui `npm audit`** shows 3 high dev-tooling findings (2027-01-02: `ws@8.23.1` under `wrangler@4.177.0` ->
+  `miniflare@5.20261217.1`; the minimatch moderates cleared). Wait for an upstream miniflare bump.
 - Small: `worker/src` file names are camelCase while the app is kebab-case.
 
 ## Offered, not asked for
@@ -96,8 +96,8 @@ Not killed. Ask before re-pitching; do not raise unprompted.
   Tempered in Soulflames". Nothing on the site changes until a check settles it.
 
 ## Watch
-- **Script budget:** the Pixi tree chunk was 373 of 380 kB `anyScript` (2026-11-13). The next pixi bump will trip
-  it; decide then.
+- **Script budget:** the Pixi tree chunk is now 376 of 380 kB `anyScript` (2027-01-02, at `pixi.js` 8.24.0; 4 kB
+  headroom left). The next pixi bump will likely trip it; decide then.
 - **TypeScript 7** is blocked by Angular's peer range. [dependency-upgrade-policy](dependency-upgrade-policy.md)
 - **A new patch:** `npm run patch:status` (also a SessionStart hook here) compares the Steam data depot and the
   forum against what is extracted. A hotfix that moves only the exe depot is notes only.

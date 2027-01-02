@@ -1,7 +1,7 @@
 ---
 description: "User rule 2026-12-11: fix gaps in upstream sources (GGG's tree export, tree-core) in OUR code, record each workaround here, and look for the real fix at every update. Lists the live workarounds."
 type: feedback
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # Fix upstream gaps in our code; re-check them at each update
@@ -100,6 +100,11 @@ Probed by normalizing the vendored 1.0 `tree-data.json` with 3.6.0 (a throwaway 
 - `variant-choices.ts`: unchanged; `3.7.0`'s `migrateVariantChoices` is now wired in `share-link.ts` for pre-1.0.1
   Path Seeker links.
 - Fixed upstream in 3.8.0: `TreeNode.hideConnection` drops 19 stray connection lines in `buildScene`.
+
+## Walk of 2027-01-02 (tree-core 6.2.1 + tree-scene 6.2.1 TAKEN)
+
+- edges rebuild, `replaces` synthesis, `withOverrideNodes`, `ascendancyFlavour`: ALL STILL NEEDED (6.0.0 -> 6.2.1
+  tarball diff only adds Atlas tree support and an `arcOrbit` fallback in `connections.js`).
 
 Related: [poe2-toolkit-reference](poe2-toolkit-reference.md), [tree-core-upstream](tree-core-upstream.md),
 [poe2-1-0-launch-prep](poe2-1-0-launch-prep.md).

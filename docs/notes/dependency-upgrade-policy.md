@@ -1,7 +1,7 @@
 ---
 description: "What's deliberately HELD back in the three repos and why (typescript ~6.0 blocked by Angular's peer range; @types/node ^24 in dat-export), the npm-audit finding that must NOT be 'fixed', and the tarball-diff method that catches a minor bump silently moving behaviour. 2027-01-01: hono 5.0.8 TAKEN (ui `335f1d2`) after a real-route probe on v4 vs v5 came back identical; hono v4 support ends April 2027."
 type: reference
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Dependency upgrade policy
@@ -178,6 +178,24 @@ only; `hideConnection` drops 19 stray lines, `migrateVariantChoices` wired in `s
 had no breaking surface for us (`JewelInfo.baseType` and `grantedSkill` are unused). UI `check` green (147 UI +
 147 worker + script tests); `/passives/tree` and `/atlas/tree` visually verified in Chrome (0 errors). Workaround
 walk in [app-side-upstream-fixes](app-side-upstream-fixes.md).
+
+**2027-01-02 sweep** (`ng update` for Angular 22.3.x + `angular-eslint` 22.9.1, which updates their `package.json`
+floors; lockfile-only `npm update` for the rest in `exiledata-ui` and `dat-export`):
+- **Angular 22.3.x + `angular-eslint` 22.9.1**: no migrations needed; `@angular/core`..`router` 22.3.4, `aria`/`cdk`
+  22.3.6, `build`/`cli`/`ssr` 22.3.2.
+- **`@poe2-toolkit/tree-core` & `tree-scene` 6.0.0 -> 6.2.1**: tarball-diffed; purely additive Atlas tree APIs plus
+  an `arcOrbit` fallback in `connections.js` (we do not read `arc.orbit`). All four tree workarounds still needed.
+- **`pixi.js` 8.23.0 -> 8.24.0**: both behavior fixes (ancestor `on<event>` property handlers firing once; `destroy()`
+  cleaning owned `GraphicsContext`s) do not touch `tree-view.ts` (DOM listeners on `host`, no shared contexts).
+  Prod build Pixi chunk is now **376.00 kB** of 380 kB `anyScript` warning budget (4 kB headroom). `/passives/tree`
+  and `/atlas/tree` visually verified in headless Chrome (0 errors).
+- **`minisearch` 7.2.0 -> 7.3.0**: two bugfixes only (discarded-doc scoring, prefix-view lookups).
+- **`npm audit`**: minimatch 11 / `@isaacs/nonrecursive-glob-match` cleared in both repos (`dat-export` now 0).
+  `exiledata-ui` is down to 3 high (`wrangler@4.177.0 -> miniflare@5.20261217.1 -> ws@8.23.1`, dev-tooling only).
+- **`typescript` 7.1.2** still hard-blocked: `@angular/compiler-cli@22.3.4` and `@angular/build@22.3.2` still require
+  `>=6.0 <6.1`; `typescript-eslint@8.79.0` still requires `<6.1.0`. `@types/node` stays `^24` in `dat-export`.
+- Verification: `dat-export` `check` + tests pass; `exiledata-ui` `check` (147 UI + 147 worker + scripts) and full
+  prod `build` (9,020 routes prerendered, `verify-build` clean) pass.
 
 ⚠️ **Don't verify a WebGL canvas with `gl.readPixels`.** Pixi renders without `preserveDrawingBuffer`,
 so reading the default framebuffer after the frame is presented returns a blank buffer — my probe
