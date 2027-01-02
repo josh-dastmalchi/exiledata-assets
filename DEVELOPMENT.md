@@ -49,8 +49,9 @@ directly in production for speed; the code delegation is the correctness net whe
 ### exiledata-ui (Angular)
 
 **Two modes — don't conflate them.** `ng serve` runs dev-mode **SSR + hydration** with a full-page live
-reload (HMR is off), because `ssr.entry: src/server.ts` is configured: it renders through the same
-`server.ts` as the prod prerender and returns fully rendered HTML, not an empty `<app-root>` shell.
+reload (HMR is off), because `outputMode: static` and `server: src/main.server.ts` are configured: it renders
+through Angular's internal SSR middleware using the same `main.server.ts` as the prod prerender and returns
+fully rendered HTML, not an empty `<app-root>` shell.
 
 *Mode 1 — iterate (default, 95% of the time):*
 
@@ -102,7 +103,7 @@ Each row was checked against the running server by editing and then fetching the
 | Component template or class | **Yes**, ~4 s, full page reload | HMR is **off** (`serve.options.hmr: false` in `angular.json`). Template HMR had repeatedly left a stale compiled template running against a new class (bindings resolving to `undefined`, `ctx.<removed> is not a function`, art silently vanishing), each time diagnosed as a code bug first. Every change is now a full reload; delete that option to get HMR back. |
 | `app.routes.ts` | **Yes**, ~4 s | A new route renders server-side, and after the reload the server pushes to the open tab, client-side too. The old rule that the routes array needs a full restart (`NG04002`) did not reproduce and is retired. |
 | `public/**`, incl. `public/data/**` | **Yes**, next request | Served from disk per request. ⚠️ Exception (seen 2026-12-10): a NEW `.html` file at the root of `public/` (a temp mock page) 404'd until a restart, while existing files kept serving; new non-HTML files untested since. The SSR-side parse cache (`server-data.interceptor.ts`) revalidates on mtime, so `npm run catalog` (or extraction's `sync:ui`, which now runs it) is enough. |
-| `angular.json`, `package.json` / `package-lock.json`, `tsconfig*.json`, `app.config*.ts`, `app.routes.server.ts`, `main*.ts`, `server.ts` | **No**, restart | Read once at startup. `npm run dev:status` prints **RESTART NEEDED** naming the file when one changed under the running server. |
+| `angular.json`, `package.json` / `package-lock.json`, `tsconfig*.json`, `app.config*.ts`, `app.routes.server.ts`, `main*.ts` | **No**, restart | Read once at startup. `npm run dev:status` prints **RESTART NEEDED** naming the file when one changed under the running server. |
 
 What `ng serve` can never show, because it renders per request: a build-time prerender **failure**, the
 Cloudflare layer (`_headers`/`_redirects`, the CSR-shell rewrite, `/api`), and case-sensitive
@@ -115,10 +116,10 @@ art paths (Windows and the local assets server are case-insensitive, Cloudflare 
   `CATALOG_SRC` if needed.)
 - **API base**: `environment.development.ts` → `apiUrl: http://localhost:8787/api`; production
   `environment.ts` → `/api` (same-origin). So the dev build expects the worker (or a shim) on **:8787**.
-- `npm run watch` (a dev-config `ng build --watch`) writes to `dist/watch`, never to the deploy dir.
-- Verify a real build: `npm --prefix /c/dev/exiledata-ui run build`. Its `postbuild` also runs
-  `scripts/verify-build.mjs`, which **fails the build** if any prerendered page contains
-  `localhost`/`REPLACE_ME` (a dev-config or mixed artifact), so the git deploy path is guarded too.
+- Verify a real build: `npm --prefix /c/dev/exiledata-ui run build`. Its `postbuild` runs
+  `scripts/postbuild.mjs`, which drops redirect stubs, emits `sitemap.xml`, and **fails the build** if any
+  prerendered page contains `localhost`/`REPLACE_ME` (a dev-config or mixed artifact) or if a `_redirects`
+  301 is shadowed by prerendered HTML, so the git deploy path is guarded too.
 
 ### exiledata-ui worker (`/api/*` — Cloudflare Worker)
 
@@ -162,8 +163,8 @@ npm --prefix /c/dev/exiledata-ui run worker:dev          # wrangler dev → http
   re-run `db:migrate:local`.
 - No GGG token is needed for the valuation + currency-exchange features. The GGG OAuth / cxapi-poller /
   per-user features stay dormant behind `isConfigured()` until the four secrets exist (`.dev.vars` locally).
-- Before shipping: `npm --prefix /c/dev/exiledata-ui run check` (format, `typecheck:worker`, lint, all
-  tests). The pre-push hook runs it too.
+- Before shipping: `npm --prefix /c/dev/exiledata-ui run check` (format, `check-nul`, `typecheck:app`,
+  `typecheck:worker`, lint, all tests). The pre-push hook runs it too.
 
 ### Recommended UI eval: the dev API shim
 

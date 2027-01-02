@@ -6,9 +6,10 @@ updated: 2027-01-01
 
 # exiledata-ui dev server
 
-**`ng serve` IS the loop.** `angular.json` has `ssr.entry: src/server.ts`, so `ng serve` runs dev-mode SSR +
-hydration and renders each request through the same `server.ts` as the prod prerender (verified: fully rendered
-HTML, not an empty shell). The old "never ng serve" rule confused build-time prerender with server rendering.
+**`ng serve` IS the loop.** `angular.json` has `outputMode: static` and `server: src/main.server.ts`, so
+`ng serve` runs dev-mode SSR + hydration via Angular's internal SSR middleware using the same `main.server.ts`
+as the prod prerender (verified: fully rendered HTML, not an empty shell). The old "never ng serve" rule
+confused build-time prerender with server rendering.
 
 **How to apply, two modes:**
 - **Iterate (default):** `npm --prefix /c/dev/exiledata-ui run start` (http://localhost:4200, binds IPv6, use
@@ -45,7 +46,7 @@ Chrome via playwright-core). Canonical table lives in `exiledata-assets/DEVELOPM
   ROOT of `public/` (a temp mock page) 404'd until a restart, while existing files kept serving.
 - **Startup-only inputs, RESTART NEEDED:** `angular.json`, `package.json`/`package-lock.json` (a dep install),
   `tsconfig*.json`, `app.config.ts`, `app.config.server.ts`, `app.routes.server.ts`, `main.ts`,
-  `main.server.ts`, `server.ts`. `node scripts/dev-servers.mjs status` (`npm run dev:status`) compares their
+  `main.server.ts`. `node scripts/dev-servers.mjs status` (`npm run dev:status`) compares their
   mtimes with the server's start time and prints **RESTART NEEDED** naming the file; it also warns when
   `public/data/index.json` is older than `data-src/*.json` or copy-catalog itself (run `npm run catalog`).
 - **Deleted/renamed component served stale from the bundle (2026-07-30)** predates HMR-off and had the
@@ -76,8 +77,8 @@ cli.completion.prompted true` is now set, which records the question as already 
   answering from an old manifest, not a wrong `_redirects` line. `dev:status` shows the stale start time.
   Never use `wrangler dev`/`watch` as the edit loop (`ChunkLoadError` on new chunk hashes).
 - **Run builds via the npm scripts** (cwd = the UI repo): the prerender's `process.cwd()/public/data` lookup
-  fails from elsewhere. `npm run watch` now writes `dist/watch`, so it can no longer bake localhost URLs into
-  the deploy dir; `verify-build.mjs` still guards for it.
+  fails from elsewhere. `verify-build.mjs` still guards against any dev-config (`localhost`) leak into the
+  deploy dir.
 - **A prod `npm run build` clobbers `dist/exiledata-ui/browser`**; if `worker:dev` serves that dist, build to
   `--output-path=dist/verify` instead.
 

@@ -44,9 +44,10 @@ on a push to `exiledata-ui` `main`, and its build command is the ONLY thing that
 - Worth knowing: **a failed build means no deploy**, so the risk is shipping something that builds but is
   wrong — not downtime. That's what shapes where the gates belong.
 - The rest of the chain (`exiledata-ui/package.json` + `angular.json`): `check` also runs
-  `node scripts/check-nul.mjs` (since 2026-10-14); `postbuild` runs `drop-redirect-stubs.mjs`, then `gen-sitemap.mjs`, then
-  `verify-build.mjs`; the `allScript` budget is 2000/2400 kB (ui `a84884b`), `anyScript` still 380/450 kB. Still no
-  `.github/` in exiledata-ui.
+  `node scripts/check-nul.mjs` (since 2026-10-14) and `typecheck:app` (`ngc --noEmit`, since 2027-01-02);
+  `postbuild` runs the unified `scripts/postbuild.mjs` (redirect stubs, sitemap, and all build guards including
+  shadowed-301 detection); the `allScript` budget is 2000/2400 kB (ui `a84884b`), `anyScript` still 380/450 kB.
+  Still no `.github/` in exiledata-ui.
 
 ## Deploy verification gotcha (cost a false "deployed" report)
 
